@@ -1553,3 +1553,5 @@
         }
     }
 </script>
+
+<!-- PAGE EXECUTION TIME: {elapsed_time}s | MEMORY USAGE: {memory_usage} -->

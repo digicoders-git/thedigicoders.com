@@ -131,7 +131,7 @@ if (strpos($host, 'localhost') !== false || strpos($host, '127.0.0.1') !== false
     // ===== LIVE DATABASE =====
     $db['default'] = array(
         'dsn' => '',
-        'hostname' => 'localhost',
+        'hostname' => '127.0.0.1',
         'username' => 'programmerkashya_thedigiuser',
         'password' => 'iB2TC#[LW&ad',
         'database' => 'programmerkashya_thedigicoders',
