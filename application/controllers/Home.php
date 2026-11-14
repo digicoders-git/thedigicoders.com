@@ -66,6 +66,11 @@ class Home extends MY_Controller
 
 		// ✅ FOOTER KE LIYE GLOBAL VARIABLES
 		$this->load->vars($cached_global);
+
+		// ✅ Public visitors ke liye session lock release kar do taaki faltu session DB me na bane
+		if (session_status() === PHP_SESSION_ACTIVE && !$this->session->userdata('AdminID') && !$this->session->userdata('student_id')) {
+			session_write_close();
+		}
 	}
 
 	// ⚡ Cache Purge Tool
