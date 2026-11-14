@@ -954,7 +954,9 @@ class Home extends MY_Controller
 			header('X-Queries-Done: ' . round(microtime(true) - $_SERVER['REQUEST_TIME_FLOAT'], 4) . 's');
 		}
 
-		$this->load->view('Home/Index', $data);
+		$html = $this->load->view('Home/Index', $data, TRUE);
+		echo $html;
+		exit;
 	}
 	public function Webinars()
 	{
