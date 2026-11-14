@@ -1,51 +1,64 @@
 <?php
 header('Content-Type: text/plain');
-$start_time = microtime(true);
-function mark($msg) {
-    global $start_time;
-    echo sprintf("[%.4fs] %s\n", microtime(true) - $start_time, $msg);
+$t0 = microtime(true);
+function t($msg) {
+    global $t0;
+    echo sprintf("[%.4fs] %s\n", microtime(true) - $t0, $msg);
     flush();
 }
 
-mark("1. Test started");
+t("1. Booting CodeIgniter for profiling...");
 
-// Step 1: Test MySQL connection
+// Define CI environment
+define('ENVIRONMENT', 'production');
+$system_path = 'system';
+$application_folder = 'application';
+define('BASEPATH', str_replace('\\', '/', realpath($system_path)) . '/');
+define('APPPATH', realpath($application_folder) . DIRECTORY_SEPARATOR);
+define('VIEWPATH', APPPATH . 'views' . DIRECTORY_SEPARATOR);
+
+require_once(BASEPATH . 'core/Common.php');
+
+// Global config
+$CFG =& load_class('Config', 'core');
+$UNI =& load_class('Utf8', 'core');
+$URI =& load_class('URI', 'core');
+$RTR =& load_class('Router', 'core', isset($routing) ? $routing : NULL);
+$OUT =& load_class('Output', 'core');
+$SEC =& load_class('Security', 'core');
+$IN  =& load_class('Input', 'core');
+$LANG =& load_class('Lang', 'core');
+
+require_once(BASEPATH . 'core/Controller.php');
+function &get_instance() {
+    return CI_Controller::get_instance();
+}
+
+t("2. Core classes loaded. Instantiating MY_Controller / Home...");
+
+require_once(APPPATH . 'core/MY_Controller.php');
+require_once(APPPATH . 'controllers/Home.php');
+
 $m0 = microtime(true);
-$mysqli = @new mysqli("localhost", "programmerkashya_thedigiuser", "iB2TC#[LW&ad", "programmerkashya_thedigicoders");
-mark("2. MySQL connect (localhost): " . round(microtime(true) - $m0, 4) . "s");
-if ($mysqli->connect_error) {
-    mark("   MySQL Error: " . $mysqli->connect_error);
-} else {
-    $res = $mysqli->query("SELECT COUNT(*) as c FROM seo_pages");
-    $row = $res ? $res->fetch_assoc() : null;
-    mark("   Query OK! seo_pages count: " . ($row ? $row['c'] : 'none'));
-    $mysqli->close();
-}
+$home = new Home();
+t("3. Home controller __construct() completed in " . round(microtime(true) - $m0, 4) . "s");
 
-// Step 2: Test internal curl to homepage
-mark("3. Testing internal curl to https://127.0.0.1/ with Host header");
-$ch = curl_init("https://127.0.0.1/");
-curl_setopt($ch, CURLOPT_HTTPHEADER, ['Host: thedigicoders.com']);
-curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
-curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, false);
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-curl_setopt($ch, CURLOPT_TIMEOUT, 35);
-$c_start = microtime(true);
-$res = curl_exec($ch);
-$c_time = microtime(true) - $c_start;
-$http_code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-$err = curl_error($ch);
-curl_close($ch);
+$m1 = microtime(true);
+// Call queries of index()
+$data = array();
+$data['userdata'] = $home->db->order_by('id', 'desc')->get_where('review', array('status' => 'true'), 10)->result();
+t("4. review query: " . round(microtime(true) - $m1, 4) . "s");
 
-mark("4. Internal curl completed in " . round($c_time, 4) . "s (HTTP Code: $http_code)");
-if ($err) {
-    mark("   Curl error: " . $err);
-} else {
-    mark("   Response size: " . strlen($res) . " bytes");
-    // Look for execution time comment in response
-    if (preg_match('/<!-- PAGE EXECUTION TIME: (.*?) -->/', $res, $match)) {
-        mark("   Found server header: " . $match[0]);
-    }
-}
+$m2 = microtime(true);
+$data['sliderdata'] = $home->db->order_by('id', 'desc')->get_where('slider', array('status' => 'true'))->result();
+t("5. slider query: " . round(microtime(true) - $m2, 4) . "s");
 
-mark("FINAL: Benchmark finished");
+$m3 = microtime(true);
+$data['blogs'] = $home->db->where('status', 'true')->get('blog')->result();
+t("6. blog query: " . round(microtime(true) - $m3, 4) . "s");
+
+$m4 = microtime(true);
+$home->load->view('Home/Index', $data, TRUE);
+t("7. View Home/Index rendered in " . round(microtime(true) - $m4, 4) . "s");
+
+t("FINAL: Full page simulation completed in " . round(microtime(true) - $t0, 4) . "s");
