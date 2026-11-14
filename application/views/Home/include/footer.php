@@ -350,13 +350,19 @@
                 <div class="state-row">
 
 
-                    <?php $total_services = count($allservice);
+                    <?php
+                    $all_srv_names = array();
+                    if (!empty($allservice)) {
+                        foreach ($allservice as $srv_row) {
+                            $all_srv_names[] = $srv_row->service_name . ' Training';
+                        }
+                    }
+                    $all_srv_tooltip_str = implode(', ', $all_srv_names);
+                    $has_more_srv = (count($allservice) > 10);
+                    $total_services = count($allservice);
                     $s_count = 0;
                     foreach ($allservice as $service):
-                        $s_count++; ?>
-
-                        <?php
-                        // slug clean: remove -in-city
+                        $s_count++;
                         $clean_slug = explode('-training-', $service->url_slug)[0];
                         ?>
 
@@ -367,18 +373,10 @@
 
                             <div class="city-tooltip">
                                 <div class="tooltip-text-wrapper">
-                                    <?php
-                                    $total = count($allservice);
-                                    foreach ($allservice as $index => $service) {
-                                        echo $service->service_name . ' Training ';
-                                        if ($index < $total - 1) {
-                                            echo ', ';
-                                        }
-                                    }
-                                    ?>
+                                    <?= $all_srv_tooltip_str ?>
                                 </div>
 
-                                <?php if (count($allservice) > 10): ?>
+                                <?php if ($has_more_srv): ?>
                                     <div class="tooltip-more" onclick="this.previousElementSibling.classList.toggle('expand');
              this.innerText = this.innerText === 'More...' ? 'Less...' : 'More...';">
                                         More...

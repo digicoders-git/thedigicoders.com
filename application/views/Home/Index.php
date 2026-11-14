@@ -527,16 +527,30 @@
             style="background: linear-gradient(180deg, #f8faff 0%, #ffffff 100%);">
             <div class="container">
                 <div class="row align-items-center" id="news_index">
-                    <!-- Left Side: Professional Video Section -->
+                    <!-- Left Side: Professional Video Section (Lite Facade - Saves 2MB on initial load) -->
                     <div class="col-lg-7 mb-4 mb-lg-0">
-                        <div class="video-container-premium"
-                            style="position: relative; border-radius: 0px; overflow: hidden; box-shadow: 0 25px 60px rgba(0,0,0,0.15);">
-                            <iframe id="tech_experts_video" width="100%" height="420"
-                                src="https://www.youtube.com/embed/XwweJEK9RsQ?rel=0"
-                                title="DigiCoders Technologies - IT Experts Talk" frameborder="0"
-                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; compute-pressure"
-                                allowfullscreen loading="lazy" style="display: block; border: none;"></iframe>
+                        <div class="video-container-premium dg-lazy-shimmer" id="dg_yt_facade"
+                            style="position: relative; border-radius: 0px; overflow: hidden; box-shadow: 0 25px 60px rgba(0,0,0,0.15); min-height: 420px; background: #0b1120; cursor: pointer;"
+                            onclick="loadActiveYouTubeVideo()">
+                            <img src="https://img.youtube.com/vi/XwweJEK9RsQ/hqdefault.jpg"
+                                 alt="DigiCoders Technologies - IT Experts Talk"
+                                 loading="lazy"
+                                 width="100%" height="420"
+                                 style="width: 100%; height: 420px; object-fit: cover; opacity: 0.9; display: block;">
+                            <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 72px; height: 50px; background: rgba(220, 38, 38, 0.95); border-radius: 14px; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 30px rgba(0,0,0,0.5); transition: transform 0.2s ease;">
+                                <svg width="26" height="26" viewBox="0 0 24 24" fill="#ffffff" style="margin-left: 3px;"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                            </div>
                         </div>
+                        <script>
+                            function loadActiveYouTubeVideo() {
+                                var container = document.getElementById('dg_yt_facade');
+                                if (container) {
+                                    container.innerHTML = '<iframe id="tech_experts_video" width="100%" height="420" src="https://www.youtube.com/embed/XwweJEK9RsQ?autoplay=1&rel=0" title="DigiCoders Technologies - IT Experts Talk" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="display: block; border: none; width: 100%; height: 420px;"></iframe>';
+                                    container.onclick = null;
+                                    container.classList.remove('dg-lazy-shimmer');
+                                }
+                            }
+                        </script>
                     </div>
 
                     <!-- Right Side: Brand Essence & Feature Cards -->

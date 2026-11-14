@@ -2,7 +2,10 @@
 <link rel="stylesheet" href="<?= base_url('public') ?>/assets/premium-header.css" media="all">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" media="print"
     onload="this.media='all'">
-<!-- Premium Global Loader Overlay (Active by default for page load) -->
+<!-- Sleek YouTube-Style Top Progress Bar & Global Preloader -->
+<div id="dg-top-progress-bar" style="position: fixed; top: 0; left: 0; height: 3px; width: 0%; background: linear-gradient(90deg, #E76028, #006DAB, #00b4d8); z-index: 99999999; transition: width 0.2s ease, opacity 0.3s ease; pointer-events: none; opacity: 0; box-shadow: 0 0 10px rgba(0, 109, 171, 0.7);"></div>
+
+<!-- Premium Global Loader Overlay -->
 <div id="premium-loader-overlay" class="premium-loader-overlay">
     <div class="premium-loader-container">
         <div class="premium-loader-spinner">
@@ -13,6 +16,23 @@
         </div>
     </div>
 </div>
+
+<style>
+/* Sleek Shimmer Placeholder & Lazy Loading */
+img[loading="lazy"] {
+    background-color: #f1f5f9;
+    transition: opacity 0.3s ease-in-out;
+}
+.dg-lazy-shimmer {
+    background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
+    background-size: 200% 100%;
+    animation: dgShimmerPulse 1.5s infinite;
+}
+@keyframes dgShimmerPulse {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+</style>
 
 <header class="prem-header" id="prem-site-header">
 
@@ -345,18 +365,50 @@
 <script>
     (function () {
         var overlay = document.getElementById('premium-loader-overlay');
-        if (overlay) {
-            if (document.readyState === 'interactive' || document.readyState === 'complete') {
-                overlay.classList.remove('active');
-            } else {
-                document.addEventListener('DOMContentLoaded', function () {
-                    overlay.classList.remove('active');
-                });
-            }
-            // Fallback for very slow pages - reduce to 2 seconds to guarantee fast initial paints
-            setTimeout(function () {
-                overlay.classList.remove('active');
-            }, 2000);
+        var topBar = document.getElementById('dg-top-progress-bar');
+
+        function startProgress() {
+            if (!topBar) return;
+            topBar.style.opacity = '1';
+            topBar.style.width = '25%';
+            setTimeout(function () { if (topBar) topBar.style.width = '65%'; }, 150);
+            setTimeout(function () { if (topBar) topBar.style.width = '85%'; }, 400);
         }
+
+        function finishProgress() {
+            if (topBar) {
+                topBar.style.width = '100%';
+                setTimeout(function () {
+                    topBar.style.opacity = '0';
+                    setTimeout(function () { if (topBar) topBar.style.width = '0%'; }, 300);
+                }, 200);
+            }
+            if (overlay) overlay.classList.remove('active');
+        }
+
+        // Complete loader on page load
+        if (document.readyState === 'interactive' || document.readyState === 'complete') {
+            finishProgress();
+        } else {
+            document.addEventListener('DOMContentLoaded', finishProgress);
+            window.addEventListener('load', finishProgress);
+        }
+        setTimeout(finishProgress, 1500);
+
+        // ⚡ Instant Link Click Interceptor: Triggers loading feedback in 0ms!
+        document.addEventListener('click', function (e) {
+            var link = e.target.closest('a');
+            if (!link) return;
+            var href = link.getAttribute('href');
+            if (!href) return;
+            // Ignore anchors, JS actions, external tabs, phone, mail
+            if (href.indexOf('#') === 0 || href.indexOf('javascript:') === 0 || href.indexOf('tel:') === 0 || href.indexOf('mailto:') === 0 || link.target === '_blank') {
+                return;
+            }
+            // Trigger instant progress bar for internal links
+            if (link.hostname === window.location.hostname || !link.hostname) {
+                startProgress();
+            }
+        }, true);
     })();
 </script>
