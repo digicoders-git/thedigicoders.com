@@ -1554,4 +1554,4 @@
     }
 </script>
 
-<!-- PAGE EXECUTION TIME: {elapsed_time}s | MEMORY USAGE: {memory_usage} -->
+<!-- PAGE EXECUTION TIME: {elapsed_time}s | MEMORY USAGE: {memory_usage} | TOTAL WALL TIME: <?= isset($_SERVER['REQUEST_TIME_FLOAT']) ? round(microtime(true) - $_SERVER['REQUEST_TIME_FLOAT'], 4) . 's' : '' ?> -->

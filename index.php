@@ -1,4 +1,7 @@
 <?php
+if (isset($_SERVER['REQUEST_TIME_FLOAT'])) {
+    header('X-Server-Queue-Time: ' . round(microtime(true) - $_SERVER['REQUEST_TIME_FLOAT'], 4) . 's');
+}
 header('Content-Type: text/html; charset=utf-8');
 /**
  * CodeIgniter

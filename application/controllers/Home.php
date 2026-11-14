@@ -66,11 +66,8 @@ class Home extends MY_Controller
 
 		// ✅ FOOTER KE LIYE GLOBAL VARIABLES
 		$this->load->vars($cached_global);
-
-		if (isset($_GET['debug_speed'])) {
-			header('Content-Type: text/plain');
-			echo "=== SPEED DEBUG TRACE ===\n";
-			echo "[Step 1] __construct finished: " . round(microtime(true) - $_SERVER['REQUEST_TIME_FLOAT'], 4) . "s\n";
+		if (isset($_SERVER['REQUEST_TIME_FLOAT'])) {
+			header('X-Construct-Time: ' . round(microtime(true) - $_SERVER['REQUEST_TIME_FLOAT'], 4) . 's');
 		}
 	}
 
@@ -923,9 +920,6 @@ class Home extends MY_Controller
 
 	public function index()
 	{
-		if (isset($_GET['debug_speed'])) {
-			echo "[Step 2] index() queries starting: " . round(microtime(true) - $_SERVER['REQUEST_TIME_FLOAT'], 4) . "s\n";
-		}
 		$data['userdata'] = $this->db->order_by('id', 'desc')->get_where('review', array('status' => 'true'), 10)->result();
 		$data['banner'] = $this->db->order_by('id', 'desc')->get_where('banner', array('status' => 'true'))->result();
 		$data['placment'] = $this->db->order_by('id', 'desc')->limit(10)->get_where('placement', array('status' => 'true'), 10)->result();
@@ -956,15 +950,11 @@ class Home extends MY_Controller
 		$data['news_ticker'] = $this->db->order_by('id', 'desc')->get_where('tbl_news_ticker', array('status' => 'true'))->result();
 		$data['impact_stats'] = $this->db->order_by('id', 'asc')->get_where('tbl_impact_stats', array('status' => 'true'))->result();
 
-		if (isset($_GET['debug_speed'])) {
-			echo "[Step 3] index() queries finished: " . round(microtime(true) - $_SERVER['REQUEST_TIME_FLOAT'], 4) . "s\n";
-			echo "[Step 4] Starting view render...\n";
+		if (isset($_SERVER['REQUEST_TIME_FLOAT'])) {
+			header('X-Queries-Done: ' . round(microtime(true) - $_SERVER['REQUEST_TIME_FLOAT'], 4) . 's');
 		}
+
 		$this->load->view('Home/Index', $data);
-		if (isset($_GET['debug_speed'])) {
-			echo "[Step 5] View render finished: " . round(microtime(true) - $_SERVER['REQUEST_TIME_FLOAT'], 4) . "s\n";
-			exit;
-		}
 	}
 	public function Webinars()
 	{

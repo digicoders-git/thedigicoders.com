@@ -49,6 +49,11 @@ self.addEventListener('fetch', event => {
     return;
   }
 
+  // Do not intercept navigation requests - let browser load main pages directly from server
+  if (event.request.mode === 'navigate') {
+    return;
+  }
+
   event.respondWith(
     fetch(event.request)
       .then(networkResponse => {
