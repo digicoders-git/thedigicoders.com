@@ -3,7 +3,7 @@
 
 <head>
     <title>Best Summer Training & Internship in Lucknow, Kanpur & Gorakhpur</title>
-    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet" media="print" onload="this.media='all'" />
     <meta property="og:title" content="Best Summer Training & Internship in Lucknow, Kanpur & Gorakhpur" />
     <meta property="og:description"
         content="Join the premier IT training institute in Uttar Pradesh. Offering high-quality industrial training and placement support in Lucknow, Kanpur, and Gorakhpur." />
@@ -111,8 +111,8 @@
             document.getElementById("submitBtn").disabled = false
         }
     </script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/owl-carousel/1.3.3/owl.carousel.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" media="print" onload="this.media='all'" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/owl-carousel/1.3.3/owl.carousel.css" rel="stylesheet" media="print" onload="this.media='all'" />
     <link rel="stylesheet" href="<?= base_url('public') ?>/assets/home-premium.css">
 
     <!-- Preload LCP Image -->
