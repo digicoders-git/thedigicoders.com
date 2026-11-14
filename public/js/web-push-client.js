@@ -220,7 +220,9 @@
                 .then(function(subscription) {
                     if (subscription) {
                         console.log('Existing VAPID Subscription acquired:', subscription);
-                        saveTokenToBackend(subscription);
+                        if (!localStorage.getItem('digicoders_push_subscribed')) {
+                            saveTokenToBackend(subscription);
+                        }
                     } else {
                         return swRegistration.pushManager.subscribe({
                             userVisibleOnly: true,

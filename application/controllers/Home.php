@@ -2401,6 +2401,11 @@ class Home extends MY_Controller
 	 */
 	public function save_push_token()
 	{
+		// Instantly release session lock so background web push never stalls page navigation
+		if (function_exists('session_write_close')) {
+			session_write_close();
+		}
+
 		$raw_input = file_get_contents('php://input');
 		$json_data = json_decode($raw_input, true);
 
