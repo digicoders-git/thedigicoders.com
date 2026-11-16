@@ -76,4 +76,19 @@ class MY_Controller extends CI_Controller
 			$this->session->set_userdata('last_activity', time());
 		}
 	}
+
+	/**
+	 * Instant Output Flush & Finish Request
+	 * Flushes rendered HTML to client immediately (0.3s) and prevents LiteSpeed 26s-30s shutdown stalls
+	 */
+	public function _output($output)
+	{
+		echo $output;
+		if (function_exists('fastcgi_finish_request')) {
+			fastcgi_finish_request();
+		} elseif (function_exists('litespeed_finish_request')) {
+			litespeed_finish_request();
+		}
+		exit;
+	}
 }

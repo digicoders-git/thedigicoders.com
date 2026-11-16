@@ -15,10 +15,14 @@ class MY_Session_database_driver extends CI_Session_database_driver {
 	#[\ReturnTypeWillChange]
 	public function write($session_id, $session_data)
 	{
-		// Agar session naya hai aur usme koi user data nahi hai (sirf __ci_last_regenerate hai), to DB me save na karo
-		if (!$this->_row_exists && ($session_data === '' || preg_match('/^__ci_last_regenerate\|i:\d+;$/', trim($session_data))))
+		// ✅ Smart Filter: Anonymous visitors without user data NEVER touch or lock MySQL
+		if (empty($_SESSION['AdminID']) && empty($_SESSION['student_id']) && empty($_SESSION['user_id']))
 		{
-			return $this->_success;
+			$custom_keys = array_diff(array_keys(isset($_SESSION) ? $_SESSION : array()), array('__ci_last_regenerate', '__ci_vars'));
+			if (empty($custom_keys))
+			{
+				return $this->_success;
+			}
 		}
 
 		return parent::write($session_id, $session_data);

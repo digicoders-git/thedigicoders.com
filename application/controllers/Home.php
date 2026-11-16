@@ -2429,37 +2429,6 @@ class Home extends MY_Controller
 		$ip_address = $this->input->ip_address();
 		$user_agent = (isset($json_data['user_agent']) && !empty($json_data['user_agent'])) ? $json_data['user_agent'] : ($this->input->post('user_agent') ? $this->input->post('user_agent') : $this->input->user_agent());
 
-		// Auto-ensure dedicated tbl_web_push_tokens table exists for VAPID Web Push
-		$this->load->dbforge();
-		if (!$this->db->table_exists('tbl_web_push_tokens')) {
-			$fields = array(
-				'id' => array('type' => 'INT', 'constraint' => 11, 'unsigned' => TRUE, 'auto_increment' => TRUE),
-				'token' => array('type' => 'TEXT', 'null' => TRUE),
-				'endpoint' => array('type' => 'TEXT', 'null' => TRUE),
-				'public_key' => array('type' => 'TEXT', 'null' => TRUE),
-				'auth_token' => array('type' => 'TEXT', 'null' => TRUE),
-				'content_encoding' => array('type' => 'VARCHAR', 'constraint' => 50, 'default' => 'aes128gcm'),
-				'browser' => array('type' => 'VARCHAR', 'constraint' => 100, 'null' => TRUE),
-				'ip_address' => array('type' => 'VARCHAR', 'constraint' => 50, 'null' => TRUE),
-				'user_agent' => array('type' => 'TEXT', 'null' => TRUE),
-				'date' => array('type' => 'DATE', 'null' => TRUE),
-				'time' => array('type' => 'VARCHAR', 'constraint' => 50, 'null' => TRUE),
-				'status' => array('type' => 'VARCHAR', 'constraint' => 20, 'default' => 'active')
-			);
-			$this->dbforge->add_field($fields);
-			$this->dbforge->add_key('id', TRUE);
-			$this->dbforge->create_table('tbl_web_push_tokens', TRUE);
-		} else {
-			if (!$this->db->field_exists('endpoint', 'tbl_web_push_tokens')) {
-				$this->dbforge->add_column('tbl_web_push_tokens', array(
-					'endpoint' => array('type' => 'TEXT', 'null' => TRUE),
-					'public_key' => array('type' => 'TEXT', 'null' => TRUE),
-					'auth_token' => array('type' => 'TEXT', 'null' => TRUE),
-					'content_encoding' => array('type' => 'VARCHAR', 'constraint' => 50, 'default' => 'aes128gcm')
-				));
-			}
-		}
-
 		$existing = null;
 		if (!empty($endpoint)) {
 			$existing = $this->db->get_where('tbl_web_push_tokens', array('endpoint' => $endpoint))->row();
