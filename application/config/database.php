@@ -101,7 +101,7 @@ $query_builder = TRUE;
 
 $host = isset($_SERVER['HTTP_HOST']) ? $_SERVER['HTTP_HOST'] : 'localhost';
 
-if (strpos($host, 'localhost') !== false || strpos($host, '127.0.0.1') !== false || php_sapi_name() === 'cli') {
+if (DIRECTORY_SEPARATOR === '\\' && (strpos($host, 'localhost') !== false || strpos($host, '127.0.0.1') !== false || php_sapi_name() === 'cli')) {
 
     // ===== LOCAL DATABASE =====
     $db['default'] = array(
