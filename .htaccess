@@ -11,12 +11,6 @@
     </IfModule>
 </FilesMatch>
 
-# =========================================
-# ⚡ LiteSpeed LSAPI Worker Optimization
-# =========================================
-<IfModule Litespeed>
-  SetEnv PHP_LSAPI_MAX_REQUESTS 500
-</IfModule>
 
 # =========================================
 # 🔥 Enable Gzip Compression

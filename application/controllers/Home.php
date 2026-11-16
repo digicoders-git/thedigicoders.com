@@ -952,9 +952,7 @@ class Home extends MY_Controller
 		$data['news_ticker'] = $this->db->order_by('id', 'desc')->get_where('tbl_news_ticker', array('status' => 'true'))->result();
 		$data['impact_stats'] = $this->db->order_by('id', 'asc')->get_where('tbl_impact_stats', array('status' => 'true'))->result();
 
-		$html = $this->load->view('Home/Index', $data, TRUE);
-		echo $html;
-		exit;
+		$this->load->view('Home/Index', $data);
 	}
 	public function Webinars()
 	{
