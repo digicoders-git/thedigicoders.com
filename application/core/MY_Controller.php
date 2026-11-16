@@ -83,7 +83,11 @@ class MY_Controller extends CI_Controller
 	 */
 	public function _output($output)
 	{
+		while (ob_get_level() > 0) {
+			@ob_end_clean();
+		}
 		echo $output;
+		@flush();
 		if (function_exists('fastcgi_finish_request')) {
 			fastcgi_finish_request();
 		} elseif (function_exists('litespeed_finish_request')) {
