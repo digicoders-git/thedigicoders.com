@@ -10,6 +10,7 @@
 !/application/ci_session/index.html
 
 /public/cache/*
+AGENTS.md
 
 /user_guide/
 /system/

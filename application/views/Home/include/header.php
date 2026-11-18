@@ -6,7 +6,7 @@
 <div id="dg-top-progress-bar" style="position: fixed; top: 0; left: 0; height: 3px; width: 0%; background: linear-gradient(90deg, #E76028, #006DAB, #00b4d8); z-index: 99999999; transition: width 0.2s ease, opacity 0.3s ease; pointer-events: none; opacity: 0; box-shadow: 0 0 10px rgba(0, 109, 171, 0.7);"></div>
 
 <!-- Premium Global Loader Overlay -->
-<div id="premium-loader-overlay" class="premium-loader-overlay">
+<div id="premium-loader-overlay" class="premium-loader-overlay active">
     <div class="premium-loader-container">
         <div class="premium-loader-spinner">
             <div class="premium-loader-ring blue"></div>
