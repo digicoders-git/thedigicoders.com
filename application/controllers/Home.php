@@ -78,6 +78,12 @@ class Home extends MY_Controller
 	{
 		$this->load->driver('cache', array('adapter' => 'file'));
 		$this->cache->clean();
+		$html_cache_dir = APPPATH . 'cache' . DIRECTORY_SEPARATOR . 'html_pages' . DIRECTORY_SEPARATOR;
+		if (is_dir($html_cache_dir)) {
+			foreach (glob($html_cache_dir . '*.html') as $f) {
+				@unlink($f);
+			}
+		}
 		echo 'Cache cleared successfully!';
 	}
 
@@ -352,24 +358,22 @@ class Home extends MY_Controller
 			$this->db->insert("web_fcm_token", $insertData);
 		}
 
-		// Sync into tbl_web_push_tokens as well
-		if ($this->db->table_exists('tbl_web_push_tokens')) {
-			$endpoint = "https://fcm.googleapis.com/fcm/send/" . $token;
-			$check = $this->db->get_where('tbl_web_push_tokens', ['token' => $token])->row();
-			if (!$check) {
-				$this->db->insert('tbl_web_push_tokens', [
-					'token' => $token,
-					'endpoint' => $endpoint,
-					'browser' => 'Chrome Web',
-					'ip_address' => $this->input->ip_address(),
-					'user_agent' => $this->input->user_agent(),
-					'date' => date('Y-m-d'),
-					'time' => date('h:i:s A'),
-					'status' => 'active'
-				]);
-			} else if (empty($check->endpoint)) {
-				$this->db->where('id', $check->id)->update('tbl_web_push_tokens', ['endpoint' => $endpoint]);
-			}
+		// Sync into tbl_web_push_tokens directly (no SHOW TABLES metadata scan)
+		$endpoint = "https://fcm.googleapis.com/fcm/send/" . $token;
+		$check = $this->db->get_where('tbl_web_push_tokens', ['token' => $token])->row();
+		if (!$check) {
+			$this->db->insert('tbl_web_push_tokens', [
+				'token' => $token,
+				'endpoint' => $endpoint,
+				'browser' => 'Chrome Web',
+				'ip_address' => $this->input->ip_address(),
+				'user_agent' => $this->input->user_agent(),
+				'date' => date('Y-m-d'),
+				'time' => date('h:i:s A'),
+				'status' => 'active'
+			]);
+		} else if (empty($check->endpoint)) {
+			$this->db->where('id', $check->id)->update('tbl_web_push_tokens', ['endpoint' => $endpoint]);
 		}
 
 		echo "Token Saved to Server";
@@ -2093,19 +2097,29 @@ class Home extends MY_Controller
 			show_404();
 			return;
 		}
-		$data['cities'] = $this->db
-			->distinct()
-			->select('city_name')
-			->where('status', 'true')
-			->get('cities')
-			->result();
+		$cached_cities = $this->cache->get('coursepage_distinct_cities');
+		if ($cached_cities === FALSE) {
+			$cached_cities = $this->db
+				->distinct()
+				->select('city_name')
+				->where('status', 'true')
+				->get('cities')
+				->result();
+			$this->cache->save('coursepage_distinct_cities', $cached_cities, 86400);
+		}
+		$data['cities'] = $cached_cities;
 
-		$data['courses'] = $this->db
-			->distinct()
-			->select('course_name')
-			->where('status', 'true')
-			->get('seo_pages')
-			->result();
+		$cached_courses = $this->cache->get('coursepage_distinct_courses');
+		if ($cached_courses === FALSE) {
+			$cached_courses = $this->db
+				->distinct()
+				->select('course_name')
+				->where('status', 'true')
+				->get('seo_pages')
+				->result();
+			$this->cache->save('coursepage_distinct_courses', $cached_courses, 86400);
+		}
+		$data['courses'] = $cached_courses;
 		$data['course_name'] = $page->course_name;
 		$data['city_name'] = $page->city_name;
 		$data['state_name'] = $page->state_name;

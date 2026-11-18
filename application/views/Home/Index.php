@@ -2586,6 +2586,11 @@
     }
 
     function sendTokenToServer(token) {
+        try {
+            if (localStorage.getItem('dc_fcm_synced_token') === token) {
+                return;
+            }
+        } catch (e) {}
         $.ajax({
             url: "<?= base_url("home/SaveFireabseFCMToken"); ?>",
             type: 'POST',
@@ -2593,7 +2598,7 @@
                 push_token: token
             },
             success: function (response) {
-                // console.log(response);
+                try { localStorage.setItem('dc_fcm_synced_token', token); } catch (e) {}
             },
             error: function (err) {
 

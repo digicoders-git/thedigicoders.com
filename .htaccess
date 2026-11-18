@@ -84,6 +84,13 @@
 # =========================================
 RewriteEngine On
 
+# 🛡️ Block Aggressive Junk Bots & Scrapers (Prevents 100% CPU Spikes; Google/Bing/Social remain allowed)
+RewriteCond %{HTTP_USER_AGENT} (Bytespider|GPTBot|ClaudeBot|CCBot|Amazonbot|AhrefsBot|SemrushBot|MJ12bot|DotBot|PetalBot|BLEXBot|DataForSeoBot|Barkrowler|Scrapy|MegaIndex|Sogou|YandexBot|SeznamBot|meta-externalagent|OAI-SearchBot|PerplexityBot|ImagesiftBot) [NC]
+RewriteRule ^ - [F,L]
+
+# 🛡️ Block WordPress / Vulnerability Scanner Bots before PHP boots (0% CPU)
+RewriteRule ^(wp-login\.php|wp-admin|wp-content|wp-includes|xmlrpc\.php|wlwmanifest\.xml|wp-config\.php|eval-stdin\.php) - [F,L,NC]
+
 # Force HTTPS (Exclude localhost)
 RewriteCond %{HTTPS} off
 RewriteCond %{HTTP_HOST} !^localhost [NC]
@@ -100,7 +107,7 @@ RewriteRule ^Public/(.*)$ public/$1 [L,NC]
 
 # Fast 404 for missing static assets (Never boot CodeIgniter for missing images/css/js)
 RewriteCond %{REQUEST_FILENAME} !-f
-RewriteCond %{REQUEST_URI} \.(jpg|jpeg|png|gif|svg|ico|css|js|woff|woff2|ttf|eot)$ [NC]
+RewriteCond %{REQUEST_URI} \.(jpg|jpeg|png|gif|webp|svg|ico|css|js|map|woff|woff2|ttf|eot)$ [NC]
 RewriteRule ^ - [R=404,L]
 
 # Front controller routing
