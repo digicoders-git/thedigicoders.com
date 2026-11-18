@@ -67,8 +67,12 @@ class Home extends MY_Controller
 		// ✅ FOOTER KE LIYE GLOBAL VARIABLES
 		$this->load->vars($cached_global);
 
-		// ✅ Public visitors ke liye session lock release kar do taaki faltu session DB me na bane
-		if (session_status() === PHP_SESSION_ACTIVE && !$this->session->userdata('AdminID') && !$this->session->userdata('student_id')) {
+		// ✅ Public read-only GET pages ke liye session lock release kar do (NEVER close on POST/AJAX/Auth/Login!)
+		$_home_method = isset($this->router) ? strtolower($this->router->fetch_method()) : '';
+		$_is_auth_or_write = ($this->input->method() === 'post')
+			|| $this->input->is_ajax_request()
+			|| in_array($_home_method, array('auth', 'login', 'userlogin', 'userauth', 'logout', 'payment', 'paymentresponse', 'razorpaycheckout', 'registration', 'register'));
+		if (!$_is_auth_or_write && session_status() === PHP_SESSION_ACTIVE && !$this->session->userdata('AdminID') && !$this->session->userdata('AdminEmail') && !$this->session->userdata('student_id')) {
 			session_write_close();
 		}
 	}
@@ -322,6 +326,8 @@ class Home extends MY_Controller
 									$this->session->set_userdata("AdminID", $admin->id);
 									$this->session->set_userdata("admin_type", $admin->admin_type);
 									$this->session->set_userdata("super_verified", false);
+									$this->session->set_userdata("last_activity", time());
+									session_write_close();
 
 									echo json_encode(array("status" => "success", "msg" => "Login successful.", "title" => "Welcome", "redirectLink" => base_url('Admin/Dashboard')));
 								} else {
