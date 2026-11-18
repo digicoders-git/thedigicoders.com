@@ -9,6 +9,8 @@
 /application/ci_session/*
 !/application/ci_session/index.html
 
+/public/cache/*
+
 /user_guide/
 /system/
 .ftpquota

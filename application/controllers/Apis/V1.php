@@ -3111,7 +3111,21 @@
 				$output['msg'] = 'Notification Unavailabe';
 				
 			}
-			$this->printResponse($output);
+			$json = json_encode($output, JSON_UNESCAPED_SLASHES);
+			$cache_dir = FCPATH . 'public' . DIRECTORY_SEPARATOR . 'cache' . DIRECTORY_SEPARATOR;
+			if (!is_dir($cache_dir)) {
+				@mkdir($cache_dir, 0755, TRUE);
+			}
+			if (is_dir($cache_dir) && is_writable($cache_dir) && !empty($json)) {
+				$cache_file = $cache_dir . 'api_notification.json';
+				$tmp_file = $cache_file . '.' . getmypid() . '.tmp';
+				if (@file_put_contents($tmp_file, $json, LOCK_EX) !== FALSE) {
+					@rename($tmp_file, $cache_file);
+				}
+			}
+			header("Content-type: application/json; charset=utf-8");
+			header("Cache-Control: public, max-age=60");
+			echo $json;
 		}
 		
 		

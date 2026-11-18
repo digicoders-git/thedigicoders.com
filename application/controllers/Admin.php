@@ -6683,6 +6683,7 @@ class Admin extends MY_Controller
 			);
 
 			if ($this->db->insert('manage_notification', $data_arr)) {
+				@unlink(FCPATH . 'public' . DIRECTORY_SEPARATOR . 'cache' . DIRECTORY_SEPARATOR . 'api_notification.json');
 				$web_sent = 0;
 				$app_sent = 0;
 
@@ -6746,6 +6747,7 @@ class Admin extends MY_Controller
 					}
 				}
 				$this->db->where('id', $id)->delete('manage_notification');
+				@unlink(FCPATH . 'public' . DIRECTORY_SEPARATOR . 'cache' . DIRECTORY_SEPARATOR . 'api_notification.json');
 				$this->session->set_flashdata('success', 'Notification deleted successfully');
 			}
 			redirect('Admin/ManageNotification');

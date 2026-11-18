@@ -84,6 +84,7 @@ class Home extends MY_Controller
 				@unlink($f);
 			}
 		}
+		@unlink(FCPATH . 'public' . DIRECTORY_SEPARATOR . 'cache' . DIRECTORY_SEPARATOR . 'api_notification.json');
 		echo 'Cache cleared successfully!';
 	}
 

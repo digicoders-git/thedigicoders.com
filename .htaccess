@@ -76,6 +76,12 @@
   <FilesMatch "\.(jpg|jpeg|png|gif|svg|woff|woff2|ttf|webp|ico)$">
       Header set Cache-Control "max-age=2592000, public"
   </FilesMatch>
+
+  # Static cached Notification API JSON (served directly by LiteSpeed at 0% PHP CPU)
+  <FilesMatch "api_notification\.json$">
+      Header set Content-Type "application/json; charset=utf-8"
+      Header set Cache-Control "public, max-age=60"
+  </FilesMatch>
 </IfModule>
 
 
@@ -104,6 +110,11 @@ RewriteRule ^(.*)$ https://%1/$1 [R=301,L]
 
 # Direct mapping for case-insensitive public folder
 RewriteRule ^Public/(.*)$ public/$1 [L,NC]
+
+# ⚡ Ultra-Fast Static JSON Serve for Android App Notification Polling (0% PHP CPU, 0% MySQL)
+RewriteCond %{REQUEST_METHOD} ^GET$ [NC]
+RewriteCond %{DOCUMENT_ROOT}/public/cache/api_notification.json -f
+RewriteRule ^Apis/V1/Noification/?$ public/cache/api_notification.json [L,NC]
 
 # Fast 404 for missing static assets (Never boot CodeIgniter for missing images/css/js)
 RewriteCond %{REQUEST_FILENAME} !-f
