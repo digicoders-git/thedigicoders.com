@@ -88,6 +88,8 @@ $route['industrial-training'] = 'Home/IndustrialTraining';
 $route['apprenticeship-training'] = 'Home/ApprenticeshipTraining';
 $route['internship-training'] = 'Home/InternshipTraining';
 $route['project-training'] = 'Home/ProjectTraining';
+$route['syllabus-training'] = 'Home/SyllabusTraining';
+$route['faculty-training'] = 'Home/FacultyTraining';
 $route['workshop'] = 'Home/Workshop';
 $route['event'] = 'Home/Event';
 $route['blogs'] = 'Home/Blog';
@@ -103,6 +105,10 @@ $route['terms-condition'] = 'Home/term_condition';
 $route['refund-policy'] = 'Home/refund_policy';
 $route['return-policy'] = 'Home/ReturnPolicy';
 $route['shipping-policy'] = 'Home/ShippingPolicy';
+$route['interview-questions'] = 'Home/Interviewqns';
+$route['download-fee-receipt'] = 'Home/DownloadFeeReciept';
+$route['pay-fee'] = 'Home/PayFee';
+$route['pay-fee/(:any)'] = 'Home/PayFee/$1';
 
 // Branch routes
 $route['lucknow-head-office'] = 'Home/LucknowBranch';
