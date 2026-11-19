@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<title>Fee Payment - Application Development Training - TheDigiCoders</title>
-<meta name="description" content="Online and offline payment options are available for the best web development course at thedigicoders.com!">
+<title>Online Fee Payment Portal | DigiCoders Technologies</title>
+<meta name="description" content="Make secure online fee payment for IT training, internship programs, and software development courses at DigiCoders Technologies in Lucknow, India.">
 
-<meta property="og:title" content="Fee Payment - Application Development Training - TheDigiCoders" />
-<meta property="og:description" content="Online and offline payment options are available for the best web development course at thedigicoders.com!" />
+<meta property="og:title" content="Online Fee Payment Portal | DigiCoders Technologies" />
+<meta property="og:description" content="Make secure online fee payment for IT training, internship programs, and software development courses at DigiCoders Technologies in Lucknow, India." />
 
 <?php include('include/headerlinks.php') ?>
 
@@ -18,7 +18,7 @@
         <div class="container">
             <div class="row">
                 <div class="col-md-12 heading-bx style1 text-white text-center">
-                    <h2 class="title-head">Fee Payment</h2>
+                    <h1 class="title-head">Fee Payment</h1>
                 </div>
             </div>
             <div class="card">

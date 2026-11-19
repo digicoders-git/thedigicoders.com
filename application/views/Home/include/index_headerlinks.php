@@ -43,9 +43,9 @@ if ($uri == 'home' || $uri == 'home/index' || $uri == '') {
 }
 ?>" />
 
-<meta name="title" content="Best Summer Training & Internship Company in Lucknow, India">
+<meta name="title" content="Best Summer Training & Internship in Lucknow | DigiCoders">
 <meta name="description"
-  content="DigiCoders Technologies Pvt. Ltd. is one of the best Summer Training and Internship companies in Lucknow, India. We provide Summer Training, Internship Training, Apprenticeship Training, AI & ML Training, Python Training, Cloud Computing Training, Data Analytics Training, Winter Training, Industrial Training, Vocational Training, Faculty Development Programs, Robotics Training, and Live Project Training for students and professionals.">
+  content="DigiCoders Technologies is the top IT training institute in Lucknow offering live project summer training, internship, Python, Java, AI & Web Development.">
 <meta name="keywords"
   content="Summer Training in Lucknow, Internship Training in Lucknow, Best Summer Training Company in India, Summer Internship Program, 6 Weeks Summer Training, 45 Days Summer Training, Industrial Training Institute, Vocational Training, Winter Training in Lucknow, Apprenticeship Training, AI Training, Machine Learning Training, Artificial Intelligence Course, AI & ML Training, Python Python Course, Django Training, Flask Training, Java Training, Full Stack Development Training, Web Development Training, MERN Stack Training, React JS Training, Node JS Training, PHP Training, Laravel Training, Android App Development Training, Mobile App Development Course, Cloud Computing Training, AWS Training, DevOps Training, Data Analytics Training, Data Science Training, Power BI Training, Cyber Security Training, Ethical Hacking Course, Digital Marketing Training, SEO Training, Robotics Training, Faculty Development Program, FDP Training, Engineering Training Institute, Polytechnic Training, B.Tech Internship, MCA Internship, BCA Internship, IT Training Institute in Lucknow, Best Internship Company, Internship with Certificate, Live Project Training, Industrial Internship, Software Training Institute, Coding Training Institute, Computer Courses in Lucknow, DigiCoders Technologies Pvt. Ltd., DigiCoders Lucknow, Internship in India, Summer Internship in India">
 <meta name="author" content="DigiCoders Technologies Pvt. Ltd.">
@@ -56,9 +56,9 @@ if ($uri == 'home' || $uri == 'home/index' || $uri == '') {
 <meta name="apple-mobile-web-app-title" content="Digicoders Technologies" />
 <meta property="og:site_name" content="Digicoders Technologies" />
 <meta property="og:url" content="https://thedigicoders.com/" />
-<meta property="og:title" content="Best Summer Training &amp; Internship Company in Lucknow" />
+<meta property="og:title" content="Best Summer Training &amp; Internship in Lucknow | DigiCoders" />
 <meta property="og:description"
-  content="DigiCoders Technologies Pvt. Ltd. is one of the best Summer Training and Internship companies in Lucknow, India. We provide Summer Training, Python, PHP, Java, Android, AI/ML, Data Analytics, and more." />
+  content="DigiCoders Technologies is the top IT training institute in Lucknow offering live project summer training, internship, Python, Java, AI &amp; Web Development." />
 <meta property="og:image" content="https://thedigicoders.com/public/assets/images/logo.jpg" />
 <meta property="og:image:secure_url" content="https://thedigicoders.com/public/assets/images/logo.jpg" />
 <meta property="og:image:width" content="640" />
@@ -68,9 +68,9 @@ if ($uri == 'home' || $uri == 'home/index' || $uri == '') {
 <!-- Twitter Card Tags -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@DigiCodersTech">
-<meta name="twitter:title" content="Best Summer Training &amp; Internship Company in Lucknow">
+<meta name="twitter:title" content="Best Summer Training &amp; Internship in Lucknow | DigiCoders">
 <meta name="twitter:description"
-  content="DigiCoders Technologies offers best Summer Training, Internship, Industrial Training, PHP, Python, Java, Android &amp; more in Lucknow.">
+  content="DigiCoders Technologies is the top IT training institute in Lucknow offering live project summer training, internship, Python, Java, AI &amp; Web Development.">
 <meta name="twitter:image" content="https://thedigicoders.com/public/assets/images/logo.jpg">
 
 <meta name="google-site-verification" content="K5LyX9f8PiO9iz_zXQzjmbNUAgWTMazR9RrmjJbJNGs" />

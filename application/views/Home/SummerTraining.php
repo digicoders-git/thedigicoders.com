@@ -5,14 +5,14 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Best Summer Training & Internship in Lucknow, Kanpur & Gorakhpur | 45 Days Industrial Training</title>
+    <title>Best Summer Training & Internship in Lucknow | DigiCoders</title>
     <meta name="description"
-        content="Join DigiCoders for the best Summer Training and Internship in Lucknow, Kanpur, and Gorakhpur. We offer 45 days / 6 weeks live project training in Java, Python, AI/ML, MERN Stack for Engineering students.">
+        content="Join DigiCoders for the best summer training and internship in Lucknow. Learn Java, Python, AI/ML and MERN Stack on live projects with 100% placement support.">
     <meta name="keywords"
         content="summer training in lucknow, summer training in kanpur, summer training in gorakhpur, industrial training in lucknow, summer internship in lucknow, best software training institute in lucknow, live project training lucknow">
-    <meta property="og:title" content="Best Summer Training & Internship in Lucknow, Kanpur & Gorakhpur | DigiCoders" />
+    <meta property="og:title" content="Best Summer Training & Internship in Lucknow | DigiCoders" />
     <meta property="og:description"
-        content="Premier Summer Training program in Lucknow, Kanpur & Gorakhpur. Hands-on live project exposure for B.Tech, BCA, MCA students." />
+        content="Join DigiCoders for the best summer training and internship in Lucknow. Learn Java, Python, AI/ML and MERN Stack on live projects with 100% placement support." />
 
     <!-- Course Schema -->
     <script type="application/ld+json">

@@ -5,15 +5,15 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Live Project Training in Lucknow | Java, Android, Python, Node.js - DigiCoders Technologies Pvt. Ltd.</title>
+    <title>Live Project Training in Lucknow | DigiCoders Technologies</title>
     <meta name="description"
-        content="Our Final Year Project Training program in Lucknow is specifically designed for students in their final year of engineering (CS/IT). Join DigiCoders Technologies Pvt. Ltd. for the best live project training in Lucknow.">
+        content="Final year live project training in Lucknow for CS and IT students at DigiCoders. Build full-stack projects in Java, Python, Android, Node.js and MERN stack.">
     <meta name="keywords"
         content="project training in lucknow, live project training, final year project training, java training in lucknow, php training in lucknow, python training in lucknow, android training in lucknow, best software training institute in lucknow">
     <meta property="og:title"
-        content="Live Project Training in Lucknow | Java, Android, Python, Node.js - DigiCoders Technologies Pvt. Ltd." />
+        content="Live Project Training in Lucknow | DigiCoders Technologies" />
     <meta property="og:description"
-        content="Our Final Year Project Training program in Lucknow is specifically designed for students in their final year of engineering (CS/IT). Join DigiCoders Technologies Pvt. Ltd. for the best live project training in Lucknow." />
+        content="Final year live project training in Lucknow for CS and IT students at DigiCoders. Build full-stack projects in Java, Python, Android, Node.js and MERN stack." />
 
     <?php include('include/headerlinks.php') ?>
     <style>

@@ -2,12 +2,12 @@
 <html lang="en">
 
 <head>
-    <title>Frequently Asked Questions - DigiCoders Technologies</title>
+    <title>Frequently Asked Questions (FAQs) | DigiCoders Technologies</title>
     <meta name="description"
-        content="Frequently Asked Questions about training programs, industrial training, and certifications at DigiCoders Technologies Lucknow.">
-    <meta property="og:title" content="Frequently Asked Questions - DigiCoders Technologies" />
+        content="Have questions about our training courses, internships and placements? Check out our frequently asked questions at DigiCoders Technologies in Lucknow.">
+    <meta property="og:title" content="Frequently Asked Questions (FAQs) | DigiCoders Technologies" />
     <meta property="og:description"
-        content="Get answers to common questions about IT training and software development programs at Lucknow's best IT training institute." />
+        content="Have questions about our training courses, internships and placements? Check out our frequently asked questions at DigiCoders Technologies in Lucknow." />
 
     <?php include('include/headerlinks.php') ?>
     <style>

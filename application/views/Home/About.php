@@ -2,13 +2,13 @@
 <html lang="en">
 
 <head>
-    <title>About Us | Best IT Training & Software Development Institute in Lucknow</title>
+    <title>About Us | Best IT Training in Lucknow - DigiCoders</title>
     <meta name="description"
-        content="DigiCoders Technologies is the top-rated IT training institute in Lucknow. We offer industrial training, vocational training, and live project-based courses in PHP, Java, Python, and MERN stack.">
+        content="DigiCoders Technologies is Lucknow's top IT training institute offering live project summer training, vocational courses, PHP, Java, Python and MERN stack.">
 
-    <meta property="og:title" content="About Us | DigiCoders Technologies - Best IT Training Lucknow" />
+    <meta property="og:title" content="About Us | Best IT Training Institute in Lucknow - DigiCoders" />
     <meta property="og:description"
-        content="Join DigiCoders Technologies for expert-led IT training and software development courses. The #1 choice for industrial training in Lucknow." />
+        content="DigiCoders Technologies is Lucknow's top IT training institute offering live project summer training, vocational courses, PHP, Java, Python and MERN stack." />
     <?php include('include/headerlinks.php') ?>
     <link rel="stylesheet" href="<?= base_url('public') ?>/assets/about-premium.css">
 </head>

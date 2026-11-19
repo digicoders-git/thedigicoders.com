@@ -2,15 +2,15 @@
 <html lang="en">
 
 <head>
-	<title>Reviews & Testimonials | DigiCoders Technologies Pvt. Ltd. - Best IT Training in Lucknow</title>
+	<title>Student Reviews & Testimonials | DigiCoders Technologies</title>
 	<meta name="description"
-		content="Read reviews and success stories from students at DigiCoders Technologies Pvt. Ltd. See why we are the top-rated IT training institute in Lucknow for PHP, Java, Python, and Android.">
+		content="Read real student reviews and placement success stories at DigiCoders Technologies Lucknow. Top-rated IT institute for Python, Java, PHP and Web Development.">
 	<meta name="keywords"
 		content="DigiCoders reviews, student testimonials, best IT training Lucknow, PHP training reviews, Java training Lucknow, software training testimonials">
 	<meta property="og:title"
-		content="Reviews & Testimonials | DigiCoders Technologies Pvt. Ltd. - Best IT Training in Lucknow" />
+		content="Student Reviews & Testimonials | DigiCoders Technologies" />
 	<meta property="og:description"
-		content="Read reviews and success stories from students at DigiCoders Technologies Pvt. Ltd. See why we are the top-rated IT training institute in Lucknow for PHP, Java, Python, and Android." />
+		content="Read real student reviews and placement success stories at DigiCoders Technologies Lucknow. Top-rated IT institute for Python, Java, PHP and Web Development." />
 
 	<?php include('include/headerlinks.php') ?>
 

@@ -5,15 +5,15 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vocational Training in Lucknow | Best IT Training - DigiCoders Technologies Pvt. Ltd.</title>
+    <title>Best Vocational Training in Lucknow | DigiCoders</title>
     <meta name="description"
-        content="Join the best vocational training in Lucknow at DigiCoders Technologies Pvt. Ltd. Master the latest technologies through live project-based training and expert guidance.">
+        content="Master cutting-edge software technologies with top vocational training in Lucknow at DigiCoders. Live project-based learning and industry expert mentorship.">
     <meta name="keywords"
         content="vocational training in lucknow, industrial training in lucknow, software training in lucknow, vocational internship in lucknow, java training in lucknow, php training in lucknow, python training in lucknow, android training in lucknow, best software training institute in lucknow, live project training">
     <meta property="og:title"
-        content="Vocational Training in Lucknow | Best IT Training - DigiCoders Technologies Pvt. Ltd." />
+        content="Best Vocational Training in Lucknow | DigiCoders Technologies" />
     <meta property="og:description"
-        content="Join the best vocational training in Lucknow at DigiCoders Technologies Pvt. Ltd. Master the latest technologies through live project-based training and expert guidance." />
+        content="Master cutting-edge software technologies with top vocational training in Lucknow at DigiCoders. Live project-based learning and industry expert mentorship." />
 
     <?php include('include/headerlinks.php') ?>
     <style>

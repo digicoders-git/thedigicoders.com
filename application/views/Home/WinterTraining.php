@@ -5,15 +5,15 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Winter Training Program In Lucknow | Best IT Training - DigiCoders Technologies Pvt. Ltd.</title>
+    <title>Best Winter Training in Lucknow | DigiCoders Technologies</title>
     <meta name="description"
-        content="Join the best winter training program in Lucknow at DigiCoders Technologies Pvt. Ltd. Master the latest technologies through live project-based training and expert guidance.">
+        content="Accelerate your programming skills with winter training in Lucknow at DigiCoders. Hands-on live project training in Python, Java, Web Development and AI.">
     <meta name="keywords"
         content="winter training in lucknow, software training in lucknow, winter internship in lucknow, java training in lucknow, php training in lucknow, python training in lucknow, android training in lucknow, best software training institute in lucknow, live project training">
     <meta property="og:title"
-        content="Winter Training Program In Lucknow | Best IT Training - DigiCoders Technologies Pvt. Ltd." />
+        content="Best Winter Training in Lucknow | DigiCoders Technologies" />
     <meta property="og:description"
-        content="Join the best winter training program in Lucknow at DigiCoders Technologies Pvt. Ltd. Master the latest technologies through live project-based training and expert guidance." />
+        content="Accelerate your programming skills with winter training in Lucknow at DigiCoders. Hands-on live project training in Python, Java, Web Development and AI." />
 
     <?php include('include/headerlinks.php') ?>
     <style>

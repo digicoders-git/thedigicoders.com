@@ -2,11 +2,11 @@
 <html lang="en">
 
 <head>
-    <title>Best Summer Training & Internship in Lucknow, Kanpur & Gorakhpur</title>
+    <title>Best Summer Training & Internship in Lucknow | DigiCoders</title>
     <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet" media="print" onload="this.media='all'" />
-    <meta property="og:title" content="Best Summer Training & Internship in Lucknow, Kanpur & Gorakhpur" />
+    <meta property="og:title" content="Best Summer Training & Internship in Lucknow | DigiCoders" />
     <meta property="og:description"
-        content="Join the premier IT training institute in Uttar Pradesh. Offering high-quality industrial training and placement support in Lucknow, Kanpur, and Gorakhpur." />
+        content="DigiCoders Technologies is the top IT training institute in Lucknow offering live project summer training, internship, Python, Java, AI & Web Development." />
     <meta property="og:url" content="https://thedigicoders.com/" />
     <!-- Canonical link is managed dynamically inside index_headerlinks.php to prevent duplicates -->
 
@@ -423,7 +423,7 @@
                         <div class="col-lg-7 mb-4 mb-lg-0">
                             <div class="about-glass-card">
 
-                                <h2 class="about-title">About The DigiCoders Technologies</h2>
+                                <h1 class="about-title">About The DigiCoders Technologies - Best IT Training in Lucknow</h1>
                                 <p class="about-desc">
                                     DigiCoders Technologies is recognized as the <strong>Best IT Training Institute in
                                         Lucknow</strong>, led by a dynamic team of young software engineers and
@@ -613,9 +613,9 @@
                                             style="width: 45px; height: 45px; font-size: 20px; background: rgba(0,109,171,0.08); color: var(--blue); border-radius: 10px; display: flex; align-items: center; justify-content: center;">
                                             <i class="fa-solid fa-users"></i>
                                         </div>
-                                        <h5
+                                        <h4
                                             style="font-size: 20px; font-weight: 700; margin-bottom: 0; color: #001c34;">
-                                            Who We Are</h5>
+                                            Who We Are</h4>
                                     </div>
                                     <p style="font-size: 14px; line-height: 1.6; color: #4a5568;"><strong>DigiCoders
                                             Technologies</strong> is recognized as the <strong>Best IT Training
@@ -632,7 +632,7 @@
                                             <i class="fa-solid fa-chalkboard-user"></i>
                                         </div>
                                         <div class="feature-info-xs">
-                                            <h5>Mentors</h5>
+                                            <h4>Mentors</h4>
                                             <p>Industry Pros</p>
                                         </div>
                                     </div>
@@ -644,7 +644,7 @@
                                             <i class="fa-solid fa-star"></i>
                                         </div>
                                         <div class="feature-info-xs">
-                                            <h5>Placement</h5>
+                                            <h4>Placement</h4>
                                             <p>100% Support</p>
                                         </div>
                                     </div>
@@ -656,7 +656,7 @@
                                             <i class="fa-solid fa-code"></i>
                                         </div>
                                         <div class="feature-info-xs">
-                                            <h5>Projects</h5>
+                                            <h4>Projects</h4>
                                             <p>Live Practical</p>
                                         </div>
                                     </div>
@@ -668,7 +668,7 @@
                                             <i class="fa-solid fa-handshake"></i>
                                         </div>
                                         <div class="feature-info-xs">
-                                            <h5>Partners</h5>
+                                            <h4>Partners</h4>
                                             <p>500+ Hiring</p>
                                         </div>
                                     </div>
@@ -1319,8 +1319,8 @@
                     <span
                         style="color: var(--orange); font-weight: 800; letter-spacing: 2px; text-transform: uppercase; font-size: 13px; background: rgba(231,96,40,0.06); padding: 5px 20px; ">Best
                         IT Training in Lucknow</span>
-                    <h1 class="mt-3" style="font-size: 40px; font-weight: 600; color: #001c34; line-height: 1.1;">
-                        Industry-Ready Technology Stack</h1>
+                    <h2 class="mt-3" style="font-size: 40px; font-weight: 600; color: #001c34; line-height: 1.1;">
+                        Industry-Ready Technology Stack</h2>
                     <p style="color: #64748b; font-size: 18px; max-width: 850px; margin: 20px auto;">DigiCoders
                         Technologies provides students with the advanced skills required for modern software
                         development, web engineering, and mobile app architecture.</p>

@@ -5,14 +5,14 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Faculty Training in Lucknow | Best IT Training - DigiCoders Technologies Pvt. Ltd.</title>
+    <title>Faculty Development Training in Lucknow | DigiCoders</title>
     <meta name="description"
-        content="Join the best faculty training in Lucknow at DigiCoders Technologies Pvt. Ltd. Master the latest technologies through live project-based training and expert guidance.">
+        content="Faculty development and training in Lucknow at DigiCoders Technologies. Advanced training on modern technologies, emerging frameworks and industry practices.">
     <meta name="keywords"
         content="faculty training in lucknow, industrial training in lucknow, software training in lucknow, faculty internship in lucknow, java training in lucknow, php training in lucknow, python training in lucknow, android training in lucknow, best software training institute in lucknow, live project training">
-    <meta property="og:title" content="Faculty Training in Lucknow | Best IT Training - DigiCoders Technologies Pvt. Ltd." />
+    <meta property="og:title" content="Faculty Development Training in Lucknow | DigiCoders" />
     <meta property="og:description"
-        content="Join the best faculty training in Lucknow at DigiCoders Technologies Pvt. Ltd. Master the latest technologies through live project-based training and expert guidance." />
+        content="Faculty development and training in Lucknow at DigiCoders Technologies. Advanced training on modern technologies, emerging frameworks and industry practices." />
 
     <!-- Course Schema -->
     <script type="application/ld+json">

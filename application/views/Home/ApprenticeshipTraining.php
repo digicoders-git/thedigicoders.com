@@ -5,15 +5,15 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Best Apprenticeship Training in Lucknow | Job Oriented Training</title>
+    <title>Apprenticeship Training in Lucknow | DigiCoders Technologies</title>
     <meta name="description"
-        content="DigiCoders Technologies Pvt. Ltd. offers various training programs containing the latest technology versions and frameworks. Come and join our Job Oriented Training in Lucknow.">
+        content="Enroll in job-oriented apprenticeship training in Lucknow at DigiCoders Technologies. Practical hands-on training on the latest frameworks and technologies.">
 
     <meta name="keywords"
         content="apperenticeship training, 6 month apprenticeship training program, apprenticeship training in Lucknow, apprenticeship training Lucknow Utter Pradesh, Job Oriented Training in Lucknow, live project training in lucknow, industrial training in lucknow, best apprenticeship training in lucknow, best apprenticeship training company in lucknow, India, industrial training program for MCA, BCA, M.Sc(IT), B.Sc(IT) students, project training in lucknow, app development training, best faculty training program in india, Summer Training in Lucknow, Training Company in Lucknow, Best Training Company in Lucknow">
-    <meta property="og:title" content="Best Apprenticeship Training in Lucknow | Job Oriented Training" />
+    <meta property="og:title" content="Apprenticeship Training in Lucknow | DigiCoders Technologies" />
     <meta property="og:description"
-        content="DigiCoders Technologies Pvt. Ltd. offers various training programs containing the latest technology versions and frameworks. Come and join our Job Oriented Training in Lucknow." />
+        content="Enroll in job-oriented apprenticeship training in Lucknow at DigiCoders Technologies. Practical hands-on training on the latest frameworks and technologies." />
 
     <?php include('include/headerlinks.php') ?>
     <style>

@@ -5,15 +5,15 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Best Internship Training in Lucknow, Kanpur & Gorakhpur | 6 Months IT Internship</title>
+    <title>Best Internship Training in Lucknow | DigiCoders</title>
     <meta name="description"
-        content="Join DigiCoders for the best Internship Training in Lucknow, Kanpur, and Gorakhpur. Job-oriented 6 months industrial training on live projects for B.Tech, BCA, MCA, and Diploma students.">
+        content="Kickstart your IT career with 6 months live project internship training in Lucknow at DigiCoders. Designed for B.Tech, BCA and MCA students with job support.">
     <meta name="keywords"
         content="internship in lucknow, internship in kanpur, internship in gorakhpur, IT internship lucknow, software internship lucknow, 6 months internship lucknow, best internship company in lucknow">
     <meta property="og:title"
-        content="Best Internship Training in Lucknow, Kanpur & Gorakhpur | DigiCoders" />
+        content="Best Internship Training in Lucknow | DigiCoders Technologies" />
     <meta property="og:description"
-        content="Apply for top IT internships in Lucknow, Kanpur & Gorakhpur. Hands-on experience with live projects and 100% placement support." />
+        content="Kickstart your IT career with 6 months live project internship training in Lucknow at DigiCoders. Designed for B.Tech, BCA and MCA students with job support." />
 
     <meta property="og:title"
         content="Internship Training for Diploma, B.Tech, MCA, BCA in Lucknow - DigiCoders Technologies Pvt. Ltd." />

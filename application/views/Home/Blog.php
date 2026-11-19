@@ -2,13 +2,13 @@
 <html lang="en">
 
 <head>
-    <title>Our Blog | Latest Tech Insights & Updates - DigiCoders Technologies</title>
+    <title>Latest Tech Blogs & Tutorials | DigiCoders Technologies</title>
     <meta name="description"
-        content="Stay updated with the latest technology trends, coding tips, and industry insights from the experts at DigiCoders Technologies. Explore our official blog.">
+        content="Stay updated with latest technology trends, coding tutorials, and career tips from top software engineers at DigiCoders Technologies official tech blog.">
 
-    <meta property="og:title" content="Our Blog | Latest Tech Insights & Updates - DigiCoders Technologies" />
+    <meta property="og:title" content="Latest Tech Blogs & Tutorials | DigiCoders Technologies" />
     <meta property="og:description"
-        content="Stay updated with the latest technology trends, coding tips, and industry insights from the experts at DigiCoders Technologies. Explore our official blog." />
+        content="Stay updated with latest technology trends, coding tutorials, and career tips from top software engineers at DigiCoders Technologies official tech blog." />
     <?php include('include/headerlinks.php') ?>
     <style>
         .page-banner {

@@ -2,12 +2,12 @@
 <html lang="en">
 
 <head>
-    <title>Contact Us - Software Development and Training Center in India</title>
+    <title>Contact Us | Best IT Training in Lucknow - DigiCoders</title>
     <meta name="description"
-        content="Do you have any problems developing and submitting your final year project? Just fill out the form and we will resolve the issue.">
-    <meta property="og:title" content="Contact Us - Software Development and Training Center in India" />
+        content="Get in touch with DigiCoders Technologies in Lucknow. Contact us for summer training, industrial internships, project guidance and course admission queries.">
+    <meta property="og:title" content="Contact Us | Best IT Training Institute in Lucknow - DigiCoders" />
     <meta property="og:description"
-        content="Do you have any problems developing and submitting your final year project? Just fill out the form and we will resolve the issue." />
+        content="Get in touch with DigiCoders Technologies in Lucknow. Contact us for summer training, industrial internships, project guidance and course admission queries." />
 
     <script src="https://www.google.com/recaptcha/api.js" async defer></script>
     <script>

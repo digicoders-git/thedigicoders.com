@@ -5,15 +5,15 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Best Industrial Training in Lucknow, Kanpur & Gorakhpur | Live Project Training</title>
+    <title>Best Industrial Training in Lucknow | DigiCoders</title>
     <meta name="description"
-        content="Join DigiCoders for the best Industrial Training in Lucknow, Kanpur, and Gorakhpur. Specialized training for B.Tech, MCA final year engineering students with 100% placement support.">
+        content="Join DigiCoders for premier industrial training in Lucknow. Specialized live project training for B.Tech and MCA final year students with placement support.">
     <meta name="keywords"
         content="industrial training in lucknow, industrial training in kanpur, industrial training in gorakhpur, software training in lucknow, best software training institute in lucknow, live project training lucknow">
     <meta property="og:title"
-        content="Best Industrial Training in Lucknow, Kanpur & Gorakhpur | DigiCoders" />
+        content="Best Industrial Training in Lucknow | DigiCoders Technologies" />
     <meta property="og:description"
-        content="Premier Industrial Training program for engineering students in Lucknow, Kanpur & Gorakhpur. Hands-on live project exposure." />
+        content="Join DigiCoders for premier industrial training in Lucknow. Specialized live project training for B.Tech and MCA final year students with placement support." />
 
     <!-- Course Schema -->
     <script type="application/ld+json">

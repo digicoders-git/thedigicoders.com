@@ -46,17 +46,16 @@ if ($uri == 'home' || $uri == 'home/index' || $uri == '') {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="canonical" href="<?php echo $canonical_url; ?>" />
 
-<?php if (!isset($is_blog_details) || !$is_blog_details): ?>
-	<meta name="description"
-		content="<?php echo isset($meta_desc) && !empty($meta_desc) ? htmlspecialchars($meta_desc, ENT_QUOTES, 'UTF-8') : 'DigiCoders Technologies Pvt. Ltd. is the best IT training company in Lucknow offering Summer Training, Internship, Python, Java, PHP, Android, Web Development and Live Project Training.'; ?>">
-	<!-- Twitter Card Tags -->
-	<meta name="twitter:card" content="summary_large_image">
-	<meta name="twitter:site" content="@DigiCodersTech">
-	<meta name="twitter:title" content="DigiCoders Technologies - Best IT Training Institute in Lucknow">
-	<meta name="twitter:description"
-		content="DigiCoders Technologies offers best Summer Training, Internship, Industrial Training, PHP, Python, Java, Android & more in Lucknow.">
-	<meta name="twitter:image" content="https://thedigicoders.com/public/assets/images/logo.jpg">
+<?php if (!empty($meta_desc)): ?>
+	<meta name="description" content="<?php echo htmlspecialchars($meta_desc, ENT_QUOTES, 'UTF-8'); ?>">
 <?php endif; ?>
+<!-- Twitter Card Tags -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@DigiCodersTech">
+<meta name="twitter:title" content="DigiCoders Technologies - Best IT Training Institute in Lucknow">
+<meta name="twitter:description"
+	content="DigiCoders Technologies offers best Summer Training, Internship, Industrial Training, PHP, Python, Java, Android & more in Lucknow.">
+<meta name="twitter:image" content="https://thedigicoders.com/public/assets/images/logo.jpg">
 
 <!-- FAVICONS ICON ============================================= -->
 <link rel="shortcut icon" href="<?= base_url('favicon.ico') ?>" type="image/x-icon">

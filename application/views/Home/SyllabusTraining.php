@@ -5,14 +5,14 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Syllabus Training in Lucknow | Best IT Training - DigiCoders Technologies Pvt. Ltd.</title>
+    <title>Best Syllabus Training in Lucknow | DigiCoders Technologies</title>
     <meta name="description"
-        content="Join the best syllabus training in Lucknow at DigiCoders Technologies Pvt. Ltd. Master the latest technologies through live project-based training and expert guidance.">
+        content="Comprehensive syllabus training in Lucknow at DigiCoders Technologies. Master university IT curriculum through live practical projects and expert guidance.">
     <meta name="keywords"
         content="syllabus training in lucknow, industrial training in lucknow, software training in lucknow, syllabus internship in lucknow, java training in lucknow, php training in lucknow, python training in lucknow, android training in lucknow, best software training institute in lucknow, live project training">
-    <meta property="og:title" content="Syllabus Training in Lucknow | Best IT Training - DigiCoders Technologies Pvt. Ltd." />
+    <meta property="og:title" content="Best Syllabus Training in Lucknow | DigiCoders Technologies" />
     <meta property="og:description"
-        content="Join the best syllabus training in Lucknow at DigiCoders Technologies Pvt. Ltd. Master the latest technologies through live project-based training and expert guidance." />
+        content="Comprehensive syllabus training in Lucknow at DigiCoders Technologies. Master university IT curriculum through live practical projects and expert guidance." />
 
     <!-- Course Schema -->
     <script type="application/ld+json">

@@ -2,13 +2,13 @@
 <html lang="en">
 
 <head>
-    <title>Verify Certificate | Best IT Training - DigiCoders Technologies Pvt. Ltd.</title>
+    <title>Verify Certificate Online | DigiCoders Technologies Lucknow</title>
     <meta name="description"
-        content="Verify your training certificate at DigiCoders Technologies Pvt. Ltd. Enter your mobile number or reference number to validate your credentials for software development courses in Lucknow.">
+        content="Verify your DigiCoders training certificate online. Enter your mobile or reference number to validate credentials for industrial training in Lucknow.">
 
-    <meta property="og:title" content="Verify Certificate | Best IT Training - DigiCoders Technologies Pvt. Ltd." />
+    <meta property="og:title" content="Verify Certificate Online | DigiCoders Technologies Lucknow" />
     <meta property="og:description"
-        content="Verify your training certificate at DigiCoders Technologies Pvt. Ltd. Enter your mobile number or reference number to validate your credentials for software development courses in Lucknow." />
+        content="Verify your DigiCoders training certificate online. Enter your mobile or reference number to validate credentials for industrial training in Lucknow." />
 
     <?php include('include/headerlinks.php') ?>
     <style>
@@ -318,7 +318,7 @@
                             class="company-logo-verify">
 
                         <div class="mb-3">
-                            <h2 class="section-title-premium">Verify Certificate</h2>
+                            <h1 class="section-title-premium">Verify Certificate</h1>
                             <p class="section-subtitle-premium">Validate your training credentials instantly</p>
                         </div>
 

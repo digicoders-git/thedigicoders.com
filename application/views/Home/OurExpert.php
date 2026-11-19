@@ -2,11 +2,14 @@
 <html lang="en">
 
 <head>
-    <title>Our Industry Experts & Mentors | DigiCoders Technologies Lucknow</title>
+    <title>Our Industry Experts & Mentors | DigiCoders Technologies</title>
     <meta name="description"
-        content="Meet the professional mentors and industry experts at DigiCoders Technologies Pvt. Ltd. Our team features top-tier software developers and educators dedicated to career excellence.">
+        content="Meet our experienced mentors and software engineers at DigiCoders Technologies Lucknow, dedicated to training students on real-world industry projects.">
     <meta name="keywords"
         content="IT experts Lucknow, DigiCoders mentors, software trainers, industry experts, software development mentors, best IT trainers in Lucknow">
+    <meta property="og:title" content="Our Industry Experts & Mentors | DigiCoders Technologies" />
+    <meta property="og:description"
+        content="Meet our experienced mentors and software engineers at DigiCoders Technologies Lucknow, dedicated to training students on real-world industry projects." />
 
     <?php include('include/headerlinks.php') ?>
 
