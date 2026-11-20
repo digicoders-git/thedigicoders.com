@@ -2806,12 +2806,6 @@ class Admin extends MY_Controller
 						$upload_status = "false";
 					} else {
 						$upload_status = "true";
-						$source = './public/uploads/placement/' . $filename;
-						$dest = './public/uploads/placement/' . $title_slug . '.webp';
-						if ($this->_convertToWebP($source, $dest)) {
-							unlink($source);
-							$filename = $title_slug . '.webp';
-						}
 					}
 
 
@@ -2865,12 +2859,6 @@ class Admin extends MY_Controller
 						$upload_status = "false";
 					} else {
 						$upload_status = "true";
-						$source = './public/uploads/placement/' . $filename;
-						$dest = './public/uploads/placement/' . $title_slug . '.webp';
-						if ($this->_convertToWebP($source, $dest)) {
-							unlink($source);
-							$filename = $title_slug . '.webp';
-						}
 					}
 				}
 
