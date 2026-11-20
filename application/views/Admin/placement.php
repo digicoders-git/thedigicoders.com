@@ -160,8 +160,8 @@
 						</div>-->
 
 					<div class="form-group mb-3">
-						<label for="">Upload Image </label>
-						<input type="file" id="input-file-now" name="image" class="dropify" required />
+						<label for="">Upload Image <small class="text-danger fw-bold">(Max Size: 100 KB | Formats: JPG, PNG, WEBP)</small></label>
+						<input type="file" id="input-file-now" name="image" class="dropify" data-max-file-size="100K" required />
 					</div>
 					<div class="form-group mb-3">
 						<label for="">Choose status</label>

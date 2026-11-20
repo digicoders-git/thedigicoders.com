@@ -1569,8 +1569,7 @@ class Admin extends MY_Controller
 					} else {
 						echo "error";
 					}
-				} else {
-					echo "Image upload failed.";
+
 				}
 			}
 		} else {
@@ -2455,6 +2454,7 @@ class Admin extends MY_Controller
 					} else {
 						echo "error";
 					}
+
 				}
 			}
 		} else {
@@ -2796,12 +2796,12 @@ class Admin extends MY_Controller
 					}
 					$filename = $title_slug . "." . $ext;
 					$config['upload_path'] = './public/uploads/placement/';
-					$config['allowed_types'] = 'jpg|png|jpeg';
+					$config['allowed_types'] = 'jpg|png|jpeg|JPG|PNG|JPEG|webp|WEBP';
 					$config['max_size'] = 100; // In KB
 					$filesize = $config['max_size'];
 					$config['file_name'] = $filename;
-					$this->upload->initialize($config);
 					$this->load->library('upload', $config);
+					$this->upload->initialize($config);
 					if (!$this->upload->do_upload('image')) {
 						$upload_status = "false";
 					} else {
@@ -2822,8 +2822,16 @@ class Admin extends MY_Controller
 						if ($this->db->insert('placement', $data_arr)) {
 							echo json_encode(array("status" => "success", "msg" => "Picture Successfully Added", "title" => "Successfully Added!", "reload" => "true", "redirect" => 'false'));
 						} else {
-							echo json_encode(array("status" => "error", "msg" => "Something Went Wrong", "title" => "Something went wrong not!", "reload" => "false", "redirect" => 'false'));
+							echo json_encode(array("status" => "error", "msg" => "Database error: Could not insert picture", "title" => "Error", "reload" => "false", "redirect" => 'false'));
 						}
+					} else {
+						$upload_err = strip_tags($this->upload->display_errors());
+						if (stripos($upload_err, 'larger than the permitted size') !== false || stripos($upload_err, 'max_size') !== false) {
+							$upload_err = "Image size 100 KB se jyada nahi hona chahiye. Kripya 100 KB se kam size ki image upload karein.";
+						} elseif (stripos($upload_err, 'filetype') !== false) {
+							$upload_err = "Sirf JPG, JPEG aur PNG image allow hai.";
+						}
+						echo json_encode(array("status" => "error", "msg" => $upload_err ? $upload_err : "Image size 100 KB se jyada nahi hona chahiye.", "title" => "Upload Error!", "reload" => "false", "redirect" => 'false'));
 					}
 				}
 			}
@@ -2847,13 +2855,13 @@ class Admin extends MY_Controller
 					}
 					$filename = $title_slug . "." . $ext;
 					$config['upload_path'] = './public/uploads/placement/';
-					$config['allowed_types'] = 'jpg|png|jpeg';
+					$config['allowed_types'] = 'jpg|png|jpeg|JPG|PNG|JPEG|webp|WEBP';
 					$config['max_size'] = 100; // In KB
 					$filesize = $config['max_size'];
 					$config['file_name'] = $filename;
 					// image upload code initilization
-					$this->upload->initialize($config);
 					$this->load->library('upload', $config);
+					$this->upload->initialize($config);
 
 					if (!$this->upload->do_upload('photo')) {
 						$upload_status = "false";
@@ -2889,6 +2897,7 @@ class Admin extends MY_Controller
 					} else {
 						echo "error";
 					}
+
 				}
 
 				// end here 
@@ -4128,6 +4137,7 @@ class Admin extends MY_Controller
 					} else {
 						echo "error";
 					}
+
 				}
 			}
 		} else {
@@ -4664,6 +4674,7 @@ class Admin extends MY_Controller
 					} else {
 						echo "error";
 					}
+
 				}
 				echo "error";
 				// echo json_encode(array("status" => "error", "msg" => "Something Went Wrong .", "title" => "", "reload" => "true", "redirect" => 'false'));
@@ -5040,6 +5051,7 @@ class Admin extends MY_Controller
 					} else {
 						echo "error";
 					}
+
 				}
 			}
 		} else {
@@ -5154,6 +5166,7 @@ class Admin extends MY_Controller
 					} else {
 						echo "error";
 					}
+
 				}
 			}
 		} else {
@@ -5267,6 +5280,7 @@ class Admin extends MY_Controller
 					} else {
 						echo "error";
 					}
+
 				}
 			}
 		} else {
@@ -5435,6 +5449,7 @@ class Admin extends MY_Controller
 					} else {
 						echo "error";
 					}
+
 				}
 			}
 		} else {
@@ -5578,6 +5593,7 @@ class Admin extends MY_Controller
 					} else {
 						echo "error";
 					}
+
 				}
 			}
 		} else {
@@ -5758,6 +5774,7 @@ class Admin extends MY_Controller
 					} else {
 						echo "error";
 					}
+
 				}
 			}
 		} else {
@@ -5877,6 +5894,7 @@ class Admin extends MY_Controller
 					} else {
 						echo "error";
 					}
+
 				}
 			}
 		} else {
@@ -6048,6 +6066,7 @@ class Admin extends MY_Controller
 					} else {
 						echo "error";
 					}
+
 				}
 			}
 		} else {
@@ -6153,6 +6172,7 @@ class Admin extends MY_Controller
 					} else {
 						echo "error";
 					}
+
 				}
 			}
 		} else {
@@ -6274,6 +6294,7 @@ class Admin extends MY_Controller
 					} else {
 						echo "error";
 					}
+
 				}
 			}
 		} else {
@@ -6394,6 +6415,7 @@ class Admin extends MY_Controller
 					} else {
 						echo "error";
 					}
+
 				}
 			}
 		} else {
@@ -6585,6 +6607,7 @@ class Admin extends MY_Controller
 					} else {
 						echo "error";
 					}
+
 				}
 			}
 		} else {

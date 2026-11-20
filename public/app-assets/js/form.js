@@ -285,19 +285,36 @@ $(document).ready(function () {
                 $('#submitSpin').show();
             },
             success: function (response) {
-                var jsonres = JSON.parse(response);
-                if (jsonres.status == "success") {
-                    iziToast.success({
-                        title: jsonres.title,
-                        message: jsonres.msg,
-                        position: 'topRight'
+                try {
+                    var jsonres = typeof response === 'object' ? response : JSON.parse(response);
+                    if (jsonres.status == "success") {
+                        iziToast.success({
+                            title: jsonres.title,
+                            message: jsonres.msg,
+                            position: 'topRight'
+                        });
+                        $("#galleryModal").modal('hide');
+                        setTimeout(function () {
+                            window.location.reload();
+                        }, 800);
+                    } else {
+                        $("#submitBtn").removeAttr("disabled");
+                        $('#submitSpin').hide();
+                        iziToast.error({
+                            title: jsonres.title ? jsonres.title : 'Error',
+                            message: jsonres.msg ? jsonres.msg : 'Failed to upload picture',
+                            position: 'topRight',
+                        });
+                    }
+                } catch (e) {
+                    $("#submitBtn").removeAttr("disabled");
+                    $('#submitSpin').hide();
+                    iziToast.error({
+                        title: 'Error',
+                        message: 'Server response error: ' + response,
+                        position: 'topRight',
                     });
-                    $("#galleryModal").modal('hide');
-                    setTimeout(function () {
-                        window.location.reload();
-                    }, 800);
                 }
-
             },
             error: function (response) {
                 $("#submitBtn").removeAttr("disabled", false);
@@ -327,19 +344,36 @@ $(document).ready(function () {
                 $('#submitSpin').show();
             },
             success: function (response) {
-                var jsonres = JSON.parse(response);
-                if (jsonres.status == "success") {
-                    iziToast.success({
-                        title: jsonres.title,
-                        message: jsonres.msg,
-                        position: 'topRight'
+                try {
+                    var jsonres = typeof response === 'object' ? response : JSON.parse(response);
+                    if (jsonres.status == "success") {
+                        iziToast.success({
+                            title: jsonres.title,
+                            message: jsonres.msg,
+                            position: 'topRight'
+                        });
+                        $("#galleryModal").modal('hide');
+                        setTimeout(function () {
+                            window.location.reload();
+                        }, 800);
+                    } else {
+                        $("#submitBtn").removeAttr("disabled");
+                        $('#submitSpin').hide();
+                        iziToast.error({
+                            title: jsonres.title ? jsonres.title : 'Error',
+                            message: jsonres.msg ? jsonres.msg : 'Failed to upload picture',
+                            position: 'topRight',
+                        });
+                    }
+                } catch (e) {
+                    $("#submitBtn").removeAttr("disabled");
+                    $('#submitSpin').hide();
+                    iziToast.error({
+                        title: 'Error',
+                        message: 'Server response error: ' + response,
+                        position: 'topRight',
                     });
-                    $("#galleryModal").modal('hide');
-                    setTimeout(function () {
-                        window.location.reload();
-                    }, 800);
                 }
-
             },
             error: function (response) {
                 $("#submitBtn").removeAttr("disabled", false);
