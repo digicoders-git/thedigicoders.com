@@ -140,7 +140,7 @@ $route['hiring-partners'] = 'Home/HiringPartners';
 $route['recruiters'] = 'Home/HiringPartners';
 
 // Technical Training Ad Landing Page
-$route['technical-training'] = 'Home/technical_training';
+$route['job-oriented-winter-training-internship-2027'] = 'Home/jobOrientedWinterInternship2027';
 
 // Success Story Routes (under Training section)
 $route['success-story'] = 'Home/SuccessStory';
