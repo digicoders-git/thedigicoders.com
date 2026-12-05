@@ -2706,7 +2706,7 @@ class Home extends MY_Controller
 	/**
 	 * Dedicated Technical Training & Industrial Training Ad Landing Page (/technical-training)
 	 */
-	public function technical_training()
+	public function jobOrientedWinterInternship2027()
 	{
 		$this->load->model('Placement_model');
 		$this->load->model('Upcoming_batch_model');
@@ -2753,7 +2753,7 @@ class Home extends MY_Controller
 			->get('tbl_contact_numbers')
 			->result();
 
-		$this->load->view('Home/TechnicalTraining', $data);
+		$this->load->view('Home/jobOrientedWinterInternship2027', $data);
 	}
 
 	/**
