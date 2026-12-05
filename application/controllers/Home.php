@@ -2753,7 +2753,7 @@ class Home extends MY_Controller
 			->get('tbl_contact_numbers')
 			->result();
 
-		$this->load->view('Home/jobOrientedWinterInternship2027', $data);
+		$this->load->view('Home/TechnicalTraining', $data);
 	}
 
 	/**
