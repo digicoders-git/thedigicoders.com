@@ -301,7 +301,7 @@
                                     you can build your skills, gain meaningful insights into industry practices, and
                                     make a positive contribution to our team.</p>
 
-                                    <center><b class="p-fromat mt-2">We have team of 10+ years of experienced
+                                    <center><b class="p-fromat mt-2">We have team of 11+ years of experienced
                                             professionals.</b></center>
                             </div>
                         </div>

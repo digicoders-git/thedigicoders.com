@@ -167,6 +167,57 @@
 			z-index: 1;
 			font-style: italic;
 		}
+
+		.rv-video-section {
+			padding: 45px 0 30px;
+			background: #ffffff;
+		}
+
+		.rv-video-card {
+			background: #ffffff;
+			border: 1px solid #e2e8f0;
+			border-radius: 12px;
+			overflow: hidden;
+			box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+			transition: transform 0.25s ease, box-shadow 0.25s ease;
+			height: 100%;
+			display: flex;
+			flex-direction: column;
+		}
+
+		.rv-video-card:hover {
+			transform: translateY(-3px);
+			box-shadow: 0 10px 24px rgba(15, 23, 42, 0.09);
+		}
+
+		.rv-iframe-wrap {
+			position: relative;
+			width: 100%;
+			aspect-ratio: 16 / 9;
+			background: #0f172a;
+			overflow: hidden;
+		}
+
+		.rv-iframe-wrap iframe {
+			position: absolute;
+			inset: 0;
+			width: 100%;
+			height: 100%;
+			border: 0;
+		}
+
+		.rv-card-body {
+			padding: 12px 16px;
+			border-top: 1px solid #f1f5f9;
+			flex: 1 1 auto;
+		}
+
+		.rv-card-desc {
+			font-size: 13.5px;
+			color: #64748b;
+			margin: 0;
+			line-height: 1.55;
+		}
 	</style>
 </head>
 
@@ -183,227 +234,44 @@
 				</div>
 			</div>
 		</div>
-		<br>
-		<div class="container">
-			<div class="row">
-				<div class="col-sm-4">
-					<iframe width="320" height="240" src="https://www.youtube.com/embed/cYpZ-vzxM8Q?si=s4D_EViQ7NgQdjex"
-						title="YouTube video player" frameborder="0"
-						allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-						allowfullscreen></iframe>
-				</div>
-
-				<div class="col-sm-4">
-					<iframe width="320" height="240" src="https://www.youtube.com/embed/UgTT2f0TYF0?si=MpmMoc-zDPXF7cPM"
-						title="YouTube video player" frameborder="0"
-						allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-						allowfullscreen></iframe>
-				</div>
-				<div class="col-sm-4">
-					<iframe width="320" height="240" src="https://www.youtube.com/embed/5HBVcH9l-oY?si=av37Tj-ebfUU7ho7"
-						title="YouTube video player" frameborder="0"
-						allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-						allowfullscreen></iframe>
-				</div>
+		<section class="rv-video-section">
+			<div class="container">
+				<?php if (!empty($review_videos)) { ?>
+					<div class="row">
+						<?php foreach ($review_videos as $rv) {
+							$vid = (!empty($rv->youtube_video_id) && preg_match('/^[A-Za-z0-9_-]{11}$/', $rv->youtube_video_id)) ? $rv->youtube_video_id : '';
+							if ($vid === '') {
+								continue;
+							}
+							$embedSrc = 'https://www.youtube.com/embed/' . $vid;
+							$iframeTitle = !empty($rv->title) ? $rv->title : 'DigiCoders Student Review Video';
+						?>
+							<div class="col-lg-4 col-md-6 col-12 mb-4">
+								<div class="rv-video-card">
+									<div class="rv-iframe-wrap">
+										<iframe src="<?= htmlspecialchars($embedSrc, ENT_QUOTES, 'UTF-8') ?>"
+											title="<?= htmlspecialchars($iframeTitle, ENT_QUOTES, 'UTF-8') ?>"
+											loading="lazy"
+											allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+											referrerpolicy="strict-origin-when-cross-origin"
+											allowfullscreen></iframe>
+									</div>
+									<?php if (!empty($rv->description)) { ?>
+										<div class="rv-card-body">
+											<p class="rv-card-desc"><?= htmlspecialchars($rv->description, ENT_QUOTES, 'UTF-8') ?></p>
+										</div>
+									<?php } ?>
+								</div>
+							</div>
+						<?php } ?>
+					</div>
+				<?php } else { ?>
+					<div class="text-center py-4 text-muted">
+						<p class="mb-0">Student review videos will be updated soon.</p>
+					</div>
+				<?php } ?>
 			</div>
-
-			<div class="row">
-				<div class="col-sm-4">
-					<iframe width="320" height="240" src="https://www.youtube.com/embed/FTcWHH6Ifg0?si=fP1on1FDg7ZBSVwl"
-						title="YouTube video player" frameborder="0"
-						allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-						allowfullscreen></iframe>
-				</div>
-				<div class="col-sm-4">
-					<iframe width="320" height="240" src="https://www.youtube.com/embed/XhS_ddQWn9k?si=3v7Zlvnqy7RB3PR_"
-						title="YouTube video player" frameborder="0"
-						allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-						allowfullscreen></iframe>
-				</div>
-				<div class="col-sm-4">
-					<iframe width="320" height="240" src="https://www.youtube.com/embed/uwcjkCpFYbY?si=wiVAc0pmiypM4Ynn"
-						title="YouTube video player" frameborder="0"
-						allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-						allowfullscreen></iframe>
-				</div>
-			</div>
-			<div class="row">
-				<div class="col-sm-4">
-					<iframe width="320" height="240" src="https://www.youtube.com/embed/4hwfOZnQf-Y?si=Q-J9_VGYtK3MVdqo"
-						title="YouTube video player" frameborder="0"
-						allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-						allowfullscreen></iframe>
-				</div>
-				<div class="col-sm-4">
-					<iframe width="320" height="240" src="https://www.youtube.com/embed/1fjwl1gQ2kU?si=SZnCfyioq_qSEuRi"
-						title="YouTube video player" frameborder="0"
-						allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-						allowfullscreen></iframe>
-				</div>
-				<div class="col-sm-4">
-					<iframe width="320" height="240" src="https://www.youtube.com/embed/t_IHelmsKO0?si=9-gRDp62R1V5wsMK"
-						title="YouTube video player" frameborder="0"
-						allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-						allowfullscreen></iframe>
-				</div>
-			</div>
-			<div class="row">
-				<div class="col-sm-4">
-					<iframe width="320" height="240" src="https://www.youtube.com/embed/Vyl1ce_SUEk?si=VnTjwCYfl9y0nZHy"
-						title="YouTube video player" frameborder="0"
-						allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-						allowfullscreen></iframe>
-				</div>
-				<div class="col-sm-4">
-					<iframe width="320" height="240" src="https://www.youtube.com/embed/rbqgqIxT7kU?si=ZWrDduDIqnUPEs5B"
-						title="YouTube video player" frameborder="0"
-						allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-						allowfullscreen></iframe>
-				</div>
-				<div class="col-sm-4">
-					<iframe width="320" height="240" src="https://www.youtube.com/embed/1AB9LU8XBkM?si=ILTPgrP8Nek_xHvi"
-						title="YouTube video player" frameborder="0"
-						allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-						allowfullscreen></iframe>
-				</div>
-			</div>
-			<div class="row">
-				<div class="col-sm-4">
-					<iframe width="320" height="240" src="https://www.youtube.com/embed/aywPN6-ZHEI?si=bX6JG3Qfl8gT95RM"
-						title="YouTube video player" frameborder="0"
-						allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-						allowfullscreen></iframe>
-				</div>
-				<div class="col-sm-4">
-					<iframe width="320" height="240" src="https://www.youtube.com/embed/caBhGO2C0WE?si=cp3INrlQmFrJe55j"
-						title="YouTube video player" frameborder="0"
-						allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-						allowfullscreen></iframe>
-				</div>
-				<div class="col-sm-4">
-					<iframe width="320" height="240" src="https://www.youtube.com/embed/3cSclU_ZS4g?si=BMqGp70Ak5_RM_AY"
-						title="YouTube video player" frameborder="0"
-						allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-						allowfullscreen></iframe>
-				</div>
-			</div>
-			<div class="row">
-				<div class="col-sm-4">
-					<iframe width="320" height="240" src="https://www.youtube.com/embed/YogPyRt5iM8?si=74ruJGNNXtmi0nWl"
-						title="YouTube video player" frameborder="0"
-						allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-						allowfullscreen></iframe>
-				</div>
-				<div class="col-sm-4">
-					<iframe width="320" height="240" src="https://www.youtube.com/embed/IOuYI8xm6Kg?si=3uLZK-rT3WdtmN0g"
-						title="YouTube video player" frameborder="0"
-						allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-						allowfullscreen></iframe>
-				</div>
-				<div class="col-sm-4">
-					<iframe width="320" height="240" src="https://www.youtube.com/embed/72CVfak6kOI?si=WCTr2SmJsujbw5gc"
-						title="YouTube video player" frameborder="0"
-						allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-						allowfullscreen></iframe>
-				</div>
-			</div>
-			<div class="row">
-				<div class="col-sm-4">
-					<iframe width="320" height="240" src="https://www.youtube.com/embed/xIEFlwXw0Es"
-						title="45 Days Summer Training Students Review | 𝐕𝐢𝐯𝐞𝐤 𝐌𝐢𝐬𝐡𝐫𝐚 Experience at DigiCoders Technologies Lucknow"
-						frameborder="0"
-						allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-						referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-				</div>
-				<div class="col-sm-4">
-					<iframe width="320" height="240" src="https://www.youtube.com/embed/kv8AmiUNGLg"
-						title="45 Days Summer Training Review| 𝐂𝐡𝐚𝐧𝐝𝐚𝐧 𝐏𝐫𝐚𝐣𝐚𝐩𝐚𝐭𝐢 Sharing His Experience at DigiCoders Technologies"
-						frameborder="0"
-						allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-						referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-				</div>
-				<div class="col-sm-4">
-					<iframe width="320" height="240" src="https://www.youtube.com/embed/_faNQYwao3Q"
-						title="Summer Training Students Reviews | 𝐀𝐬𝐡𝐨𝐤 𝐆𝐚𝐮𝐝 Experience at DigiCoders Technologies Lucknow"
-						frameborder="0"
-						allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-						referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-				</div>
-			</div>
-			<div class="row">
-				<div class="col-sm-4">
-				<iframe width="320" height="240" src="https://www.youtube.com/embed/0GBKxgA7VDI"
-					title="45 Days Summer Training Review | 𝐊𝐚𝐥𝐩𝐚𝐧𝐚 𝐘𝐚𝐝𝐚𝐯 Sharing Her Experience at DigiCoders Technologies"
-					frameborder="0"
-					allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-					referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-			</div>
-			<div class="col-sm-4">
-				<iframe width="320" height="240" src="https://www.youtube.com/embed/shL4OIOmDDM"
-					title="Summer Training Students Reviews | 𝐒𝐡𝐢𝐯𝐚𝐦 𝐘𝐚𝐝𝐚𝐯 Experience at DigiCoders Technologies Lucknow"
-					frameborder="0"
-					allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-					referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-			</div>
-			<div class="col-sm-4">
-				<iframe width="320" height="240" src="https://www.youtube.com/embed/TaufHgoyC0g"
-					title="Summer Training Students Reviews | 𝐒𝐚𝐤𝐬𝐡𝐢 𝐘𝐚𝐝𝐚𝐯 Experience at DigiCoders Technologies Lucknow"
-					frameborder="0"
-					allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-					referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-			</div>
-
-		</div>
-<div class="row">
-	<div class="col-sm-4">
-		<iframe width="320" height="240" src="https://www.youtube.com/embed/s2glIgEnHgk"
-			title="DigiCoders Technologies Summer Training Review | 𝐇𝐞𝐞𝐧𝐚 𝐊𝐚𝐮𝐬𝐚𝐫 Experience at DigiCoders Technologies"
-			frameborder="0"
-			allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-			referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-	</div>
-	<div class="col-sm-4">
-		<iframe width="320" height="240" src="https://www.youtube.com/embed/bOqqiwKzAwI"
-			title="DigiCoders Technologies Summer Training Review | 𝐕𝐢𝐤𝐚𝐬 𝐘𝐚𝐝𝐚𝐯 Experience at DigiCoders Lucknow"
-			frameborder="0"
-			allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-			referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-	</div>
-	<div class="col-sm-4">
-		<iframe width="320" height="240" src="https://www.youtube.com/embed/6ySLRO_KlK0"
-			title="Summer Training Students Reviews | 𝐒𝐡𝐢𝐯𝐚 𝐒𝐡𝐚𝐫𝐦𝐚 Experience at DigiCoders Technologies Lucknow"
-			frameborder="0"
-			allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-			referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-	</div>
-</div>
-<div class="row">
-	<div class="col-sm-4">
-		<iframe width="320" height="240" src="https://www.youtube.com/embed/ASfA6gQoFuQ" 
-			title="DigiCoders Technologies Summer Training Review | 𝐌𝐨𝐡𝐢𝐭 𝐊𝐚𝐮𝐬𝐡𝐢𝐤 Experience at DigiCoders Technologies"
-			frameborder="0" 
-			allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
-			referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
-		</iframe>
-	</div>
-	<div class="col-sm-4">
-		<iframe width="320" height="240" src="https://www.youtube.com/embed/9uJrp44wsTE" 
-			title="Summer Training Students Reviews | 𝐒𝐡𝐚𝐠𝐮𝐟𝐭𝐚 𝐙𝐚𝐟𝐚𝐫 Experience at DigiCoders Technologies Lucknow"
-			frameborder="0" 
-			allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
-			referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
-		</iframe>
-	</div>
-	<div class="col-sm-4">
-		<iframe width="320" height="240" src="https://www.youtube.com/embed/PmleASPX03k" 
-			title="DigiCoders Technologies Summer Training Review | 𝐊𝐮𝐧𝐝𝐚𝐧 𝐊𝐡𝐚𝐫𝐰𝐚𝐫 Experience at DigiCoders Lucknow"
-			frameborder="0" 
-			allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
-			referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
-		</iframe>
-	</div>
-
-</div>
+		</section>
 
 		<!-- Premium Student Testimonials Section ==== -->
 		<section class="review-grid-premium">

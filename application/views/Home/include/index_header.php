@@ -1,10 +1,12 @@
 <?php /* Premium Glassmorphism Header — Homepage */ ?>
-<link rel="stylesheet" href="<?= base_url('public') ?>/assets/premium-header.css">
+<link rel="stylesheet" href="<?= base_url('public') ?>/assets/premium-header.css?v=20261128d">
 <!-- Font Awesome 6 loaded once (deferred) to avoid render blocking -->
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
     crossorigin="anonymous" media="print" onload="this.media='all'">
 
 <header class="prem-header" id="prem-site-header">
+
+    <?php include(__DIR__ . '/hiring_marquee.php'); ?>
 
     <!-- TOP BAR -->
     <div class="prem-topbar">
@@ -69,8 +71,7 @@
             <div class="prem-logo">
                 <a href="<?= base_url() ?>">
                     <img fetchpriority="high" src="<?= base_url('public') ?>/assets/images/DigiCoders Logo White.png"
-                        alt="DigiCoders Technologies Logo" title="DigiCoders Technologies"
-                        width="180" height="50">
+                        alt="DigiCoders Technologies Logo" title="DigiCoders Technologies" width="180" height="50">
                 </a>
             </div>
 
@@ -87,6 +88,8 @@
                         <li><a href="<?= base_url() ?>appreciation">Appreciation Letter</a></li>
                         <li><a href="<?= base_url() ?>mou">MOU With Colleges</a></li>
                         <li><a href="<?= base_url() ?>achievements">Certifications & Achievements</a></li>
+                        <li><a href="<?= base_url() ?>our-hiring-partners">Our Hiring Partners</a></li>
+                        <li><a href="<?= base_url() ?>career/apply">Careers / Apply</a></li>
                     </ul>
                 </li>
 
@@ -96,6 +99,7 @@
                         <li><a href="<?= base_url() ?>lucknow-head-office">Lucknow Head Office</a></li>
                         <li><a href="<?= base_url() ?>kanpur-branch">Kanpur Branch</a></li>
                         <li><a href="<?= base_url() ?>gorakhpur-branch">Gorakhpur Branch</a></li>
+                        <li><a href="<?= base_url() ?>qatar-branch">Qatar Branch</a></li>
                     </ul>
                 </li>
 
@@ -113,6 +117,7 @@
                         <li><a href="<?= base_url() ?>faculty-training">Faculty Training</a></li>
                         <li><a href="<?= base_url() ?>quick-links">Quick Links</a></li>
                         <li><a href="<?= base_url() ?>reviews">Student Reviews</a></li>
+                        <li><a href="<?= base_url() ?>success-story">Success Story</a></li>
                     </ul>
                 </li>
 
@@ -178,7 +183,7 @@
                     <a href="<?= base_url() ?>">Home</a>
                 </li>
                 <li
-                    class="prem-mob-parent <?= (strpos($req, 'About') !== false || strpos($req, 'Expert') !== false || strpos($req, 'MOU') !== false || strpos($req, 'Achievement') !== false) ? 'active' : '' ?>">
+                    class="prem-mob-parent <?= (strpos($req, 'About') !== false || strpos($req, 'Expert') !== false || strpos($req, 'MOU') !== false || strpos($req, 'Achievement') !== false || stripos($req, 'career') !== false) ? 'active' : '' ?>">
                     <a href="javascript:void(0)" onclick="premToggleSub(this)">About</a>
                     <ul class="prem-mob-sub">
                         <li><a href="<?= base_url() ?>about">About Us</a></li>
@@ -186,6 +191,8 @@
                         <li><a href="<?= base_url() ?>appreciation">Appreciation Letter</a></li>
                         <li><a href="<?= base_url() ?>mou">MOU With Colleges</a></li>
                         <li><a href="<?= base_url() ?>achievements">Certifications & Achievements</a></li>
+                        <li><a href="<?= base_url() ?>our-hiring-partners">Our Hiring Partners</a></li>
+                        <li><a href="<?= base_url() ?>career/apply">Careers / Apply</a></li>
                     </ul>
                 </li>
                 <li class="prem-mob-parent <?= (strpos($req, 'branch') !== false) ? 'active' : '' ?>">
@@ -194,6 +201,7 @@
                         <li><a href="<?= base_url() ?>lucknow-head-office">Lucknow Head Office</a></li>
                         <li><a href="<?= base_url() ?>kanpur-branch">Kanpur Branch</a></li>
                         <li><a href="<?= base_url() ?>gorakhpur-branch">Gorakhpur Branch</a></li>
+                        <li><a href="<?= base_url() ?>qatar-branch">Qatar Branch</a></li>
                     </ul>
                 </li>
                 <li class="prem-mob-parent <?= (strpos($req, 'Training') !== false) ? 'active' : '' ?>">
@@ -210,6 +218,7 @@
                         <li><a href="<?= base_url() ?>faculty-training">Faculty Training</a></li>
                         <li><a href="<?= base_url() ?>quick-links">Quick Links</a></li>
                         <li><a href="<?= base_url() ?>reviews">Student Reviews</a></li>
+                        <li><a href="<?= base_url() ?>success-story">Success Story</a></li>
                     </ul>
                 </li>
                 <li class="<?= (strpos($req, 'Registration') !== false) ? 'active' : '' ?>">
@@ -311,6 +320,9 @@
     }
     window.addEventListener('scroll', function () {
         var nb = document.getElementById('prem-navbar');
-        if (nb) nb.classList.toggle('scrolled', window.scrollY > 40);
+        var hb = document.getElementById('dg-hiring-bar');
+        var tb = document.querySelector('.prem-topbar');
+        var threshold = (hb ? hb.offsetHeight : 0) + (tb ? tb.offsetHeight : 40);
+        if (nb) nb.classList.toggle('scrolled', window.scrollY > threshold);
     });
 </script>

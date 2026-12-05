@@ -334,7 +334,7 @@
     <!-- Authentic Hero -->
     <section class="branch-hero">
         <div class="container">
-            <div class="hero-badge">Academic Excellence Hub</div>
+            <div class="hero-badge">Academic Excellence Hub &bull; Starting 11 May 2026</div>
             <h1 class="hero-title">Our Gorakhpur Branch</h1>
             <p class="hero-desc">Located within the prestigious Buddha Institute of Technology (BIT) campus, providing a
                 perfect blend of academic rigor and professional technical training.</p>
@@ -391,13 +391,17 @@
                             industry-standard skills by providing hands-on training in the latest technologies right at
                             the campus doorstep.</p>
                         <div class="row mt-4">
-                            <div class="col-6">
+                            <div class="col-sm-4 col-6 mb-2">
                                 <h4 class="fw-bold mb-1" style="color: var(--primary-blue);">Campus Lab</h4>
                                 <p class="small text-muted">Direct BIT Integration</p>
                             </div>
-                            <div class="col-6">
+                            <div class="col-sm-4 col-6 mb-2">
                                 <h4 class="fw-bold mb-1" style="color: var(--primary-blue);">15+ Experts</h4>
                                 <p class="small text-muted">Campus Mentors</p>
+                            </div>
+                            <div class="col-sm-4 col-12">
+                                <h4 class="fw-bold mb-1" style="color: var(--primary-blue);">11 May 2026</h4>
+                                <p class="small text-muted">Branch Starting Date</p>
                             </div>
                         </div>
                     </div>
@@ -406,41 +410,8 @@
         </div>
     </section>
 
-    <!-- Infrastructure -->
-    <section class="infra-section">
-        <div class="container">
-            <div class="section-header text-center">
-                <span>Infrastructure</span>
-                <h2>Gorakhpur Campus Facilities</h2>
-            </div>
-            <div class="infra-grid">
-                <div class="infra-item">
-                    <img loading="lazy" src="<?= base_url('public/assets/images/campus/digicoders-gorakhpur-industrial-training-center.jpg') ?>"
-                        alt="DigiCoders Gorakhpur Industrial Training Center">
-                </div>
-                <div class="infra-item">
-                    <img loading="lazy" src="<?= base_url('public/assets/images/campus/digicoders-gorakhpur-classroom-cs-it-training.jpeg') ?>"
-                        alt="DigiCoders Gorakhpur Classroom CS IT Training">
-                </div>
-                <div class="infra-item">
-                    <img loading="lazy" src="<?= base_url('public/assets/images/gorakhpur-branch-digicoders.jpg') ?>"
-                        alt="DigiCoders Gorakhpur Office Front View">
-                </div>
-                <div class="infra-item">
-                    <img loading="lazy" src="<?= base_url('public/assets/images/campus/digicoders-gorakhpur-placement.jpg') ?>"
-                        alt="DigiCoders Gorakhpur Placement">
-                </div>
-                <div class="infra-item">
-                    <img loading="lazy" src="<?= base_url('public/assets/images/campus/digicoders-gorakhpur-hr-department-office.jpg') ?>"
-                        alt="DigiCoders Gorakhpur HR Department Office">
-                </div>
-                <div class="infra-item">
-                    <img loading="lazy" src="<?= base_url('public/assets/images/campus/best-it-training-institute-gorakhpur-digicoders.jpg') ?>"
-                        alt="Best IT Training Institute Gorakhpur DigiCoders">
-                </div>
-            </div>
-        </div>
-    </section>
+    <!-- Activity Gallery (Dynamic) -->
+    <?php $branch_key = 'gorakhpur'; include(APPPATH . 'views/Home/include/branch_activity_gallery.php'); ?>
 
     <!-- Contact & Map -->
     <section class="contact-map-section" id="location">
@@ -464,14 +435,21 @@
                             <i class="fa-solid fa-phone"></i>
                             <div>
                                 <h4>Phone Numbers</h4>
-                                <p>+91 9801017529, +91 6394296293, +91 9198483820</p>
+                                <p>
+                                    <a href="tel:+919801017529" style="color: inherit; text-decoration: none;">+91 9801017529</a>,
+                                    <a href="tel:+916394296293" style="color: inherit; text-decoration: none;">+91 6394296293</a>,
+                                    <a href="tel:+919198483820" style="color: inherit; text-decoration: none;">+91 9198483820</a>
+                                </p>
                             </div>
                         </div>
                         <div class="contact-item">
                             <i class="fa-solid fa-envelope"></i>
                             <div>
                                 <h4>Email Enquiries</h4>
-                                <p>thedigicoders@gmail.com digicoderstech@gmail.com</p>
+                                <p>
+                                    <a href="mailto:thedigicoders@gmail.com" style="color: inherit; text-decoration: none;">thedigicoders@gmail.com</a><br>
+                                    <a href="mailto:digicoderstech@gmail.com" style="color: inherit; text-decoration: none;">digicoderstech@gmail.com</a>
+                                </p>
                             </div>
                         </div>
                         <div class="contact-item">
@@ -481,12 +459,19 @@
                                 <p>Mon - Sat: 10:00 AM - 07:00 PM</p>
                             </div>
                         </div>
+                        <div class="contact-item">
+                            <i class="fa-solid fa-calendar-check"></i>
+                            <div>
+                                <h4>Starting Date</h4>
+                                <p>11 May 2026</p>
+                            </div>
+                        </div>
                     </div>
                 </div>
                 <div class="col-lg-7">
                     <div class="map-box">
                         <iframe
-                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3386.8704010846063!2d83.2713807!3d26.7388471!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x399147e74ee92b4f%3A0x4fb76c52161857f!2sDigiCoders%20Technologies%20-%20Gorakhpur!5e1!3m2!1sen!2sin!4v1787641348663!5m2!1sen!2sin"
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3386.8704010846063!2d83.2713807!3d26.7388471!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x399147e74ee92b4f%3A0x4fb76c52161857f!2sDigiCoders%20Technologies%20-%20Gorakhpur!5e0!3m2!1sen!2sin!4v1787641348663!5m2!1sen!2sin"
                             width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
                     </div>
                 </div>

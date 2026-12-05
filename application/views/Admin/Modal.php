@@ -538,37 +538,165 @@ if (!empty($table)) {
 
 
 		case "placement":
+			$selected_mode = (!empty($userdata->package_display_mode) && $userdata->package_display_mode === 'actual_package') ? 'actual_package' : 'hide_package';
+			$selected_year = !empty($userdata->placement_year) ? (int) $userdata->placement_year : (int) date('Y');
+			$rec_list = isset($recruiters) ? $recruiters : array();
+			$mode_list = isset($package_modes) ? $package_modes : array(
+				'actual_package' => 'Show Package',
+				'hide_package'   => 'Package Not Show',
+			);
 			?>
-			<form action="<?= base_url() ?>Admin/placement/Update" enctype="multipart/form-data" method="POST" class="form"
-				id="add-event">
-				<input type="hidden" name="id" value="<?= $userdata->id ?>">
-				<label>Upload Image</label>
+			<form action="<?= base_url() ?>Admin/placement/Update" enctype="multipart/form-data" method="POST"
+				id="placement-edit-form">
+				<input type="hidden" name="id" value="<?= (int) $userdata->id ?>">
+
 				<div class="form-group mb-3">
-					<input type="file" id="input-file-now"
-						data-default-file="<?= base_url('public/uploads/placement/') . $userdata->photo; ?>" name="photo"
-						class="dropify" />
+					<label class="form-label">Student Photo <small class="text-muted">(Leave blank to keep existing)</small></label>
+					<input type="file"
+						data-default-file="<?= !empty($userdata->photo) ? base_url('public/uploads/placement/' . rawurlencode($userdata->photo)) : '' ?>"
+						name="photo" class="dropify" accept=".jpg,.jpeg,.png,.webp" data-max-file-size="500K" />
 				</div>
-				<div class="form-group mb-3">
-					<label for="">Choose status</label>
-					<select name="status" id="" class="form-control" required>
-						<option value="banner" <?= ($userdata->banner == 'banner') ? 'selected' : '' ?>>Banner</option>
-						<option value="placement" <?= ($userdata->banner == 'placement') ? 'selected' : '' ?>>Placement</option>
-					</select>
+
+				<div class="row g-2">
+					<div class="col-md-5 mb-3">
+						<label class="form-label">Student Name <span class="text-danger">*</span></label>
+						<input type="text" name="student_name" class="form-control"
+							value="<?= htmlspecialchars((string) ($userdata->student_name ?? ''), ENT_QUOTES, 'UTF-8') ?>"
+							placeholder="Enter Student Name" required />
+					</div>
+					<div class="col-md-4 mb-3">
+						<label class="form-label">College Name <span class="text-danger">*</span></label>
+						<input type="text" name="college_name" class="form-control"
+							value="<?= htmlspecialchars((string) ($userdata->college_name ?? ''), ENT_QUOTES, 'UTF-8') ?>"
+							placeholder="Enter College Name" required />
+					</div>
+					<div class="col-md-3 mb-3">
+						<label class="form-label">Job Role <small class="text-muted">(Optional)</small></label>
+						<input type="text" name="job_role" class="form-control"
+							value="<?= htmlspecialchars((string) ($userdata->job_role ?? ''), ENT_QUOTES, 'UTF-8') ?>"
+							placeholder="e.g. Developer" />
+					</div>
 				</div>
-				<div class="form-group mb-3">
-					<label for="">Image Alt Text</label>
-					<input type="text" name="alt_text" class="form-control" value="<?= htmlspecialchars($userdata->alt_text ?? '', ENT_QUOTES, 'UTF-8') ?>" placeholder="Enter Alt Text" />
+
+				<div class="row g-2">
+					<div class="col-md-7 mb-3">
+						<label class="form-label">Recruiter / Company <span class="text-danger">*</span></label>
+						<select name="recruiter_id" class="form-select" required>
+							<option value="">-- Select Company --</option>
+							<?php foreach ($rec_list as $rec): ?>
+								<?php if ((int) $rec->status === 1 || (int) $rec->id === (int) $userdata->recruiter_id): ?>
+									<option value="<?= (int) $rec->id ?>"
+										<?= ((int) $rec->id === (int) $userdata->recruiter_id) ? 'selected' : '' ?>>
+										<?= htmlspecialchars((string) $rec->name, ENT_QUOTES, 'UTF-8') ?><?= ((int) $rec->status === 0) ? ' (Inactive)' : '' ?>
+									</option>
+								<?php endif; ?>
+							<?php endforeach; ?>
+						</select>
+					</div>
+					<div class="col-md-5 mb-3">
+						<label class="form-label">Placement Year <span class="text-danger">*</span></label>
+						<input type="number" name="placement_year" class="form-control" min="2015" max="<?= (int) date('Y') + 2 ?>"
+							value="<?= $selected_year ?>" required />
+					</div>
 				</div>
-				<div class="form-group mb-3">
-					<label for="">Image Title</label>
-					<input type="text" name="title" class="form-control" value="<?= htmlspecialchars($userdata->title ?? '', ENT_QUOTES, 'UTF-8') ?>" placeholder="Enter Title" />
+
+				<div class="row g-2">
+					<div class="col-md-6 mb-3">
+						<label class="form-label">Package Display Option <span class="text-danger">*</span></label>
+						<select name="package_display_mode" id="edit_package_display_mode" class="form-select" required>
+							<?php foreach ($mode_list as $mkey => $mlabel): ?>
+								<option value="<?= htmlspecialchars($mkey, ENT_QUOTES, 'UTF-8') ?>"
+									<?= ($selected_mode === $mkey) ? 'selected' : '' ?>>
+									<?= htmlspecialchars($mlabel, ENT_QUOTES, 'UTF-8') ?>
+								</option>
+							<?php endforeach; ?>
+						</select>
+					</div>
+					<div class="col-md-6 mb-3" id="edit_package_amount_wrap">
+						<label class="form-label">Package Amount <span class="text-danger" id="edit_pkg_req">*</span></label>
+						<input type="text" name="package_amount" id="edit_package_amount" class="form-control"
+							value="<?= htmlspecialchars((string) ($userdata->package_amount ?? ''), ENT_QUOTES, 'UTF-8') ?>"
+							placeholder="e.g. 4.5 LPA" />
+					</div>
 				</div>
+
+				<div class="row g-2">
+					<div class="col-md-4 mb-3">
+						<label class="form-label">Status</label>
+						<select name="status" class="form-select">
+							<option value="true" <?= ($userdata->status === 'true') ? 'selected' : '' ?>>Active</option>
+							<option value="false" <?= ($userdata->status === 'false') ? 'selected' : '' ?>>Inactive</option>
+						</select>
+					</div>
+					<div class="col-md-4 mb-3">
+						<label class="form-label">Display Priority <small class="text-muted">(Higher = top)</small></label>
+						<input type="number" name="display_order" class="form-control"
+							value="<?= (int) ($userdata->display_order ?? 0) ?>" />
+					</div>
+					<div class="col-md-4 mb-3">
+						<label class="form-label">Top 10 Featured <small class="text-muted">(Order 1-10)</small></label>
+						<div class="input-group">
+							<div class="input-group-text">
+								<input class="form-check-input mt-0" type="checkbox" name="is_featured" value="1"
+									<?= !empty($userdata->is_featured) ? 'checked' : '' ?>
+									aria-label="Feature in Top 10" title="Feature in Top 10" />
+							</div>
+							<input type="number" name="featured_order" class="form-control" min="0" max="10"
+								value="<?= (int) ($userdata->featured_order ?? 0) ?>" />
+						</div>
+					</div>
+				</div>
+
 				<div class="modal-footer">
 					<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-					<button type="submit" class="btn btn-primary" id="submitBtn"><i class="fa fa-spinner fa-spin"
-							style="display:none;" id="submitSpin"></i>&ensp;Update</button>
+					<button type="submit" class="btn btn-primary" id="editPlacementSubmitBtn">Update Placement</button>
 				</div>
 			</form>
+			<script>
+				$('.dropify').dropify();
+				function toggleEditPackageAmount() {
+					var mode = $('#edit_package_display_mode').val();
+					if (mode === 'actual_package') {
+						$('#edit_package_amount_wrap').show();
+						$('#edit_package_amount').prop('required', true);
+						$('#edit_pkg_req').show();
+					} else {
+						$('#edit_package_amount').prop('required', false).val('');
+						$('#edit_pkg_req').hide();
+						$('#edit_package_amount_wrap').hide();
+					}
+				}
+				toggleEditPackageAmount();
+				$('#edit_package_display_mode').on('change', toggleEditPackageAmount);
+
+				$('#placement-edit-form').on('submit', function(e) {
+					e.preventDefault();
+					var fd = new FormData(this);
+					var btn = $('#editPlacementSubmitBtn').prop('disabled', true).text('Saving...');
+					$.ajax({
+						url: $(this).attr('action'),
+						type: 'POST',
+						data: fd,
+						contentType: false,
+						cache: false,
+						processData: false,
+						success: function(res) {
+							var obj = JSON.parse(res);
+							if (obj.status === 'success') {
+								iziToast.success({ title: obj.title || 'Success', message: obj.msg, position: 'topRight' });
+								setTimeout(function() { location.reload(); }, 600);
+							} else {
+								iziToast.error({ title: obj.title || 'Error', message: obj.msg, position: 'topRight' });
+								btn.prop('disabled', false).text('Update Placement');
+							}
+						},
+						error: function() {
+							iziToast.error({ title: 'Error', message: 'Failed to update placement.', position: 'topRight' });
+							btn.prop('disabled', false).text('Update Placement');
+						}
+					});
+				});
+			</script>
 			<?php
 			break;
 
@@ -2331,15 +2459,23 @@ if (!empty($table)) {
 		case "tbl_recruiters":
 			?>
 			<form action="<?= base_url() ?>Admin/ManageRecruiters/Update" enctype="multipart/form-data" method="POST" id="recruiter-edit-form">
-				<input type="hidden" name="id" value="<?= $userdata->id; ?>" />
+				<input type="hidden" name="id" value="<?= (int) $userdata->id; ?>" />
 				<div class="form-group mb-3">
-					<label class="form-label">Recruiter Name</label>
-					<input type="text" class="form-control" name="name" value="<?= $userdata->name; ?>" placeholder="Enter Recruiter Name" required />
+					<label class="form-label">Company / Recruiter Name <span class="text-danger">*</span></label>
+					<input type="text" class="form-control" name="name" value="<?= htmlspecialchars((string) $userdata->name, ENT_QUOTES, 'UTF-8'); ?>" placeholder="Enter Company Name" required />
 				</div>
 				<div class="form-group mb-3">
-					<label class="form-label">Logo Image</label>
-					<input type="file" name="image" class="dropify" data-default-file="<?= base_url('public/uploads/recruiters/') . $userdata->logo; ?>" />
-					<small class="text-muted">Leave blank to keep current logo</small>
+					<label class="form-label">Company Logo</label>
+					<input type="file" name="image" class="dropify" accept=".png,.jpg,.jpeg,.webp,.gif" data-max-file-size="500K"
+						data-default-file="<?= !empty($userdata->logo) ? base_url('public/uploads/recruiters/' . rawurlencode($userdata->logo)) : ''; ?>" />
+					<small class="text-muted">Leave blank to keep current logo (Max 500 KB)</small>
+				</div>
+				<div class="form-group mb-3">
+					<label class="form-label">Status</label>
+					<select name="status" class="form-select">
+						<option value="1" <?= ((int) $userdata->status === 1) ? 'selected' : '' ?>>Active</option>
+						<option value="0" <?= ((int) $userdata->status === 0) ? 'selected' : '' ?>>Inactive</option>
+					</select>
 				</div>
 				<div class="modal-footer">
 					<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
@@ -2361,13 +2497,262 @@ if (!empty($table)) {
 						success: function(data) {
 							var obj = JSON.parse(data);
 							if (obj.status == 'success') {
-								location.reload();
+								iziToast.success({ title: 'Updated', message: obj.msg, position: 'topRight' });
+								setTimeout(function() { location.reload(); }, 600);
 							} else {
-								alert(obj.msg);
+								iziToast.error({ title: obj.title || 'Error', message: obj.msg, position: 'topRight' });
 							}
 						}
 					});
 				});
+			</script>
+			<?php
+			break;
+
+		case "success_stories":
+			$edit_vid = htmlspecialchars((string) ($userdata->youtube_video_id ?? ''), ENT_QUOTES, 'UTF-8');
+			$edit_embed = preg_match('/^[A-Za-z0-9_-]{11}$/', (string) ($userdata->youtube_video_id ?? ''))
+				? 'https://www.youtube.com/embed/' . $userdata->youtube_video_id
+				: '';
+			?>
+			<form action="<?= base_url('Admin/ManageSuccessStories/Update') ?>" method="POST" id="success-story-edit-form">
+				<input type="hidden" name="id" value="<?= (int) $userdata->id ?>" />
+				<div class="form-group mb-3">
+					<label class="form-label">Title</label>
+					<input type="text" class="form-control" name="title"
+						value="<?= htmlspecialchars((string) ($userdata->title ?? ''), ENT_QUOTES, 'UTF-8') ?>"
+						placeholder="e.g. Success Story 1 (Optional)" />
+				</div>
+				<div class="form-group mb-3">
+					<label class="form-label">Description <small class="text-muted">(Optional)</small></label>
+					<textarea class="form-control" name="description" rows="2"
+						placeholder="Optional short story summary"><?= htmlspecialchars((string) ($userdata->description ?? ''), ENT_QUOTES, 'UTF-8') ?></textarea>
+				</div>
+				<div class="form-group mb-2">
+					<label class="form-label">YouTube URL <span class="text-danger">*</span></label>
+					<input type="url" class="form-control" name="youtube_url" id="edit_ss_youtube_url"
+						value="<?= htmlspecialchars((string) ($userdata->youtube_url ?? ''), ENT_QUOTES, 'UTF-8') ?>"
+						placeholder="https://youtu.be/... or https://www.youtube.com/watch?v=..." required />
+					<small class="text-danger d-none mt-1" id="edit_ss_url_err">Please enter a valid YouTube URL (youtu.be, watch?v=, embed, or shorts).</small>
+				</div>
+
+				<!-- Live Responsive 16:9 YouTube Iframe Preview -->
+				<div class="mb-3 <?= ($edit_embed !== '') ? '' : 'd-none' ?>" id="edit_ss_preview_wrap">
+					<label class="form-label small text-muted mb-1">Video Preview</label>
+					<div class="ratio ratio-16x9 border rounded overflow-hidden bg-light">
+						<iframe id="edit_ss_preview_iframe"
+							src="<?= htmlspecialchars($edit_embed, ENT_QUOTES, 'UTF-8') ?>"
+							title="Success Story Preview" frameborder="0"
+							allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+							referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+					</div>
+				</div>
+
+				<div class="row g-2">
+					<div class="col-md-6 mb-3">
+						<label class="form-label">Status</label>
+						<select name="status" class="form-select">
+							<option value="1" <?= ((int) $userdata->status === 1) ? 'selected' : '' ?>>Active</option>
+							<option value="0" <?= ((int) $userdata->status === 0) ? 'selected' : '' ?>>Inactive</option>
+						</select>
+					</div>
+					<div class="col-md-6 mb-3">
+						<label class="form-label">Sort Order</label>
+						<input type="number" class="form-control" name="sort_order"
+							value="<?= (int) $userdata->sort_order ?>" required />
+					</div>
+				</div>
+
+				<div class="modal-footer">
+					<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+					<button type="submit" class="btn btn-primary" id="editSsSubmitBtn">Update Success Story</button>
+				</div>
+			</form>
+			<script>
+				function extractYtIdEdit(url) {
+					url = $.trim(url || '');
+					if (!url) return '';
+					if (!/^https?:\/\//i.test(url)) url = 'https://' + url;
+					try {
+						var u = new URL(url);
+						var host = u.hostname.toLowerCase();
+						var allowed = ['youtube.com', 'www.youtube.com', 'm.youtube.com', 'music.youtube.com', 'youtu.be', 'www.youtu.be', 'youtube-nocookie.com', 'www.youtube-nocookie.com'];
+						if (allowed.indexOf(host) === -1) return '';
+						var vid = '';
+						if (host === 'youtu.be' || host === 'www.youtu.be') {
+							vid = u.pathname.replace(/^\/+/, '').split('/')[0] || '';
+						} else {
+							vid = u.searchParams.get('v') || '';
+							if (!vid) {
+								var m = u.pathname.match(/^\/(?:embed|shorts|live|v)\/([A-Za-z0-9_-]{11})(?:[/?#]|$)/i);
+								if (m) vid = m[1];
+							}
+						}
+						return /^[A-Za-z0-9_-]{11}$/.test(vid) ? vid : '';
+					} catch (e) {
+						return '';
+					}
+				}
+
+				$('#edit_ss_youtube_url').on('input paste change', function() {
+					var val = $(this).val();
+					var vid = extractYtIdEdit(val);
+					if (vid) {
+						$('#edit_ss_url_err').addClass('d-none');
+						$('#edit_ss_preview_iframe').attr('src', 'https://www.youtube.com/embed/' + vid);
+						$('#edit_ss_preview_wrap').removeClass('d-none');
+					} else {
+						$('#edit_ss_preview_wrap').addClass('d-none');
+						$('#edit_ss_preview_iframe').attr('src', '');
+						if ($.trim(val) !== '') {
+							$('#edit_ss_url_err').removeClass('d-none');
+						} else {
+							$('#edit_ss_url_err').addClass('d-none');
+						}
+					}
+				});
+
+				$('#success-story-edit-form').on('submit', function(e) {
+					e.preventDefault();
+					var vid = extractYtIdEdit($('#edit_ss_youtube_url').val());
+					if (!vid) {
+						$('#edit_ss_url_err').removeClass('d-none');
+						return;
+					}
+					var btn = $('#editSsSubmitBtn').prop('disabled', true).text('Saving...');
+					$.post($(this).attr('action'), $(this).serialize(), function(res) {
+						var obj = JSON.parse(res);
+						if (obj.status === 'success') {
+							iziToast.success({ title: obj.title || 'Updated', message: obj.msg, position: 'topRight' });
+							setTimeout(function() { location.reload(); }, 600);
+						} else {
+							iziToast.error({ title: obj.title || 'Error', message: obj.msg, position: 'topRight' });
+							btn.prop('disabled', false).text('Update Success Story');
+						}
+					}).fail(function() {
+						iziToast.error({ title: 'Error', message: 'Failed to save changes.', position: 'topRight' });
+						btn.prop('disabled', false).text('Update Success Story');
+					});
+				});
+			</script>
+			<?php
+			break;
+
+		case "review_videos":
+			$rv_vid = (!empty($userdata->youtube_video_id) && preg_match('/^[A-Za-z0-9_-]{11}$/', $userdata->youtube_video_id)) ? $userdata->youtube_video_id : '';
+			$rv_embed = $rv_vid ? 'https://www.youtube.com/embed/' . $rv_vid : '';
+			?>
+			<form action="<?= base_url('Admin/ManageReviewVideos/Update') ?>" method="POST" id="review-video-edit-form">
+				<input type="hidden" name="id" value="<?= (int) $userdata->id ?>" required />
+				<div class="row">
+					<div class="col-md-12 mb-3">
+						<label class="form-label fw-semibold">Video Title <small class="text-muted">(Optional)</small></label>
+						<input type="text" name="title" class="form-control" maxlength="255" placeholder="e.g., Summer Training Review" value="<?= htmlspecialchars((string) ($userdata->title ?? ''), ENT_QUOTES, 'UTF-8') ?>">
+					</div>
+					<div class="col-md-12 mb-3">
+						<label class="form-label fw-semibold">YouTube Video URL <span class="text-danger">*</span></label>
+						<input type="url" name="youtube_url" id="edit_rv_youtube_url" class="form-control" required maxlength="500" placeholder="https://www.youtube.com/watch?v=... or https://youtu.be/... or https://www.youtube.com/shorts/..." value="<?= htmlspecialchars((string) ($userdata->youtube_url ?? ''), ENT_QUOTES, 'UTF-8') ?>">
+						<small class="text-danger d-none" id="edit_rv_url_err">Please enter a valid YouTube video URL (youtube.com, youtu.be, or youtube.com/shorts).</small>
+					</div>
+					<div class="col-md-12 mb-3">
+						<div id="edit_rv_preview_wrap" class="border rounded p-2 bg-light <?= empty($rv_embed) ? 'd-none' : '' ?>">
+							<div class="small fw-semibold text-muted mb-2"><i class="bi bi-play-btn text-danger me-1"></i>Live Video Preview</div>
+							<div class="ratio ratio-16x9">
+								<iframe id="edit_rv_preview_iframe" src="<?= htmlspecialchars($rv_embed, ENT_QUOTES, 'UTF-8') ?>" title="YouTube Video Preview" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="border:0;border-radius:6px;"></iframe>
+							</div>
+						</div>
+					</div>
+					<div class="col-md-12 mb-3">
+						<label class="form-label fw-semibold">Short Description <small class="text-muted">(Optional)</small></label>
+						<textarea name="description" class="form-control" rows="2" placeholder="Optional short student feedback summary"><?= htmlspecialchars((string) ($userdata->description ?? ''), ENT_QUOTES, 'UTF-8') ?></textarea>
+					</div>
+					<div class="col-md-6 mb-3">
+						<label class="form-label fw-semibold">Status</label>
+						<select name="status" class="form-control form-select">
+							<option value="1" <?= ((int) $userdata->status === 1) ? 'selected' : '' ?>>Active</option>
+							<option value="0" <?= ((int) $userdata->status === 0) ? 'selected' : '' ?>>Inactive</option>
+						</select>
+					</div>
+					<div class="col-md-6 mb-3">
+						<label class="form-label fw-semibold">Display Order</label>
+						<input type="number" name="sort_order" class="form-control" min="0" value="<?= (int) $userdata->sort_order ?>">
+					</div>
+				</div>
+				<div class="modal-footer px-0 pb-0">
+					<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+					<button type="submit" class="btn btn-primary" id="editRvSubmitBtn">Update Review Video</button>
+				</div>
+			</form>
+			<script>
+				(function() {
+					function parseRvYtId(url) {
+						if (typeof window.extractYouTubeId === 'function') {
+							return window.extractYouTubeId(url);
+						}
+						url = $.trim(url || '');
+						if (!url) return '';
+						if (!/^https?:\/\//i.test(url)) url = 'https://' + url;
+						try {
+							var u = new URL(url);
+							var h = u.hostname.toLowerCase();
+							var allowed = ['youtube.com','www.youtube.com','m.youtube.com','music.youtube.com','youtu.be','www.youtu.be','youtube-nocookie.com','www.youtube-nocookie.com'];
+							if (allowed.indexOf(h) === -1) return '';
+							var vid = (h === 'youtu.be' || h === 'www.youtu.be')
+								? (u.pathname.replace(/^\/+/, '').split('/')[0] || '')
+								: (u.searchParams.get('v') || (function() {
+									var m = u.pathname.match(/^\/(?:embed|shorts|live|v)\/([A-Za-z0-9_-]{11})(?:[/?#]|$)/i);
+									return m ? m[1] : '';
+								})());
+							return /^[A-Za-z0-9_-]{11}$/.test(vid) ? vid : '';
+						} catch (e) { return ''; }
+					}
+
+					$('#edit_rv_youtube_url').on('input paste change', function() {
+						var val = $(this).val();
+						var vid = parseRvYtId(val);
+						if (vid) {
+							$('#edit_rv_url_err').addClass('d-none');
+							$('#edit_rv_preview_iframe').attr('src', 'https://www.youtube.com/embed/' + vid);
+							$('#edit_rv_preview_wrap').removeClass('d-none');
+						} else {
+							$('#edit_rv_preview_wrap').addClass('d-none');
+							$('#edit_rv_preview_iframe').attr('src', '');
+							if ($.trim(val) !== '') {
+								$('#edit_rv_url_err').removeClass('d-none');
+							} else {
+								$('#edit_rv_url_err').addClass('d-none');
+							}
+						}
+					});
+
+					$('#review-video-edit-form').on('submit', function(e) {
+						e.preventDefault();
+						var vid = parseRvYtId($('#edit_rv_youtube_url').val());
+						if (!vid) {
+							$('#edit_rv_url_err').removeClass('d-none');
+							return;
+						}
+						var btn = $('#editRvSubmitBtn').prop('disabled', true).text('Saving...');
+						$.post($(this).attr('action'), $(this).serialize(), function(res) {
+							try {
+								var obj = (typeof res === 'string') ? JSON.parse(res) : res;
+								if (obj.status === 'success') {
+									iziToast.success({ title: obj.title || 'Updated', message: obj.msg, position: 'topRight' });
+									setTimeout(function() { location.reload(); }, 600);
+								} else {
+									iziToast.error({ title: obj.title || 'Error', message: obj.msg || 'Unable to update video.', position: 'topRight' });
+									btn.prop('disabled', false).text('Update Review Video');
+								}
+							} catch (err) {
+								iziToast.error({ title: 'Error', message: 'Unexpected server response.', position: 'topRight' });
+								btn.prop('disabled', false).text('Update Review Video');
+							}
+						}).fail(function() {
+							iziToast.error({ title: 'Error', message: 'Failed to save changes.', position: 'topRight' });
+							btn.prop('disabled', false).text('Update Review Video');
+						});
+					});
+				})();
 			</script>
 			<?php
 			break;

@@ -74,7 +74,7 @@ if (
 	&& empty($_SERVER['QUERY_STRING'])
 ) {
 	$_pc_uri = strtolower(trim((string) parse_url(isset($_SERVER['REQUEST_URI']) ? $_SERVER['REQUEST_URI'] : '/', PHP_URL_PATH), '/'));
-	$_pc_exclude = '#(^|/)(admin|adminai|aiassistant|apis|api|auth|blog-details|blogdetails|student|user|login|logout|register|registration|pay|payment|payfee|pay-fee|razorpay|cashfree|checkout|verify|download|receipt|clear_cache|test|diag|captcha|ajax|save|submit|enquiry|contact|webinar|project|certificate|dashboard|profile|panel|cron|sitemap)#i';
+	$_pc_exclude = '#(^|/)(admin|adminai|aiassistant|apis|api|auth|blog-details|blogdetails|career|student|user|login|logout|register|registration|pay|payment|payfee|pay-fee|razorpay|cashfree|checkout|verify|download|receipt|clear_cache|test|diag|captcha|ajax|save|submit|enquiry|contact|webinar|project|certificate|dashboard|profile|panel|cron|sitemap)#i';
 	if ($_pc_uri === '' || !preg_match($_pc_exclude, $_pc_uri)) {
 		$_pc_dir = __DIR__ . DIRECTORY_SEPARATOR . 'application' . DIRECTORY_SEPARATOR . 'cache' . DIRECTORY_SEPARATOR . 'html_pages' . DIRECTORY_SEPARATOR;
 		$_pc_file = $_pc_dir . md5($_pc_uri === '' ? '__home__' : $_pc_uri) . '.html';

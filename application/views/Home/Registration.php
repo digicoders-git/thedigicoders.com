@@ -694,10 +694,13 @@
                                                 <span class="text-danger">*</span></label>
                                             <div class="custom-clg-dropdown">
                                                 <input type="text" id="college-search" class="form-control"
-                                                    placeholder="Search your college name..." autocomplete="off"
+                                                    placeholder="Search or enter your college name..." autocomplete="off"
                                                     required>
                                                 <input type="hidden" name="College" id="college-hidden" required>
                                                 <div id="college-list"></div>
+                                                <small id="custom-college-hint" class="text-primary font-weight-bold mt-1 d-none" style="font-size: 0.78rem;">
+                                                    <i class="fas fa-plus-circle mr-1"></i> Custom college will be added: <span id="custom-college-name-preview"></span>
+                                                </small>
                                             </div>
                                         </div>
                                     </div>
@@ -899,61 +902,138 @@
         }
 
         let allCollegesGlobal = [];
+        let selectedCollegeIsCustom = false;
 
-        function selectCollege(name, id) {
+        function escapeHtmlClg(str) {
+            return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+        }
+
+        function updateCustomCollegeHint(isCustom, name) {
+            const hint = document.getElementById('custom-college-hint');
+            const preview = document.getElementById('custom-college-name-preview');
+            if (!hint || !preview) return;
+            if (isCustom && name && name.trim().length > 0) {
+                preview.textContent = name.trim();
+                hint.classList.remove('d-none');
+            } else {
+                hint.classList.add('d-none');
+            }
+        }
+
+        function selectCollege(name, id, isCustom = false) {
             const searchInput = document.getElementById('college-search');
             const hiddenInput = document.getElementById('college-hidden');
             const listDiv = document.getElementById('college-list');
+            selectedCollegeIsCustom = !!isCustom;
             if (searchInput) searchInput.value = name;
-            if (hiddenInput) hiddenInput.value = id || name;
+            if (hiddenInput) hiddenInput.value = isCustom ? name.trim() : (id || name);
             if (listDiv) listDiv.style.display = "none";
+            updateCustomCollegeHint(selectedCollegeIsCustom, name);
+        }
+
+        function syncCollegeFromInput(rawVal) {
+            const trimmed = (rawVal || '').trim();
+            const hiddenInput = document.getElementById('college-hidden');
+            if (!trimmed) {
+                selectedCollegeIsCustom = false;
+                if (hiddenInput) hiddenInput.value = '';
+                updateCustomCollegeHint(false, '');
+                return;
+            }
+            const exactMatch = allCollegesGlobal.find(c => {
+                let cname = typeof c === 'string' ? c : (c.collegeName || c.college_name || c.name || "");
+                return cname.trim().toLowerCase() === trimmed.toLowerCase();
+            });
+            if (exactMatch) {
+                let cname = typeof exactMatch === 'string' ? exactMatch : (exactMatch.collegeName || exactMatch.college_name || exactMatch.name || "");
+                let cid = typeof exactMatch === 'string' ? exactMatch : (exactMatch._id || exactMatch.id || cname);
+                selectedCollegeIsCustom = false;
+                if (hiddenInput) hiddenInput.value = cid;
+                updateCustomCollegeHint(false, '');
+            } else {
+                selectedCollegeIsCustom = true;
+                if (hiddenInput) hiddenInput.value = trimmed;
+                updateCustomCollegeHint(true, trimmed);
+            }
         }
 
         function renderColleges(filter = "") {
             const listDiv = document.getElementById('college-list');
             if (!listDiv) return;
 
+            const trimmedFilter = (filter || '').trim();
+            const lowerFilter = trimmedFilter.toLowerCase();
             let html = "";
             let count = 0;
+            let hasExactMatch = false;
+
             allCollegesGlobal.forEach(c => {
                 let cname = typeof c === 'string' ? c : (c.collegeName || c.college_name || c.name || "");
                 let cid = typeof c === 'string' ? c : (c._id || c.id || cname);
-                if (cname && cname.toLowerCase().includes(filter.toLowerCase()) && count < 50) {
-                    html += `<div class="p-2 border-bottom dropdown-item-clg" style="cursor:pointer;" onclick="selectCollege('${cname.replace(/'/g, "\\'")}', '${cid}')">${cname}</div>`;
-                    count++;
+                if (cname) {
+                    if (lowerFilter && cname.trim().toLowerCase() === lowerFilter) {
+                        hasExactMatch = true;
+                    }
+                    if (cname.toLowerCase().includes(lowerFilter) && count < 50) {
+                        html += `<div class="p-2 border-bottom dropdown-item-clg" style="cursor:pointer;" data-name="${escapeHtmlClg(cname)}" data-id="${escapeHtmlClg(cid)}" data-custom="0">${escapeHtmlClg(cname)}</div>`;
+                        count++;
+                    }
                 }
             });
-            listDiv.innerHTML = html || "<div class='p-2'>No matches found</div>";
+
+            if (trimmedFilter.length >= 2 && !hasExactMatch) {
+                html += `<div class="p-2 border-bottom dropdown-item-clg dropdown-item-custom-clg" style="cursor:pointer; background:#eff6ff; color:#006DAB; font-weight:700;" data-name="${escapeHtmlClg(trimmedFilter)}" data-id="" data-custom="1"><i class="fas fa-plus-circle mr-1"></i> Add Custom College: "${escapeHtmlClg(trimmedFilter)}"</div>`;
+            }
+
+            listDiv.innerHTML = html || "<div class='p-2 text-muted'>Type your college name to add it...</div>";
         }
 
         function fetchColleges() {
+            const searchInput = document.getElementById('college-search');
+            const listDiv = document.getElementById('college-list');
+
+            if (listDiv) {
+                listDiv.addEventListener('click', (e) => {
+                    const item = e.target.closest('.dropdown-item-clg');
+                    if (item) {
+                        const name = item.getAttribute('data-name') || '';
+                        const id = item.getAttribute('data-id') || '';
+                        const isCustom = item.getAttribute('data-custom') === '1';
+                        selectCollege(name, id, isCustom);
+                    }
+                });
+            }
+
+            if (searchInput) {
+                searchInput.addEventListener('focus', () => {
+                    if (listDiv) {
+                        listDiv.style.display = "block";
+                        renderColleges(searchInput.value);
+                    }
+                });
+                searchInput.addEventListener('input', (e) => {
+                    syncCollegeFromInput(e.target.value);
+                    if (listDiv) {
+                        listDiv.style.display = "block";
+                        renderColleges(e.target.value);
+                    }
+                });
+            }
+
+            document.addEventListener('click', (e) => {
+                if (listDiv && !e.target.closest('.custom-clg-dropdown')) {
+                    listDiv.style.display = "none";
+                }
+            });
+
             fetch(API_BASE + '/college/names')
                 .then(res => res.json())
                 .then(res => {
                     allCollegesGlobal = res.colleges || res.data || (Array.isArray(res) ? res : []);
-                    // console.log("College Data Loaded:", allCollegesGlobal.length);
-
-                    const searchInput = document.getElementById('college-search');
-                    const listDiv = document.getElementById('college-list');
-
-                    if (searchInput) {
-                        searchInput.addEventListener('focus', () => {
-                            listDiv.style.display = "block";
-                            renderColleges(searchInput.value);
-                        });
-                        searchInput.addEventListener('input', (e) => {
-                            listDiv.style.display = "block";
-                            renderColleges(e.target.value);
-                        });
+                    if (searchInput && searchInput.value.trim() !== '') {
+                        syncCollegeFromInput(searchInput.value);
                     }
-
-                    document.addEventListener('click', (e) => {
-                        if (!e.target.closest('.custom-clg-dropdown')) {
-                            listDiv.style.display = "none";
-                        }
-                    });
-                })
-            // .catch(e => console.error("Error fetching colleges:", e));
+                });
         }
 
         function fetchBranches() {
@@ -1065,12 +1145,14 @@
                 }
             });
 
-            // Special check for College hidden input if the search is empty
-            if ($('#college-search').val() === '') {
+            // Special check for College hidden input and sync custom college text
+            let collegeSearchVal = ($('#college-search').val() || '').trim();
+            if (collegeSearchVal === '') {
                  isValid = false;
                  if (!firstInvalid) firstInvalid = $('#college-search');
                  $('#college-search').css('border', '1px solid red');
             } else {
+                 syncCollegeFromInput(collegeSearchVal);
                  $('#college-search').css('border', '');
             }
 
@@ -1104,8 +1186,9 @@
                 fatherName: $('#fname').val(),
                 email: $('#email2').val(),
                 alternateMobile: $('#mob2').val(),
-                collegeName: $('#college-hidden').val(),
-                // collegeName: $('#college-search').val(),
+                collegeName: $('#college-hidden').val() || ($('#college-search').val() || '').trim(),
+                isCustomCollege: selectedCollegeIsCustom,
+                customCollegeName: selectedCollegeIsCustom ? ($('#college-search').val() || '').trim() : '',
                 paymentType: $('input[name="Fee"]:checked').val(),
                 amount: $('#amount').val(),
                 paymentMethod: 'online'

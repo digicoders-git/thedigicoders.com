@@ -539,7 +539,9 @@
                         <div class="col-lg-3 col-md-4 col-sm-12">
                             <div class="sticky-sidebar">
                                 <?php
-                                $placements = $this->db->query("select * from placement where banner='banner' and status='true' order by id desc limit 12")->result();
+                                $CI_pl_sb = &get_instance();
+                                $CI_pl_sb->load->model('Placement_model');
+                                $placements = $CI_pl_sb->Placement_model->get_placements(array('sort' => 'latest'), 12, 0);
                                 if (!empty($placements)) {
                                     ?>
                                     <div class="sidebar-card sidebar-placement-card" style="margin-top: 0 !important;">
@@ -548,21 +550,7 @@
                                                 style="color: var(--blue); font-weight: 800; font-size: 16px; letter-spacing: 1px;">
                                                 LATEST PLACEMENT</h5>
                                         </div>
-                                        <div class="sidebar-swiper-container"
-                                            style="max-height: 250px; overflow: hidden; background: #f8fbff;">
-                                            <div class="swiper side-placement-swiper">
-                                                <div class="swiper-wrapper">
-                                                    <?php foreach ($placements as $p) { ?>
-                                                        <div class="swiper-slide">
-                                                            <img loading="lazy" src="<?= base_url('public/uploads/placement/') . $p->photo ?>"
-                                                            	alt="<?= htmlspecialchars($p->alt_text ?: 'Success Story', ENT_QUOTES, 'UTF-8') ?>"
-                                                            	title="<?= htmlspecialchars($p->title ?: 'Success Story', ENT_QUOTES, 'UTF-8') ?>"
-                                                                style="height: 250px; width: 100%; object-fit: contain;">
-                                                        </div>
-                                                    <?php } ?>
-                                                </div>
-                                            </div>
-                                        </div>
+                                        <?php include(APPPATH . 'views/Home/include/sidebar_placement_widget.php'); ?>
 
                                         <div class="p-3 pt-2">
                                             <?php $contacts = $this->db->get_where('tbl_contact_numbers', ['status' => 'true'])->result(); ?>
@@ -618,7 +606,7 @@
                                             <li><span>Certification</span> <span class="value">Govt. Regd.</span></li>
                                             <li><span>Training Mode</span> <span class="value">Offline/Online</span>
                                             </li>
-                                            <li><span>Experience</span> <span class="value">10+ Years</span></li>
+                                            <li><span>Experience</span> <span class="value">11+ Years</span></li>
                                         </ul>
                                     </div>
                                 </div>

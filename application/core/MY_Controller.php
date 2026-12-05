@@ -34,13 +34,19 @@ class MY_Controller extends CI_Controller
 			"couponcount" => 0,
 			"fnl" => 0,
 			"totalbatch" => 0,
-			"totalteacher" => 0
+			"totalteacher" => 0,
+			"newhiringcount" => 0
 		);
 
 		if ($is_admin) {
 			$admin_login_query = $this->db->select('tnx_password')->get("admin_login");
 			$admin_login = $admin_login_query ? $admin_login_query->row() : null;
 			$tnxpass = (isset($admin_login) && isset($admin_login->tnx_password)) ? $admin_login->tnx_password : "";
+
+			$prev_debug = $this->db->db_debug;
+			$this->db->db_debug = FALSE;
+			$hiring_new_q = $this->db->where('application_status', 'New')->count_all_results('tbl_hiring_applications');
+			$this->db->db_debug = $prev_debug;
 
 			$counts = array(
 				"contactcount" => $this->db_safe_count('contact', array("status" => "true")),
@@ -55,7 +61,8 @@ class MY_Controller extends CI_Controller
 				"couponcount" => $this->db_safe_count('tbl_coupon'),
 				"fnl" => $this->db_safe_count('final_year_project', array("status" => "true")),
 				"totalbatch" => $this->db_safe_count('tbl_batch'),
-				"totalteacher" => $this->db_safe_count('tbl_teacher')
+				"totalteacher" => $this->db_safe_count('tbl_teacher'),
+				"newhiringcount" => (int) $hiring_new_q
 			);
 		}
 

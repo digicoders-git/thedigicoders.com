@@ -227,6 +227,10 @@
                                 <i class="ri-time-fill"></i>
                                 <p>Mon - Sat | 10:00 AM - 07:00 PM</p>
                             </div>
+                            <div class="info-meta">
+                                <i class="ri-calendar-event-fill"></i>
+                                <p>Started On: 14 Feb 2019</p>
+                            </div>
                         </div>
                         <a href="<?= base_url('home/lucknowbranch') ?>" class="branch-btn-simple">
                             Know More
@@ -258,6 +262,10 @@
                                 <i class="ri-time-fill"></i>
                                 <p>Mon - Sat | 10:00 AM - 07:00 PM</p>
                             </div>
+                            <div class="info-meta">
+                                <i class="ri-calendar-event-fill"></i>
+                                <p>Started On: 16 Feb 2025</p>
+                            </div>
                         </div>
                         <a href="<?= base_url('home/kanpurbranch') ?>" class="branch-btn-simple">
                             Know More
@@ -288,6 +296,10 @@
                             <div class="info-meta">
                                 <i class="ri-time-fill"></i>
                                 <p>Mon - Sat | 10:00 AM - 07:00 PM</p>
+                            </div>
+                            <div class="info-meta">
+                                <i class="ri-calendar-event-fill"></i>
+                                <p>Started On: 11 May 2026</p>
                             </div>
                         </div>
                         <a href="<?= base_url('home/gorakhpurbranch') ?>" class="branch-btn-simple">

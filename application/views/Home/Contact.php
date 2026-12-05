@@ -251,6 +251,38 @@
             border-radius: 0px;
             display: block;
         }
+
+        .map-frame {
+            width: 100%;
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            background: #f8fafc;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+        }
+
+        .map-frame iframe {
+            width: 100%;
+            height: 220px;
+            border: 0;
+            display: block;
+        }
+
+        @media (max-width: 991px) {
+            .sticky-sidebar {
+                margin-top: 20px !important;
+            }
+        }
+
+        @media (max-width: 767px) {
+            .contact-bx.premium-form {
+                margin-top: -30px !important;
+            }
+
+            .map-frame iframe {
+                height: 240px;
+            }
+        }
     </style>
     <?php include('include/headerlinks.php') ?>
 </head>
@@ -405,27 +437,33 @@
 
                     <!-- Maps -->
                     <div class="row mt-2">
-                        <div class="col-md-4 mb-3">
+                        <div class="col-lg-4 col-md-6 col-12 mb-3">
                             <div class="map-frame">
                                 <iframe
                                     src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3558.9013562650925!2d80.93581361451977!3d26.874874968188852!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x399bfd90f852511b%3A0xea3004cdf494ecbb!2sDigiCoders%20Technologies%20Private%20Limited!5e0!3m2!1sen!2sin!4v1597993165278!5m2!1sen!2sin"
-                                    width="100%" height="200" frameborder="0" style="border:0;"
+                                    width="100%" height="220" frameborder="0" style="border:0;" loading="lazy"
+                                    referrerpolicy="no-referrer-when-downgrade"
+                                    title="DigiCoders Technologies Lucknow Head Office Map"
                                     allowfullscreen=""></iframe>
                             </div>
                         </div>
-                        <div class="col-md-4 mb-3">
+                        <div class="col-lg-4 col-md-6 col-12 mb-3">
                             <div class="map-frame">
                                 <iframe
                                     src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3573.440432457619!2d80.327792!3d26.409260000000003!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMjbCsDI0JzMzLjMiTiA4MMKwMTknNDAuMSJF!5e0!3m2!1sen!2sin!4v1777553158899!5m2!1sen!2sin"
-                                    width="100%" height="200" frameborder="0" style="border:0;"
+                                    width="100%" height="220" frameborder="0" style="border:0;" loading="lazy"
+                                    referrerpolicy="no-referrer-when-downgrade"
+                                    title="DigiCoders Technologies Kanpur Branch Map"
                                     allowfullscreen=""></iframe>
                             </div>
                         </div>
-                        <div class="col-md-4 mb-3">
+                        <div class="col-lg-4 col-md-12 col-12 mb-3">
                             <div class="map-frame">
                                 <iframe
-                                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3386.8704010846063!2d83.2713807!3d26.7388471!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x399147e74ee92b4f%3A0x4fb76c52161857f!2sDigiCoders%20Technologies%20-%20Gorakhpur!5e1!3m2!1sen!2sin!4v1787641348663!5m2!1sen!2sin"
-                                    width="100%" height="200" frameborder="0" style="border:0;"
+                                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3386.8704010846063!2d83.2713807!3d26.7388471!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x399147e74ee92b4f%3A0x4fb76c52161857f!2sDigiCoders%20Technologies%20-%20Gorakhpur!5e0!3m2!1sen!2sin!4v1787641348663!5m2!1sen!2sin"
+                                    width="100%" height="220" frameborder="0" style="border:0;" loading="lazy"
+                                    referrerpolicy="no-referrer-when-downgrade"
+                                    title="DigiCoders Technologies Gorakhpur Branch Map"
                                     allowfullscreen=""></iframe>
                             </div>
                         </div>
@@ -436,7 +474,9 @@
                 <div class="col-lg-3 mb-4">
                     <div class="sticky-sidebar" style="margin-top: -80px;">
                         <?php
-                        $placements = $this->db->query("select * from placement where banner='banner' and status='true' order by id desc limit 12")->result();
+                        $CI_pl_sb = &get_instance();
+                                $CI_pl_sb->load->model('Placement_model');
+                                $placements = $CI_pl_sb->Placement_model->get_placements(array('sort' => 'latest'), 12, 0);
                         if (!empty($placements)) {
                             ?>
                             <div class="sidebar-card sidebar-placement-card" style="margin-top: 0 !important;">
@@ -445,21 +485,7 @@
                                         style="color: var(--blue); font-weight: 800; font-size: 16px; letter-spacing: 1px;">
                                         LATEST PLACEMENT</h5>
                                 </div>
-                                <div class="sidebar-swiper-container"
-                                    style="max-height: 250px; overflow: hidden; background: #f8fbff;">
-                                    <div class="swiper side-placement-swiper">
-                                        <div class="swiper-wrapper">
-                                            <?php foreach ($placements as $p) { ?>
-                                                <div class="swiper-slide">
-                                                     <img loading="lazy" src="<?= base_url('public/uploads/placement/') . $p->photo ?>"
-                                                         alt="<?= htmlspecialchars($p->alt_text ?: 'DigiCoders Technologies Student Placement Success Story', ENT_QUOTES, 'UTF-8') ?>"
-                                                         title="<?= htmlspecialchars($p->title ?: 'Student Placement Success Story', ENT_QUOTES, 'UTF-8') ?>"
-                                                         style="height: 250px; width: 100%; object-fit: contain;">
-                                                </div>
-                                            <?php } ?>
-                                        </div>
-                                    </div>
-                                </div>
+                                <?php include(APPPATH . 'views/Home/include/sidebar_placement_widget.php'); ?>
 
                                 <div class="p-3 pt-2">
                                     <?php $contacts = $this->db->get_where('tbl_contact_numbers', ['status' => 'true'])->result(); ?>
@@ -515,7 +541,7 @@
                                     <li><span>Certification</span> <span class="value">Govt. Regd.</span></li>
                                     <li><span>Training Mode</span> <span class="value">Offline/Online</span>
                                     </li>
-                                    <li><span>Experience</span> <span class="value">10+ Years</span></li>
+                                    <li><span>Experience</span> <span class="value">11+ Years</span></li>
                                 </ul>
                             </div>
                         </div>

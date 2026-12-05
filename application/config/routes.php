@@ -105,20 +105,46 @@ $route['terms-condition'] = 'Home/term_condition';
 $route['refund-policy'] = 'Home/refund_policy';
 $route['return-policy'] = 'Home/ReturnPolicy';
 $route['shipping-policy'] = 'Home/ShippingPolicy';
+$route['disclaimer'] = 'Home/Disclaimer';
+$route['cookie-policy'] = 'Home/CookiePolicy';
 $route['interview-questions'] = 'Home/Interviewqns';
 $route['download-fee-receipt'] = 'Home/DownloadFeeReciept';
 $route['pay-fee'] = 'Home/PayFee';
+$route['pay-fee/check-due'] = 'Home/check_student_due';
+$route['pay-fee/create-order'] = 'Home/create_student_fee_order';
+$route['pay-fee/verify-payment'] = 'Home/verify_student_fee_payment';
 $route['pay-fee/(:any)'] = 'Home/PayFee/$1';
 
 // Branch routes
 $route['lucknow-head-office'] = 'Home/LucknowBranch';
 $route['kanpur-branch'] = 'Home/KanpurBranch';
 $route['gorakhpur-branch'] = 'Home/GorakhpurBranch';
+$route['qatar-branch'] = 'Home/QatarBranch';
+$route['qatar'] = 'Home/QatarBranch';
 // Clean Blog API Endpoint
 $route['api/blogs'] = 'Apis/V1/GetAllBlogs';
 $route['api/blogs/track-view'] = 'Apis/V1/TrackBlogView';
 // Clean Placement API Endpoint
 $route['api/placements'] = 'Apis/V1/GetAllPlacements';
+$route['api/placements/html'] = 'Apis/V1/GetPlacementCardsHtml';
+$route['api/placements/embed'] = 'Apis/V1/PlacementEmbedJs';
+
+// Career / Hiring Routes
+$route['career'] = 'Career/apply';
+$route['career/apply'] = 'Career/apply';
+$route['career/submit'] = 'Career/submit';
+
+// Hiring Partners / Recruiters Routes
+$route['our-hiring-partners'] = 'Home/HiringPartners';
+$route['hiring-partners'] = 'Home/HiringPartners';
+$route['recruiters'] = 'Home/HiringPartners';
+
+// Technical Training Ad Landing Page
+$route['technical-training'] = 'Home/technical_training';
+
+// Success Story Routes (under Training section)
+$route['success-story'] = 'Home/SuccessStory';
+$route['success-stories'] = 'Home/SuccessStory';
 
 $route['(:any)'] = 'Home/coursepage/$1';
 

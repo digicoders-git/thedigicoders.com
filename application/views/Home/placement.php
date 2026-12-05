@@ -2,259 +2,488 @@
 <html lang="en">
 
 <head>
-    <title>Our Placements | Success Stories - DigiCoders Technologies</title>
-    <meta name="description"
-        content="Explore the success stories and placement records of DigiCoders Technologies. See our students placed in top IT companies and their journey to success.">
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Our Placements | Student Placement Success - DigiCoders Technologies</title>
+	<meta name="description"
+		content="Celebrating our talented students who have successfully started their careers with leading IT companies through DigiCoders Technologies.">
+	<meta property="og:title" content="Our Placements | Student Placement Success - DigiCoders Technologies" />
+	<meta property="og:description"
+		content="Explore verified student placement records, hiring companies, batch years, and packages at DigiCoders Technologies." />
+	<link rel="canonical" href="<?= base_url('placement') ?>" />
 
-    <meta property="og:title" content="Our Placements | Success Stories - DigiCoders Technologies" />
-    <meta property="og:description"
-        content="Explore the success stories and placement records of DigiCoders Technologies. See our students placed in top IT companies and their journey to success." />
+	<?php include('include/headerlinks.php') ?>
+	<?php include(APPPATH . 'views/Home/include/placement_card_styles.php'); ?>
 
-    <style>
-        .page-banner {
-            height: 300px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            position: relative;
-            background: linear-gradient(135deg, rgba(0, 109, 171, 0.9) 0%, rgba(231, 96, 40, 0.8) 100%),
-                url('<?= base_url("public/assets/images/banner/dct_banner.jpg") ?>');
-            background-size: cover;
-            background-position: center;
-            overflow: hidden;
-        }
+	<style>
+		:root {
+			--pl-orange: #E76028;
+			--pl-green: #00964C;
+			--pl-blue: #006DAB;
+			--pl-navy: #0B2545;
+			--pl-slate: #475569;
+			--pl-border: #E2E8F0;
+			--pl-surface: #FFFFFF;
+			--pl-bg: #EEF4FB;
+		}
 
-        .page-banner h1 {
-            font-size: 2.8rem;
-            font-weight: 800;
-            color: #fff;
-            margin: 0;
-            text-transform: uppercase;
-            letter-spacing: -1.5px;
-            text-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-        }
+		.placement-showcase-wrap {
+			background:
+				radial-gradient(circle at 12% 20%, rgba(0, 109, 171, 0.12) 0%, transparent 42%),
+				radial-gradient(circle at 88% 28%, rgba(231, 96, 40, 0.10) 0%, transparent 40%),
+				radial-gradient(circle at 50% 82%, rgba(0, 150, 76, 0.09) 0%, transparent 45%),
+				var(--pl-bg);
+			padding-bottom: 65px;
+		}
 
-        .page-banner p {
-            color: rgba(255, 255, 255, 0.95);
-            font-size: 1.2rem;
-            font-weight: 500;
-            margin-top: 15px;
-            letter-spacing: 0.5px;
-        }
+		/* Standard Site Hero Banner matching Contact/About/HiringPartners */
+		.page-banner {
+			height: 300px;
+			display: flex;
+			align-items: center;
+			position: relative;
+			background-size: cover;
+			background-position: center;
+			overflow: hidden;
+			border-radius: 0;
+			margin-bottom: 0;
+			padding-bottom: 0;
+		}
 
-        .page-banner-entry {
-            position: relative;
-            z-index: 2;
-        }
+		.page-banner::before {
+			content: '';
+			position: absolute;
+			top: 0;
+			left: 0;
+			right: 0;
+			bottom: 0;
+			background: linear-gradient(135deg, rgba(0, 109, 171, 0.9) 0%, rgba(231, 96, 40, 0.8) 100%);
+			z-index: 1;
+		}
 
-        @media (max-width: 768px) {
-            .page-banner {
-                height: 250px;
-            }
+		.page-banner::after {
+			content: none !important;
+		}
 
-            .page-banner h1 {
-                font-size: 1.8rem;
-                letter-spacing: -1px;
-            }
+		.page-banner-entry {
+			position: relative;
+			z-index: 2;
+		}
 
-            .page-banner p {
-                font-size: 1rem;
-            }
-        }
+		.page-banner h1 {
+			font-size: 2.5rem;
+			font-weight: 600;
+			margin: 0;
+			letter-spacing: -1px;
+			text-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+		}
 
-        .section-title {
-            font-size: 2rem;
-            font-weight: 600;
-            color: #006DAB;
-            text-align: center;
-            margin: 50px 0 30px;
-            text-transform: uppercase;
-            letter-spacing: -1px;
-            position: relative;
-            padding-bottom: 15px;
-        }
+		.page-banner p {
+			color: rgba(255, 255, 255, 0.95);
+			font-size: 1.25rem;
+			font-weight: 400;
+			margin-top: 12px;
+			letter-spacing: 0.3px;
+		}
 
-        .section-title::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 60px;
-            height: 4px;
-            background: #E76028;
-        }
+		/* Filter & Sort Toolbar */
+		.pl-toolbar {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 14px;
+			flex-wrap: wrap;
+			margin-top: 32px;
+			margin-bottom: 24px;
+		}
 
-        .testimonial-bx {
-            border: none;
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
-            border-radius: 12px;
-            overflow: hidden;
-            transition: all 0.3s ease;
-        }
+		.pl-year-filters {
+			display: flex;
+			align-items: center;
+			flex-wrap: wrap;
+			gap: 8px;
+		}
 
-        .testimonial-bx img {
-            width: 100%;
-            display: block;
-        }
+		.pl-filter-pill {
+			display: inline-flex;
+			align-items: center;
+			gap: 6px;
+			padding: 6px 13px;
+			border-radius: 6px;
+			font-size: 13px;
+			font-weight: 500;
+			text-decoration: none !important;
+			background: rgba(255, 255, 255, 0.82);
+			backdrop-filter: blur(10px);
+			-webkit-backdrop-filter: blur(10px);
+			color: var(--pl-navy);
+			border: 1px solid rgba(203, 213, 225, 0.75);
+			transition: all 0.2s ease;
+			box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+		}
 
-        .ttr-box.portfolio-bx {
-            border: none !important;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
-            border-radius: 12px;
-            overflow: hidden;
-            background: #fff;
-            padding: 0 !important;
-            margin-bottom: 30px;
-         
-        }
+		.pl-filter-pill:hover {
+			border-color: rgba(0, 109, 171, 0.45);
+			color: var(--pl-blue);
+			background: rgba(255, 255, 255, 0.96);
+			transform: translateY(-1px);
+		}
 
-        /* Stable Grid System to prevent overlapping */
-        .placement-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 25px;
-            list-style: none;
-            padding: 0;
-            margin: 0;
-        }
+		.pl-filter-pill.active-all {
+			background: linear-gradient(90deg, #E76028 0%, #F07B3F 100%);
+			color: #fff !important;
+			border-color: transparent;
+			box-shadow: 0 4px 12px rgba(231, 96, 40, 0.25);
+		}
 
-        .placement-swiper {
-            width: 100%;
-            overflow: hidden;
-            padding: 20px 0;
-        }
+		.pl-filter-pill.active-year {
+			background: var(--pl-blue);
+			color: #fff !important;
+			border-color: transparent;
+			box-shadow: 0 4px 12px rgba(0, 109, 171, 0.25);
+		}
 
-        .placement-swiper .swiper-wrapper {
-            transition-timing-function: linear !important;
-        }
+		.pl-sort-wrap {
+			display: inline-flex;
+			align-items: center;
+			background: transparent;
+			border: none;
+			padding: 0;
+			margin: 0;
+			box-shadow: none;
+		}
 
-        .placement-swiper .swiper-slide {
-            width: 320px;
-            aspect-ratio: 1/1;
-        }
+		select.pl-sort-select,
+		.bootstrap-select.pl-sort-select > .dropdown-toggle {
+			border: 1px solid rgba(203, 213, 225, 0.85) !important;
+			outline: none !important;
+			background: rgba(255, 255, 255, 0.90) !important;
+			border-radius: 6px !important;
+			font-size: 13px !important;
+			font-weight: 500 !important;
+			color: var(--pl-navy) !important;
+			padding: 6px 28px 6px 12px !important;
+			height: auto !important;
+			box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04) !important;
+			cursor: pointer;
+		}
 
-        @media (max-width: 768px) {
-            .section-title {
-                font-size: 1.8rem;
-            }
+		.bootstrap-select.pl-sort-select {
+			border: none !important;
+			background: transparent !important;
+			padding: 0 !important;
+			box-shadow: none !important;
+			width: auto !important;
+			min-width: 155px;
+		}
 
-            .placement-grid { grid-template-columns: repeat(2, 1fr); gap: 15px; }
+		.bootstrap-select.pl-sort-select .dropdown-menu {
+			border-radius: 6px !important;
+			font-size: 13px !important;
+		}
 
-            .placement-swiper .swiper-slide {
-                width: 220px;
-            }
-        }
-    </style>
-    <?php include('include/headerlinks.php') ?>
+		/* Glassmorphism Placement Cards Grid (4 per row on Laptop/Desktop) */
+		.pl-cards-grid {
+			display: grid;
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+			gap: 18px;
+		}
+
+		/* Card styles loaded from include/placement_card_styles.php */
+
+		/* Bottom Summary & Pagination Bar */
+		.pl-footer-bar {
+			margin-top: 38px;
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			flex-wrap: wrap;
+			gap: 18px;
+		}
+
+		.pl-total-pill {
+			background: rgba(255, 255, 255, 0.78);
+			backdrop-filter: blur(12px);
+			-webkit-backdrop-filter: blur(12px);
+			border: 1.5px solid rgba(255, 255, 255, 0.92);
+			border-radius: 6px;
+			padding: 8px 16px;
+			display: inline-flex;
+			align-items: center;
+			gap: 8px;
+			box-shadow: 0 6px 16px rgba(15, 23, 42, 0.05);
+			font-size: 14px;
+			font-weight: 600;
+			color: var(--pl-navy);
+			margin: 0 auto;
+		}
+
+		.pl-total-pill i {
+			color: var(--pl-blue);
+			font-size: 16px;
+		}
+
+		.pl-total-pill span.pl-count-accent {
+			color: var(--pl-orange);
+			font-weight: 700;
+		}
+
+		.pl-pagination {
+			display: flex;
+			align-items: center;
+			gap: 6px;
+			flex-wrap: wrap;
+			margin: 0 auto;
+		}
+
+		.pl-page-btn {
+			min-width: 38px;
+			height: 38px;
+			padding: 0 11px;
+			border-radius: 50%;
+			border: 1px solid rgba(255, 255, 255, 0.9);
+			background: rgba(255, 255, 255, 0.75);
+			backdrop-filter: blur(8px);
+			color: var(--pl-navy);
+			font-size: 14px;
+			font-weight: 600;
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			text-decoration: none !important;
+			transition: all 0.2s ease;
+			box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+		}
+
+		.pl-page-btn:hover {
+			border-color: var(--pl-blue);
+			color: var(--pl-blue);
+		}
+
+		.pl-page-btn.active {
+			background: var(--pl-blue);
+			border-color: var(--pl-blue);
+			color: #fff !important;
+			box-shadow: 0 4px 12px rgba(0, 109, 171, 0.28);
+		}
+
+		.pl-page-btn.disabled {
+			opacity: 0.45;
+			pointer-events: none;
+		}
+
+		.pl-empty-box {
+			background: rgba(255, 255, 255, 0.78);
+			backdrop-filter: blur(14px);
+			border: 1.5px dashed rgba(148, 163, 184, 0.6);
+			border-radius: 18px;
+			padding: 55px 25px;
+			text-align: center;
+			max-width: 580px;
+			margin: 20px auto;
+		}
+
+		.pl-empty-box i {
+			font-size: 38px;
+			color: var(--pl-blue);
+			margin-bottom: 14px;
+		}
+
+		@media (max-width: 1099px) {
+			.pl-cards-grid {
+				grid-template-columns: repeat(3, minmax(0, 1fr));
+			}
+		}
+
+		@media (max-width: 991px) {
+			.pl-cards-grid {
+				grid-template-columns: repeat(2, minmax(0, 1fr));
+			}
+		}
+
+		@media (max-width: 575px) {
+			.pl-cards-grid {
+				grid-template-columns: 1fr;
+			}
+
+			.pl-year-filters {
+				width: 100%;
+				overflow-x: auto;
+				flex-wrap: nowrap;
+				padding-bottom: 4px;
+				-webkit-overflow-scrolling: touch;
+			}
+
+			.pl-filter-pill {
+				flex-shrink: 0;
+				padding: 6px 11px;
+				font-size: 12.5px;
+			}
+
+			.pl-sort-wrap {
+				width: 100%;
+			}
+
+			.pl-sort-select,
+			.bootstrap-select.pl-sort-select {
+				width: 100% !important;
+			}
+
+			.page-banner {
+				height: 250px;
+				padding-bottom: 0;
+			}
+
+			.page-banner h1 {
+				font-size: 2rem;
+				letter-spacing: -1px;
+			}
+
+			.page-banner p {
+				font-size: 1rem;
+			}
+
+			.pl-student-photo-box {
+				width: 108px;
+				height: 108px;
+			}
+		}
+	</style>
 </head>
 
 <body>
-    <?php include('include/header.php') ?>
+	<?php include('include/header.php') ?>
 
-    <!-- Content -->
-    <div class="page-content bg-white">
-        <div class="page-banner">
-            <div class="container">
-                <div class="page-banner-entry">
-                    <h1>Placement By DigiCoders</h1>
-                    <p>Celebrating the Success of Our Shining Stars</p>
-                </div>
-            </div>
-        </div>
+	<?php
+	$build_filter_url = function ($yearVal, $sortVal, $pageVal = 1) {
+		$params = array();
+		if ($yearVal !== '' && $yearVal !== 'all') {
+			$params['year'] = $yearVal;
+		}
+		if ($sortVal !== '' && $sortVal !== 'latest') {
+			$params['sort'] = $sortVal;
+		}
+		if ((int) $pageVal > 1) {
+			$params['page'] = (int) $pageVal;
+		}
+		return base_url('placement') . (!empty($params) ? '?' . http_build_query($params) : '');
+	};
+	?>
 
-        <div class="container">
-            <h3 class="section-title">Recent Placement</h3>
-            <div class="section-area p-0 m-0">
-                <div class="swiper placement-swiper">
-                    <div class="swiper-wrapper">
-                        <?php foreach ($banner as $bannerdata) { ?>
-                            <div class="swiper-slide">
-                                <div class="testimonial-bx p-0">
-                                    <img loading="lazy" class="lazy" src="<?= base_url('public/assets/images/loader2.jpg') ?>"
-                                        data-src="<?= base_url('public/uploads/placement/') . $bannerdata->photo ?>"
-                                        alt="<?= htmlspecialchars($bannerdata->alt_text ?: 'Recent Student Placement Success Story - DigiCoders Technologies', ENT_QUOTES, 'UTF-8') ?>" 
-                                        title="<?= htmlspecialchars($bannerdata->title ?: 'DigiCoders Student Placement', ENT_QUOTES, 'UTF-8') ?>">
-                                </div>
-                            </div>
-                        <?php } ?>
-                    </div>
-                </div>
-            </div>
-        </div>
+	<div class="page-content placement-showcase-wrap">
+		<!-- Hero Header -->
+		<div class="page-banner"
+			style="background-image:url(<?= base_url('public') ?>/assets/images/banner/dct_banner.jpg);">
+			<div class="container">
+				<div class="page-banner-entry text-center">
+					<h1 class="text-white">Our Placements</h1>
+					<p class="text-white mt-3 lead opacity-8">Celebrating our talented students who have successfully started their careers with leading companies.</p>
+				</div>
+			</div>
+		</div>
 
-        <div class="container">
-            <h3 class="section-title">Top Placement</h3>
-            <div class="section-area p-0 m-0">
-                <ul class="placement-grid magnific-image">
-                    <?php foreach ($placeement as $placementdata) { ?>
-                        <li>
-                            <div class="ttr-box portfolio-bx">
-                                <div class="ttr-media media-ov2 media-effect">
-                                    <a href="javascript:void(0);">
-                                        <img loading="lazy" class="lazy" src="<?= base_url('public') ?>/assets/images/Loader1.jpg"
-                                            data-src="<?= base_url('public/uploads/placement/') . $placementdata->photo; ?>"
-                                            alt="<?= htmlspecialchars($placementdata->alt_text ?: 'DigiCoders Technologies Top Placement Success Story', ENT_QUOTES, 'UTF-8') ?>" 
-                                            title="<?= htmlspecialchars($placementdata->title ?: 'Top IT Placement Success Story - DigiCoders', ENT_QUOTES, 'UTF-8') ?>" />
-                                    </a>
-                                    <div class="ov-box">
-                                        <div class="overlay-icon align-m">
-                                            <a href="<?= base_url('public/uploads/placement/') . $placementdata->photo; ?>"
-                                                class="magnific-anchor" title="Top Placement">
-                                                <i class="ti-search"></i>
-                                            </a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </li>
-                    <?php } ?>
-                </ul>
-            </div>
-        </div>
-    </div>
-    <!-- Content END-->
+		<div class="container">
+			<!-- Year Filter & Sorting Toolbar -->
+			<div class="pl-toolbar">
+				<div class="pl-year-filters" role="navigation" aria-label="Filter placements by year">
+					<a href="<?= $build_filter_url('all', $selected_sort, 1) ?>"
+						class="pl-filter-pill <?= ($selected_year === 'all') ? 'active-all' : '' ?>">
+						<i class="fa fa-th-large" aria-hidden="true"></i> All Placements
+					</a>
+					<?php if (!empty($years)): ?>
+						<?php foreach ($years as $y): ?>
+							<a href="<?= $build_filter_url((string) $y, $selected_sort, 1) ?>"
+								class="pl-filter-pill <?= ((string) $selected_year === (string) $y) ? 'active-year' : '' ?>">
+								<i class="fa fa-calendar" aria-hidden="true"></i> <?= (int) $y ?>
+							</a>
+						<?php endforeach; ?>
+					<?php endif; ?>
+				</div>
 
+				<form method="GET" action="<?= base_url('placement') ?>" class="pl-sort-wrap">
+					<?php if ($selected_year !== 'all'): ?>
+						<input type="hidden" name="year" value="<?= htmlspecialchars($selected_year, ENT_QUOTES, 'UTF-8') ?>" />
+					<?php endif; ?>
+					<select name="sort" class="pl-sort-select" aria-label="Sort placements" onchange="this.form.submit()">
+						<option value="latest" <?= ($selected_sort === 'latest') ? 'selected' : '' ?>>Latest Year First</option>
+						<option value="oldest" <?= ($selected_sort === 'oldest') ? 'selected' : '' ?>>Oldest Year First</option>
+					</select>
+				</form>
+			</div>
 
+			<!-- Placement Student Cards -->
+			<?php if (!empty($placements)): ?>
+				<div class="pl-cards-grid">
+					<?php foreach ($placements as $row): ?>
+						<?php include(APPPATH . 'views/Home/include/placement_card.php'); ?>
+					<?php endforeach; ?>
+				</div>
 
+				<!-- Footer Summary + Pagination -->
+				<div class="pl-footer-bar">
+					<div class="pl-total-pill">
+						<i class="fa fa-users" aria-hidden="true"></i>
+						<?php if ($selected_year !== 'all'): ?>
+							<span>Placements in <?= htmlspecialchars($selected_year, ENT_QUOTES, 'UTF-8') ?>: <span class="pl-count-accent"><?= (int) $total_records ?></span></span>
+						<?php else: ?>
+							<span>Total Placed Students: <span class="pl-count-accent"><?= (int) $stats['total_placed'] ?>+</span></span>
+						<?php endif; ?>
+					</div>
 
+					<?php if ($total_pages > 1): ?>
+						<nav class="pl-pagination" aria-label="Placements pagination">
+							<a href="<?= $build_filter_url($selected_year, $selected_sort, max(1, $current_page - 1)) ?>"
+								class="pl-page-btn <?= ($current_page <= 1) ? 'disabled' : '' ?>" aria-label="Previous page">
+								<i class="fa fa-angle-left" aria-hidden="true"></i>
+							</a>
 
-    <?php include('include/footer.php') ?>
-    <?php include('include/jslinks.php') ?>
-    <script>
-        document.addEventListener("DOMContentLoaded", function () {
-            $('.ttr-media a[href="javascript:void(0);"]').each(function () {
-                var imgSrc = $(this).find('img').attr('data-src');
-                $(this).attr('href', imgSrc).addClass('magnific-anchor');
-            });
+							<?php
+							$start = max(1, $current_page - 2);
+							$end = min($total_pages, $current_page + 2);
+							if ($start > 1): ?>
+								<a href="<?= $build_filter_url($selected_year, $selected_sort, 1) ?>" class="pl-page-btn">1</a>
+								<?php if ($start > 2): ?><span class="px-1 text-muted">...</span><?php endif; ?>
+							<?php endif;
 
-            // Initialize Swiper for Continuous Marquee with Pause on Hover
-            var swiper = new Swiper('.placement-swiper', {
-                loop: true,
-                autoplay: {
-                    delay: 0,
-                    disableOnInteraction: false,
-                    pauseOnMouseEnter: true,
-                },
-                speed: 8000,
-                slidesPerView: 'auto',
-                spaceBetween: 30,
-                allowTouchMove: true,
-                on: {
-                    init: function () {
-                        // Trigger custom scroll event to load lazy images in slider viewport
-                        setTimeout(function() {
-                            window.dispatchEvent(new Event('scroll'));
-                        }, 100);
-                    },
-                    slideChange: function () {
-                        window.dispatchEvent(new Event('scroll'));
-                    }
-                }
-            });
-        });
-    </script>
+							for ($p = $start; $p <= $end; $p++): ?>
+								<a href="<?= $build_filter_url($selected_year, $selected_sort, $p) ?>"
+									class="pl-page-btn <?= ($p === $current_page) ? 'active' : '' ?>"><?= $p ?></a>
+							<?php endfor;
+
+							if ($end < $total_pages): ?>
+								<?php if ($end < $total_pages - 1): ?><span class="px-1 text-muted">...</span><?php endif; ?>
+								<a href="<?= $build_filter_url($selected_year, $selected_sort, $total_pages) ?>" class="pl-page-btn"><?= $total_pages ?></a>
+							<?php endif; ?>
+
+							<a href="<?= $build_filter_url($selected_year, $selected_sort, min($total_pages, $current_page + 1)) ?>"
+								class="pl-page-btn <?= ($current_page >= $total_pages) ? 'disabled' : '' ?>" aria-label="Next page">
+								<i class="fa fa-angle-right" aria-hidden="true"></i>
+							</a>
+						</nav>
+					<?php endif; ?>
+				</div>
+			<?php else: ?>
+				<div class="pl-empty-box">
+					<i class="fa fa-graduation-cap" aria-hidden="true"></i>
+					<h3 style="font-weight: 700; color: var(--pl-navy);">
+						<?= ($selected_year !== 'all') ? 'No Placements Found for ' . htmlspecialchars($selected_year, ENT_QUOTES, 'UTF-8') : 'Placement Records Coming Soon' ?>
+					</h3>
+					<p class="text-muted mb-4">
+						<?= ($selected_year !== 'all') ? 'No active student placement records match the selected year filter.' : 'We are updating our latest student placement showcase. Check back soon or explore our hiring partners.' ?>
+					</p>
+					<?php if ($selected_year !== 'all'): ?>
+						<a href="<?= $build_filter_url('all', $selected_sort, 1) ?>" class="pl-filter-pill active-all">
+							<i class="fa fa-refresh" aria-hidden="true"></i> View All Placements
+						</a>
+					<?php endif; ?>
+				</div>
+			<?php endif; ?>
+		</div>
+	</div>
+
+	<?php include('include/footer.php') ?>
+	<?php include('include/jslinks.php') ?>
 </body>
 
 </html>

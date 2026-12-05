@@ -308,7 +308,7 @@
 									skills, gain meaningful insights into industry practices, and make a positive
 									contribution to our team.</p>
 
-									<center><b class="p-fromat mt-3">We have team of 10+ years of experienced professionals.</b></center>
+									<center><b class="p-fromat mt-3">We have team of 11+ years of experienced professionals.</b></center>
 
 							</div>
 						</div>

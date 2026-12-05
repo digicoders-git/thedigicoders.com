@@ -489,39 +489,67 @@
         </div>
         <br><br>
 
-        <div class="section-area section-sp2" style="padding-bottom: 0px;">
-            <div class="text-center">
+        <?php include(APPPATH . 'views/Home/include/placement_card_styles.php'); ?>
+        <div class="section-area section-sp2 placement-swiper-section">
+            <div class="text-center mb-3">
                 <h3 style="padding:3px">Recent Placement</h3>
             </div>
             <div class="container-fluid container-premium-wide">
-                <div class="swiper placement-swiper col-12 ">
+                <div class="swiper placement-swiper col-12">
                     <div class="swiper-wrapper">
                         <?php
-
-                        foreach ($banner_place as $bannerdata) {
-                            ?>
-                            <div class="swiper-slide">
-
-                                <div class="premium-banner-bx">
-                                    <img loading="lazy" class="lazy swiper-lazy" width="800" height="800"
-                                        src="<?= base_url('public/assets/images/Loader1.jpg') ?>"
-                                        data-src="<?= base_url('public/uploads/placement/') . $bannerdata->photo ?>"
-                                        title="<?= htmlspecialchars($bannerdata->title ?: 'Student Placement - DigiCoders Technologies', ENT_QUOTES, 'UTF-8') ?>"
-                                        alt="<?= htmlspecialchars($bannerdata->alt_text ?: 'DigiCoders Technologies Student Placement Success Story', ENT_QUOTES, 'UTF-8') ?>">
+                        $CI_hp = &get_instance();
+                        $CI_hp->load->model('Placement_model');
+                        $placement_model = $CI_hp->Placement_model;
+                        if (!empty($banner_place)) {
+                            foreach ($banner_place as $row) {
+                                ?>
+                                <div class="swiper-slide">
+                                    <?php include(APPPATH . 'views/Home/include/placement_card.php'); ?>
                                 </div>
-
-                            </div>
-                        <?php } ?>
+                                <?php
+                            }
+                        }
+                        ?>
                     </div>
                 </div>
             </div>
-            <div class="text-center" style="margin-top: 25px;">
-                <a href="<?= base_url() ?>home/placement" class="btn-primary"
-                    style="background: rgba(0, 109, 171, 0.06); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); padding: 8px 20px; border-radius: 0px; color: var(--blue); font-weight: 800; display: inline-block; text-decoration: none; border: 1px solid rgba(0, 109, 171, 0.2); font-size: 14px; transition: all 0.3s ease;">View
+            <div class="text-center" style="margin-top: 24px;">
+                <a href="<?= base_url('placement') ?>" class="btn-primary"
+                    style="background: rgba(0, 109, 171, 0.06); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); padding: 8px 20px; border-radius: 6px; color: var(--blue); font-weight: 800; display: inline-block; text-decoration: none; border: 1px solid rgba(0, 109, 171, 0.2); font-size: 14px; transition: all 0.3s ease;">View
                     More Placement →</a>
             </div>
         </div>
         <div style="height: 60px;"></div>
+
+        <?php
+        $top_ten_placements = $placement_model->get_top_package_placements(10);
+        if (!empty($top_ten_placements)):
+        ?>
+        <div class="section-area section-sp2 placement-swiper-section top-pl-section">
+            <div class="text-center mb-3">
+                <div class="top-pl-heading-badge"><i class="fa fa-trophy"></i> Highest Packages</div>
+                <h3 style="padding:3px">Top 10 Placements</h3>
+            </div>
+            <div class="container-fluid container-premium-wide">
+                <div class="swiper placement-swiper col-12">
+                    <div class="swiper-wrapper">
+                        <?php $rank = 1; foreach ($top_ten_placements as $row): ?>
+                            <div class="swiper-slide">
+                                <?php include(APPPATH . 'views/Home/include/top_placement_card.php'); ?>
+                            </div>
+                        <?php $rank++; endforeach; ?>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center" style="margin-top: 24px;">
+                <a href="<?= base_url('placement') ?>" class="btn-primary"
+                    style="background: rgba(0, 109, 171, 0.06); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); padding: 8px 20px; border-radius: 6px; color: var(--blue); font-weight: 800; display: inline-block; text-decoration: none; border: 1px solid rgba(0, 109, 171, 0.2); font-size: 14px; transition: all 0.3s ease;">View
+                    All Placements →</a>
+            </div>
+        </div>
+        <div style="height: 60px;"></div>
+        <?php endif; ?>
 
         <div class="section-area section-sp2 authentic-merge-section"
             style="background: linear-gradient(180deg, #f8faff 0%, #ffffff 100%);">
@@ -1042,9 +1070,12 @@
                             consistently hired by industry leaders for their technical excellence and project
                             readiness.
                         </p>
-                        <a href="<?= base_url('home/placement') ?>" class="btn-primary"
-                            style="background: rgba(0, 109, 171, 0.08); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); padding: 14px 36px; border-radius: 0px; color: var(--blue); font-weight: 800; display: inline-block; text-decoration: none; border: none; font-size: 15px; transition: all 0.3s ease;">Explore
-                            Placements <i class="fa fa-arrow-right ml-2"></i></a>
+                        <div class="recruiter-cta-row">
+                            <a href="<?= base_url('home/placement') ?>" class="btn-primary recruiter-btn-soft">Explore
+                                Placements <i class="fa fa-arrow-right"></i></a>
+                            <a href="<?= base_url('our-hiring-partners') ?>" class="recruiter-btn-solid">Our Hiring
+                                Partners <i class="fa fa-building-o"></i></a>
+                        </div>
                     </div>
                 </div>
 
@@ -1089,10 +1120,62 @@
             border-bottom: 1px solid #eee;
         }
 
+        .recruiter-cta-row {
+            display: flex;
+            flex-wrap: nowrap;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .recruiter-btn-soft,
+        .recruiter-btn-solid {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 10px 15px;
+            font-size: 13px;
+            font-weight: 700;
+            line-height: 1.2;
+            border-radius: 0px;
+            text-decoration: none !important;
+            white-space: nowrap;
+            transition: all 0.3s ease;
+            border: none;
+        }
+
+        .recruiter-btn-soft {
+            background: rgba(0, 109, 171, 0.08);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            color: var(--blue);
+            font-weight: 800;
+        }
+
+        .recruiter-btn-solid {
+            background: var(--blue);
+            color: #fff !important;
+        }
+
+        .recruiter-btn-solid:hover {
+            background: #005788;
+            color: #fff !important;
+        }
+
         @media (max-width: 991px) {
             .recruiter-branding {
                 text-align: center;
                 margin-bottom: 30px;
+            }
+
+            .recruiter-cta-row {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 375px) {
+            .recruiter-cta-row {
+                flex-wrap: wrap;
             }
         }
     </style>
@@ -2421,61 +2504,12 @@
 
     <?php include('include/index_jslinks.php') ?>
 
-    <?php if (!empty($modal)): ?>
-        <div class="modal fade" id="offermodal" tabindex="-1" role="dialog" aria-hidden="true">
-            <div class="modal-dialog offermodal <?= (count($modal) == 1) ? 'modal-single-img' : 'modal-multi-img' ?>">
-                <div class="modal-content">
-                    <button type="button" class="compact-close-x" data-dismiss="modal">
-                        <i class="fa-solid fa-xmark"></i>
-                    </button>
-                    <div class="modal-body compact-modal-body">
-                        <!-- Images Row -->
-                        <div class="compact-image-row <?= (count($modal) == 1) ? 'single-image' : '' ?>">
-                            <?php
-                            foreach ($modal as $m) {
-                                ?>
-                                <div class="compact-img-card">
-                                    <a target="_blank" href="<?= $m->url ?>">
-                                        <img src="<?= base_url('public/uploads/modal_images/') . $m->image ?>"
-                                            title="<?= $m->title ?>" alt="<?= $m->title ?> - DigiCoders Technologies Offer" />
-                                    </a>
-                                </div>
-                                <?php
-                            }
-                            ?>
-                        </div>
-
-                        <!-- Content Area -->
-                        <?php if (!empty($modal_content)): ?>
-                            <div class="compact-content-area">
-                                <p class="compact-desc"><?= $modal_content->description ?></p>
-
-                                <div class="compact-btn-group">
-                                    <a href="<?= $modal_content->btn1_url ?>" target="_blank"
-                                        class="compact-btn btn-compact-dark"><?= $modal_content->btn1_text ?></a>
-                                    <a href="<?= $modal_content->btn2_url ?>" target="_blank"
-                                        class="compact-btn btn-compact-orange"><?= $modal_content->btn2_text ?></a>
-                                </div>
-                            </div>
-                        <?php endif; ?>
-
-                    </div>
-                </div>
-            </div>
-        </div>
-    <?php endif; ?>
+    <?php
+    $modal_source_context = 'Home Page Offer Modal';
+    include(APPPATH . 'views/Home/include/offer_enquiry_modal.php');
+    ?>
 
     <script>
-        $(window).on('load', function () {
-            if ($("#offermodal").length > 0) {
-                setTimeout(function () {
-                    $("#offermodal").modal("show");
-                }, 3000);
-            }
-        });
-
-
-
         $(document).ready(function () {
 
             var reviewsSwiper = new Swiper(".reviews-swiper", {

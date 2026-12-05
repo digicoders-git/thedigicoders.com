@@ -134,7 +134,7 @@
 			$output["message"]="Something went wrong";
 			$output["data"]=array();
 			
-			$sql=$this->db->get_where("placement", array("banner"=>"banner"));
+			$sql=$this->db->order_by("id", "DESC")->get_where("placement", array("status"=>"true"));
 			
 			if($sql->num_rows()>0) {
 				
@@ -227,7 +227,7 @@
             $output['msg'] = "error";
             $output['data'] = []; 
             
-			$sel=$this->db->query("select * from placement where banner='banner' order by id DESC");
+			$sel=$this->db->query("select * from placement where status='true' order by id DESC");
 			$users=array();
 			if($sel->num_rows()>0)
 			{ 
@@ -260,7 +260,7 @@
             $output['msg'] = "error";
             $output['data'] = []; 
             
-			$sel=$this->db->query("select * from placement where banner='banner' order by id DESC limit 10");
+			$sel=$this->db->query("select * from placement where status='true' order by id DESC limit 10");
 			$users=array();
 			if($sel->num_rows()>0)
 			{ 
@@ -3307,35 +3307,192 @@
 		# =============================================
 
 		/**
-		 * GET All Placements
-		 * URL: https://thedigicoders.com/api/placements
-		 * URL with type filter: https://thedigicoders.com/api/placements?type=banner
-		 * Returns a clean JSON array of active placements.
+		 * Shared helper: builds placement rows, rendered card HTML, and card CSS.
+		 */
+		private function _build_placement_card_bundle()
+		{
+			$this->load->model('Placement_model');
+
+			$filters = array(
+				'active_only'  => true,
+				'year'         => $this->input->get('year'),
+				'recruiter_id' => $this->input->get('recruiter_id'),
+				'search'       => $this->input->get('search'),
+				'sort'         => $this->input->get('sort') ?: 'latest',
+			);
+
+			$limit_raw = $this->input->get('limit');
+			$limit = (!empty($limit_raw) && is_numeric($limit_raw) && (int) $limit_raw > 0) ? (int) $limit_raw : null;
+
+			$rows = $this->Placement_model->get_placements($filters, $limit, 0);
+
+			$fa_css = '<link id="dg-pl-fa-css" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">';
+			$card_styles = $this->load->view('Home/include/placement_card_styles', [], TRUE);
+			$embed_styles = "<style id=\"dg-pl-embed-grid-css\">\n"
+				. ".dg-pl-embed-wrap, .dg-pl-embed-wrap * { box-sizing: border-box; }\n"
+				. ".dg-pl-embed-wrap { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; width: 100%; }\n"
+				. ".dg-pl-embed-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 20px; align-items: stretch; }\n"
+				. ".dg-pl-embed-grid .pl-card { height: 100%; }\n"
+				. "</style>";
+
+			$cards_inner = '';
+			foreach ($rows as $row) {
+				// Render exact card HTML before mutating photo/company_logo to full URLs
+				$card_html = trim($this->load->view('Home/include/placement_card', [
+					'row'             => $row,
+					'placement_model' => $this->Placement_model,
+				], TRUE));
+
+				$pkg = $this->Placement_model->format_package_info($row);
+
+				if (!empty($row->photo)) {
+					$row->photo = base_url('public/uploads/placement/' . rawurlencode(trim($row->photo)));
+				}
+				if (!empty($row->company_logo)) {
+					$row->company_logo = base_url('public/uploads/recruiters/' . rawurlencode(trim($row->company_logo)));
+				} else {
+					$row->company_logo = '';
+				}
+				$row->show_package = !empty($pkg['show']);
+				$row->package_text = !empty($pkg['text']) ? $pkg['text'] : '';
+				$row->card_html = $card_html;
+
+				$cards_inner .= $card_html . "\n";
+			}
+
+			$css_bundle = $fa_css . "\n" . $card_styles . "\n" . $embed_styles;
+			$html_bundle = '<div class="dg-pl-embed-wrap"><div class="dg-pl-embed-grid">' . $cards_inner . '</div></div>';
+
+			return [
+				'rows'     => $rows,
+				'css'      => $css_bundle,
+				'styles'   => $card_styles . "\n" . $embed_styles,
+				'fa_href'  => 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css',
+				'html'     => $html_bundle,
+				'total'    => count($rows),
+			];
+		}
+
+		/**
+		 * GET All Placements (Backward-compatible JSON + Card Design HTML/CSS)
+		 * URLs:
+		 *   https://thedigicoders.com/api/placements                -> JSON array (each item includes card_html, photo, company_logo, package_text)
+		 *   https://thedigicoders.com/api/placements?format=bundle  -> JSON { success, total, css, html, data }
+		 *   https://thedigicoders.com/api/placements?format=html    -> Ready-to-render text/html widget (CSS + Cards)
 		 */
 		public function GetAllPlacements()
 		{
-			// Allow CORS so other websites can query it directly
 			header("Access-Control-Allow-Origin: *");
+			header("Access-Control-Allow-Methods: GET, OPTIONS");
+			if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
+				exit(0);
+			}
+
+			$format = strtolower(trim((string) $this->input->get('format')));
+			$bundle = $this->_build_placement_card_bundle();
+
+			if ($format === 'html') {
+				header("Content-Type: text/html; charset=utf-8");
+				echo $bundle['css'] . "\n" . $bundle['html'];
+				return;
+			}
+
 			header("Content-Type: application/json; charset=utf-8");
-
-			// Get optional type parameter (banner or placement)
-			$type = $this->input->get('type');
-
-			$this->db->order_by('id', 'DESC');
-			$where = ['status' => 'true'];
-			if (!empty($type)) {
-				$where['banner'] = $type;
-			}
-			$placements = $this->db->get_where('placement', $where)->result();
-
-			// Prepend the full photo URL path for easy consumption
-			foreach ($placements as $row) {
-				if (!empty($row->photo)) {
-					$row->photo = "https://thedigicoders.com/public/uploads/placement/" . $row->photo;
-				}
+			if ($format === 'bundle') {
+				echo json_encode([
+					'success' => true,
+					'total'   => $bundle['total'],
+					'css'     => $bundle['css'],
+					'html'    => $bundle['html'],
+					'data'    => $bundle['rows'],
+				], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+				return;
 			}
 
-			echo json_encode($placements, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+			echo json_encode($bundle['rows'], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+		}
+
+		/**
+		 * GET Ready-to-Render Placement Cards HTML + CSS
+		 * URL: https://thedigicoders.com/api/placements/html
+		 */
+		public function GetPlacementCardsHtml()
+		{
+			header("Access-Control-Allow-Origin: *");
+			header("Access-Control-Allow-Methods: GET, OPTIONS");
+			header("Content-Type: text/html; charset=utf-8");
+			if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
+				exit(0);
+			}
+
+			$bundle = $this->_build_placement_card_bundle();
+			echo $bundle['css'] . "\n" . $bundle['html'];
+		}
+
+		/**
+		 * GET 1-Line Embeddable JS Widget for External Websites
+		 * Usage on external site:
+		 *   <div id="digicoders-placements" data-limit="12"></div>
+		 *   <script src="https://thedigicoders.com/api/placements/embed"></script>
+		 */
+		public function PlacementEmbedJs()
+		{
+			header("Access-Control-Allow-Origin: *");
+			header("Access-Control-Allow-Methods: GET");
+			header("Content-Type: application/javascript; charset=utf-8");
+
+			$bundle = $this->_build_placement_card_bundle();
+			$styles_json = json_encode($bundle['styles'], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+			$html_json   = json_encode($bundle['html'], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+			$fa_href     = json_encode($bundle['fa_href'], JSON_UNESCAPED_SLASHES);
+
+			echo <<<JS
+(function() {
+	var faHref = {$fa_href};
+	var stylesHtml = {$styles_json};
+	var widgetHtml = {$html_json};
+
+	function ensureStyles() {
+		if (!document.getElementById('dg-pl-fa-css') && !document.querySelector('link[href*="font-awesome"], link[href*="fontawesome"]')) {
+			var link = document.createElement('link');
+			link.id = 'dg-pl-fa-css';
+			link.rel = 'stylesheet';
+			link.href = faHref;
+			document.head.appendChild(link);
+		}
+		if (!document.getElementById('dg-pl-card-styles-injected')) {
+			var temp = document.createElement('div');
+			temp.innerHTML = stylesHtml;
+			var styles = temp.querySelectorAll('style');
+			for (var s = 0; s < styles.length; s++) {
+				if (s === 0) styles[s].id = 'dg-pl-card-styles-injected';
+				document.head.appendChild(styles[s]);
+			}
+		}
+	}
+
+	function mountWidget() {
+		ensureStyles();
+		var container = document.getElementById('digicoders-placements');
+		if (!container) return;
+
+		container.innerHTML = widgetHtml;
+		var limitAttr = parseInt(container.getAttribute('data-limit'), 10);
+		if (!isNaN(limitAttr) && limitAttr > 0) {
+			var cards = container.querySelectorAll('.pl-card');
+			for (var i = limitAttr; i < cards.length; i++) {
+				cards[i].parentNode.removeChild(cards[i]);
+			}
+		}
+	}
+
+	if (document.readyState === 'loading') {
+		document.addEventListener('DOMContentLoaded', mountWidget);
+	} else {
+		mountWidget();
+	}
+})();
+JS;
 		}
 
 		# PLACEMENT API - End Here

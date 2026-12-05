@@ -129,9 +129,67 @@
     .dg-seo-desc {
         color: #ffffff !important;
         font-size: 0.93rem;
+        font-weight: 400 !important;
         line-height: 1.6;
         opacity: 0.95;
         margin-top: 10px;
+    }
+
+    .dg-office-phones {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 6px 12px;
+        margin-top: 8px;
+    }
+
+    .dg-office-block .dg-office-phone {
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        color: #cbd5e1 !important;
+        font-size: 0.93rem !important;
+        font-weight: 400 !important;
+        text-decoration: none !important;
+        letter-spacing: 0.3px;
+        white-space: nowrap;
+    }
+
+    .dg-office-phone i {
+        color: #E76028;
+        font-size: 0.85rem;
+    }
+
+    .dg-office-phone:hover {
+        color: #ffffff !important;
+    }
+
+    .dg-footer-links-grid {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 24px;
+        align-items: start;
+    }
+
+    @media (max-width: 991px) {
+        .dg-footer-links-grid {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+        }
+    }
+
+    @media (max-width: 767px) {
+        .dg-footer-links-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+            text-align: center !important;
+        }
+        .dg-footer-links-grid .footer-title::after {
+            left: 50% !important;
+            transform: translateX(-50%) !important;
+        }
     }
 
     .state-name {
@@ -491,6 +549,14 @@
                             <h3>LUCKNOW HEAD OFFICE</h3>
                             <p>2ND FLOOR, B-36, SECTOR O, NEAR RAM RAM BANK CHAURAHA, ALIGANJ, LUCKNOW, UP 226021</p>
                         </a>
+                        <div class="dg-office-phones">
+                            <a href="tel:+919140967607" class="dg-office-phone">
+                                <i class="fa-solid fa-phone" aria-hidden="true"></i> +91 9140967607
+                            </a>
+                            <a href="tel:+919198483820" class="dg-office-phone">
+                                <i class="fa-solid fa-phone" aria-hidden="true"></i> +91 9198483820
+                            </a>
+                        </div>
                     </div>
 
                     <!-- Kanpur Office -->
@@ -501,6 +567,14 @@
                             <p>340, S-BLOCK, NEAR ANNAPOORNA HOSPITAL, SHEHNAI CHAURAHA, YASHODA NAGAR, KANPUR, 208011
                             </p>
                         </a>
+                        <div class="dg-office-phones">
+                            <a href="tel:+916394296293" class="dg-office-phone">
+                                <i class="fa-solid fa-phone" aria-hidden="true"></i> +91 6394296293
+                            </a>
+                            <a href="tel:+919198483820" class="dg-office-phone">
+                                <i class="fa-solid fa-phone" aria-hidden="true"></i> +91 9198483820
+                            </a>
+                        </div>
                     </div>
 
                     <!-- Gorakhpur Office -->
@@ -511,54 +585,63 @@
                             <p>INSIDE MAIN BUILDING, BUDDHA INSTITUTE OF TECHNOLOGY, CL-1, SECTOR-7, GIDA, GORAKHPUR,
                                 UP, 273209</p>
                         </a>
+                        <div class="dg-office-phones">
+                            <a href="tel:+919801017529" class="dg-office-phone">
+                                <i class="fa-solid fa-phone" aria-hidden="true"></i> +91 9801017529
+                            </a>
+                            <a href="tel:+919198483820" class="dg-office-phone">
+                                <i class="fa-solid fa-phone" aria-hidden="true"></i> +91 9198483820
+                            </a>
+                        </div>
                     </div>
                     
                 </div>
             </section>
-            <div class="row text-center text-md-left">
-                <div class="col-lg-3 col-md-3 col-6 mb-4">
+            <div class="dg-footer-links-grid text-center text-md-left">
+                <div>
                     <div class="widget footer_widget">
                         <h5 class="footer-title">Company</h5>
                         <ul>
                             <li><a href="<?= base_url() ?>">Home</a></li>
                             <li><a href="<?= base_url() ?>about">About</a></li>
+                            <li><a href="<?= base_url() ?>career/apply">Careers</a></li>
+                            <li><a href="<?= base_url() ?>our-hiring-partners">Our Hiring Partners</a></li>
+                            <li><a href="<?= base_url() ?>gallery/news">News &amp; Media</a></li>
+                            <li><a href="<?= base_url() ?>blogs">Blogs</a></li>
                             <li><a href="<?= base_url() ?>faqs">FAQs</a></li>
                             <li><a href="<?= base_url() ?>contact">Contact</a></li>
-                            <li><a href="<?= base_url() ?>download-fee-receipt">Fee Receipt</a></li>
-                            <li><a href="<?= base_url() ?>pay-fee">Pay Fee</a></li>
                         </ul>
                     </div>
                 </div>
-                <div class="col-lg-3 col-md-3 col-6 mb-4">
+                <div>
                     <div class="widget footer_widget">
-                        <h5 class="footer-title">Get In Touch</h5>
+                        <h5 class="footer-title">Student Corner</h5>
                         <ul>
-                            <li><a href="<?= base_url() ?>gallery/news">DigiCoders In News & Media</a></li>
+                            <li><a href="https://student.thedigicoders.com/" target="_blank">Student Login</a></li>
                             <li><a href="<?= base_url() ?>verify-certificate">Verify Certificate</a></li>
+                            <li><a href="<?= base_url() ?>pay-fee">Pay Fee</a></li>
                             <li><a href="<?= base_url() ?>final-year-project">Final Year Project</a></li>
+                            <li><a href="https://assessment.thedigicoders.com/" target="_blank">Assessment Portal</a></li>
+                            <li><a href="<?= base_url() ?>interview-questions">Interview Question</a></li>
                             <li><a href="<?= base_url() ?>reviews">Student Reviews</a></li>
-                            <!--<li><a href="<?= base_url() ?>webinars">Webinars</a></li> -->
-                            <li><a href="<?= base_url() ?>privacy-policy">Privacy Policy</a></li>
-                            <li><a href="<?= base_url() ?>terms-condition">Terms &amp; Condition</a></li>
-                            <li><a href="<?= base_url() ?>blogs">Blogs</a></li>
                         </ul>
                     </div>
                 </div>
-                <div class="col-lg-3 col-md-3 col-6 mb-4">
+                <div>
                     <div class="widget footer_widget">
                         <h5 class="footer-title">Trainings</h5>
                         <ul>
+                            <li><a href="<?= base_url() ?>summer-training">Summer Training</a></li>
+                            <li><a href="<?= base_url() ?>winter-training">Winter Training</a></li>
                             <li><a href="<?= base_url() ?>apprenticeship-training">Apprenticeship Training</a></li>
                             <li><a href="<?= base_url() ?>industrial-training">Industrial Training</a></li>
                             <li><a href="<?= base_url() ?>internship-training">Internship Training</a></li>
                             <li><a href="<?= base_url() ?>vocational-training">Vocational Training</a></li>
-                            <li><a href="https://assessment.thedigicoders.com/" target="_blank">Assessment Portal</a>
-                            </li>
-                            <li><a href="<?= base_url() ?>interview-questions">Interview Question</a></li>
+                            <li><a href="<?= base_url() ?>project-training">Project Training</a></li>
                         </ul>
                     </div>
                 </div>
-                <div class="col-lg-3 col-md-3 col-6 mb-4">
+                <div>
                     <div class="widget footer_widget">
                         <h5 class="footer-title">Our Services</h5>
                         <ul>
@@ -570,11 +653,24 @@
                                     Application Development</a></li>
                             <li><a href="https://digicoders.in/Home/DigitalMarketing" target="_blank">Digital
                                     Marketing</a></li>
+                            <li><a href="https://digicoders.in/Home/ERPandCRMDevelopment" target="_blank">ERP &amp; CRM
+                                    Development</a></li>
+                            <li><a href="https://digicoders.in/Home/MaintenanceServices" target="_blank">Maintenance
+                                    Services</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div>
+                    <div class="widget footer_widget">
+                        <h5 class="footer-title">Policies</h5>
+                        <ul>
+                            <li><a href="<?= base_url() ?>privacy-policy">Privacy Policy</a></li>
+                            <li><a href="<?= base_url() ?>terms-condition">Terms &amp; Condition</a></li>
                             <li><a href="<?= base_url() ?>refund-policy">Refund &amp; Cancellation</a></li>
                             <li><a href="<?= base_url() ?>return-policy">Return Policy</a></li>
                             <li><a href="<?= base_url() ?>shipping-policy">Shipping &amp; Delivery Policy</a></li>
-                            <li><a href="https://student.thedigicoders.com/" target="_blank">Student Login</a>
-                            </li>
+                            <li><a href="<?= base_url() ?>disclaimer">Disclaimer</a></li>
+                            <li><a href="<?= base_url() ?>cookie-policy">Cookie Policy</a></li>
                         </ul>
                     </div>
                 </div>
@@ -670,36 +766,48 @@
         <div class="container">
             <div class="row">
                 <div class="col-lg-2 col-md-4 col-6 text-center py-2">
-                    <img class="lazy object-fi footer-img" src="<?= base_url('public') ?>/assets/images/Loader1.jpg"
-                        data-src="<?= base_url('public') ?>/assets/images/icon/digicoders-MCA.jpeg" alt="MCA Registered Company - DigiCoders Lucknow" />
-                    <p class="cert-label">MCA Registered Company</p>
+                    <a href="<?= base_url('achievements') ?>" style="text-decoration:none; color:inherit; display:block;">
+                        <img class="lazy object-fi footer-img" src="<?= base_url('public') ?>/assets/images/Loader1.jpg"
+                            data-src="<?= base_url('public') ?>/assets/images/icon/digicoders-MCA.jpeg" alt="MCA Registered Company - DigiCoders Lucknow" />
+                        <p class="cert-label">MCA Registered Company</p>
+                    </a>
                 </div>
                 <div class="col-lg-2 col-md-4 col-6 text-center py-2">
-                    <img class="lazy object-fi footer-img" src="<?= base_url('public') ?>/assets/images/Loader1.jpg"
-                        data-src="<?= base_url('public') ?>/assets/images/icon/digicoders-gem.jpeg" alt="Government e-Marketplace Registered - DigiCoders Lucknow" />
-                    <p class="cert-label">Registered on Government e-Marketplace</p>
+                    <a href="<?= base_url('achievements') ?>" style="text-decoration:none; color:inherit; display:block;">
+                        <img class="lazy object-fi footer-img" src="<?= base_url('public') ?>/assets/images/Loader1.jpg"
+                            data-src="<?= base_url('public') ?>/assets/images/icon/digicoders-gem.jpeg" alt="Government e-Marketplace Registered - DigiCoders Lucknow" />
+                        <p class="cert-label">Registered on Government e-Marketplace</p>
+                    </a>
                 </div>
                 <div class="col-lg-2 col-md-4 col-6 text-center py-2">
-                    <img class="lazy object-fi footer-img" src="<?= base_url('public') ?>/assets/images/Loader1.jpg"
-                        data-src="<?= base_url('public') ?>/assets/images/icon/digicoders-iso.jpeg" alt="ISO 9001:2015 Certified Organization - DigiCoders Lucknow" />
-                    <p class="cert-label">ISO 9001:2015 Certified Organization</p>
+                    <a href="<?= base_url('achievements') ?>" style="text-decoration:none; color:inherit; display:block;">
+                        <img class="lazy object-fi footer-img" src="<?= base_url('public') ?>/assets/images/Loader1.jpg"
+                            data-src="<?= base_url('public') ?>/assets/images/icon/digicoders-iso.jpeg" alt="ISO 9001:2015 Certified Organization - DigiCoders Lucknow" />
+                        <p class="cert-label">ISO 9001:2015 Certified Organization</p>
+                    </a>
                 </div>
                 <div class="col-lg-2 col-md-4 col-6 text-center py-2">
-                    <img class="lazy object-fi footer-img" src="<?= base_url('public') ?>/assets/images/Loader1.jpg"
-                        data-src="<?= base_url('public') ?>/assets/images/icon/startup-india-digicoders.jpeg"
-                        alt="Startup India Recognized IT Company Lucknow" />
-                    <p class="cert-label">Recognized by Startup India</p>
+                    <a href="<?= base_url('achievements') ?>" style="text-decoration:none; color:inherit; display:block;">
+                        <img class="lazy object-fi footer-img" src="<?= base_url('public') ?>/assets/images/Loader1.jpg"
+                            data-src="<?= base_url('public') ?>/assets/images/icon/startup-india-digicoders.jpeg"
+                            alt="Startup India Recognized IT Company Lucknow" />
+                        <p class="cert-label">Recognized by Startup India</p>
+                    </a>
                 </div>
                 <div class="col-lg-2 col-md-4 col-6 text-center py-2">
-                    <img class="lazy object-fi footer-img" src="<?= base_url('public') ?>/assets/images/Loader1.jpg"
-                        data-src="<?= base_url('public') ?>/assets/images/icon/digicoders-msme.jpeg" alt="MSME Registered IT Training Company Lucknow" />
-                    <p class="cert-label">Registered under MSME</p>
+                    <a href="<?= base_url('achievements') ?>" style="text-decoration:none; color:inherit; display:block;">
+                        <img class="lazy object-fi footer-img" src="<?= base_url('public') ?>/assets/images/Loader1.jpg"
+                            data-src="<?= base_url('public') ?>/assets/images/icon/digicoders-msme.jpeg" alt="MSME Registered IT Training Company Lucknow" />
+                        <p class="cert-label">Registered under MSME</p>
+                    </a>
                 </div>
                 <div class="col-lg-2 col-md-4 col-6 text-center py-2">
-                    <img class="lazy object-fi footer-img" src="<?= base_url('public') ?>/assets/images/Loader1.jpg"
-                        data-src="<?= base_url('public') ?>/assets/images/icon/Digital-India-digicoders.jpeg"
-                        alt="Digital India Supporting IT Company Lucknow" />
-                    <p class="cert-label">Supporting Digital India Initiative</p>
+                    <a href="<?= base_url('achievements') ?>" style="text-decoration:none; color:inherit; display:block;">
+                        <img class="lazy object-fi footer-img" src="<?= base_url('public') ?>/assets/images/Loader1.jpg"
+                            data-src="<?= base_url('public') ?>/assets/images/icon/Digital-India-digicoders.jpeg"
+                            alt="Digital India Supporting IT Company Lucknow" />
+                        <p class="cert-label">Supporting Digital India Initiative</p>
+                    </a>
                 </div>
             </div>
         </div>
@@ -1481,8 +1589,7 @@
         fetch('<?= base_url('AiAssistant/chat') ?>', {
             method: 'POST',
             headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-            body: 'message=' + encodeURIComponent(message) + '&source=' + currentSource
-        })
+            body: 'message=' + encodeURIComponent(message) + '&source=' + currentSource        })
             .then(response => response.json())
             .then(data => {
                 indicator.classList.add('hidden');

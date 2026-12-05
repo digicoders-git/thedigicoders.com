@@ -414,6 +414,87 @@
 							</div>
 						</div>
 					</div>
+
+					<?php
+					$hs = isset($hiring_stats) ? $hiring_stats : array(
+						'total' => 0,
+						'New' => 0,
+						'Under Review' => 0,
+						'Shortlisted' => 0,
+						'Interview Scheduled' => 0,
+						'Selected' => 0,
+						'Rejected' => 0,
+					);
+					?>
+					<div class="card radius-10 border-0 shadow-sm mt-3">
+						<div class="card-header bg-white py-3 d-flex flex-wrap align-items-center justify-content-between gap-2">
+							<h6 class="mb-0 fw-bold"><i class="bi bi-briefcase-fill text-primary me-2"></i>Hiring Applications Summary</h6>
+							<div class="d-flex gap-2">
+								<a href="<?= base_url('Admin/HiringManagement') ?>" class="btn btn-sm btn-outline-primary"><i class="bi bi-sliders me-1"></i>Hiring Management</a>
+								<a href="<?= base_url('Admin/HiringApplications') ?>" class="btn btn-sm btn-primary"><i class="bi bi-people me-1"></i>Manage Applications</a>
+							</div>
+						</div>
+						<div class="card-body">
+							<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); gap: 12px;">
+								<div>
+									<a href="<?= base_url('Admin/HiringApplications') ?>" class="text-decoration-none">
+										<div class="p-3 rounded border border-primary border-opacity-25 bg-light text-center h-100">
+											<div class="text-muted small fw-semibold">Total</div>
+											<h4 class="mb-0 mt-1 text-primary fw-bold"><?= (int) $hs['total'] ?></h4>
+										</div>
+									</a>
+								</div>
+								<div>
+									<a href="<?= base_url('Admin/HiringApplications?status=New') ?>" class="text-decoration-none">
+										<div class="p-3 rounded border border-info border-opacity-25 bg-light text-center h-100">
+											<div class="text-muted small fw-semibold">New</div>
+											<h4 class="mb-0 mt-1 text-info fw-bold"><?= (int) $hs['New'] ?></h4>
+										</div>
+									</a>
+								</div>
+								<div>
+									<a href="<?= base_url('Admin/HiringApplications?status=' . urlencode('Under Review')) ?>" class="text-decoration-none">
+										<div class="p-3 rounded border border-warning border-opacity-25 bg-light text-center h-100">
+											<div class="text-muted small fw-semibold">Under Review</div>
+											<h4 class="mb-0 mt-1 text-warning fw-bold"><?= (int) $hs['Under Review'] ?></h4>
+										</div>
+									</a>
+								</div>
+								<div>
+									<a href="<?= base_url('Admin/HiringApplications?status=Shortlisted') ?>" class="text-decoration-none">
+										<div class="p-3 rounded border border-primary border-opacity-25 bg-light text-center h-100">
+											<div class="text-muted small fw-semibold">Shortlisted</div>
+											<h4 class="mb-0 mt-1 text-primary fw-bold"><?= (int) $hs['Shortlisted'] ?></h4>
+										</div>
+									</a>
+								</div>
+								<div>
+									<a href="<?= base_url('Admin/HiringApplications?status=' . urlencode('Interview Scheduled')) ?>" class="text-decoration-none">
+										<div class="p-3 rounded border border-secondary border-opacity-25 bg-light text-center h-100">
+											<div class="text-muted small fw-semibold">Interview Scheduled</div>
+											<h4 class="mb-0 mt-1 text-secondary fw-bold"><?= (int) $hs['Interview Scheduled'] ?></h4>
+										</div>
+									</a>
+								</div>
+								<div>
+									<a href="<?= base_url('Admin/HiringApplications?status=Selected') ?>" class="text-decoration-none">
+										<div class="p-3 rounded border border-success border-opacity-25 bg-light text-center h-100">
+											<div class="text-muted small fw-semibold">Selected</div>
+											<h4 class="mb-0 mt-1 text-success fw-bold"><?= (int) $hs['Selected'] ?></h4>
+										</div>
+									</a>
+								</div>
+								<div>
+									<a href="<?= base_url('Admin/HiringApplications?status=Rejected') ?>" class="text-decoration-none">
+										<div class="p-3 rounded border border-danger border-opacity-25 bg-light text-center h-100">
+											<div class="text-muted small fw-semibold">Rejected</div>
+											<h4 class="mb-0 mt-1 text-danger fw-bold"><?= (int) $hs['Rejected'] ?></h4>
+										</div>
+									</a>
+								</div>
+							</div>
+						</div>
+					</div>
 					<?php  
 					}
 					else

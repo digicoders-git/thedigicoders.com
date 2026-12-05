@@ -2770,144 +2770,445 @@ class Admin extends MY_Controller
 	##Manage placement
 	public function placement()
 	{
-		if ($this->uri->segment(3)) {
-			if ($this->uri->segment(3) == 'Add') {
+		$this->load->model('Placement_model');
+		$package_modes = $this->Placement_model->get_package_modes();
 
-				//$this->form_validation->set_rules('category', 'Category', 'required|trim');
-				if (empty($_FILES['image']['name'])) {
-					// $this->form_validation->set_rules('image', 'Image', 'required');
-					echo json_encode(array("status" => "error", "msg" => "Validiation Error", "title" => "Something went wrong stop!", "reload" => "false", "redirect" => 'false'));
-				}
-				// if ($this->form_validation->run() == false)
-				// {
-				// echo json_encode(array("status" => "error", "msg" => "Validiation Error", "title" => "Something went wrong stop!", "reload" => "false", "redirect" => 'false'));
-				// }
-				else {
+		if ($this->uri->segment(3) == 'Add') {
+			$student_name = trim((string) $this->input->post('student_name', TRUE));
+			$college_name = trim((string) $this->input->post('college_name', TRUE));
+			$job_role = trim((string) $this->input->post('job_role', TRUE));
+			$recruiter_id = (int) $this->input->post('recruiter_id');
+			$placement_year = (int) $this->input->post('placement_year');
+			$package_display_mode = trim((string) $this->input->post('package_display_mode', TRUE));
+			$package_amount = trim((string) $this->input->post('package_amount', TRUE));
+			$status = ($this->input->post('status') === 'false') ? 'false' : 'true';
+			$display_order = (int) $this->input->post('display_order');
+			$is_featured = ($this->input->post('is_featured') === '1' || $this->input->post('is_featured') === 'on') ? 1 : 0;
+			$featured_order = max(0, (int) $this->input->post('featured_order'));
 
-					$upload_status = "true";
-					$ext = pathinfo($_FILES["image"]["name"], PATHINFO_EXTENSION);
-					$title_slug = preg_replace('/[^a-zA-Z0-9_-]/', '-', strtolower(trim($this->input->post('title'))));
-					$title_slug = preg_replace('/-+/', '-', $title_slug);
-					$title_slug = trim($title_slug, '-');
-					if (empty($title_slug)) {
-						$title_slug = "placement-" . time();
-					} else {
-						$title_slug = $title_slug . "-" . time();
-					}
-					$filename = $title_slug . "." . $ext;
-					$config['upload_path'] = './public/uploads/placement/';
-					$config['allowed_types'] = 'jpg|png|jpeg|JPG|PNG|JPEG|webp|WEBP';
-					$config['max_size'] = 100; // In KB
-					$filesize = $config['max_size'];
-					$config['file_name'] = $filename;
-					$this->load->library('upload', $config);
-					$this->upload->initialize($config);
-					if (!$this->upload->do_upload('image')) {
-						$upload_status = "false";
-					} else {
-						$upload_status = "true";
-					}
-
-
-					$data_arr = array(
-						"photo" => $filename,
-						"banner" => $this->input->post('status'),
-						"status" => 'true',
-						"alt_text" => $this->input->post('alt_text'),
-						"title" => $this->input->post('title')
-					);
-
-					if ($upload_status == 'true') {
-
-						if ($this->db->insert('placement', $data_arr)) {
-							echo json_encode(array("status" => "success", "msg" => "Picture Successfully Added", "title" => "Successfully Added!", "reload" => "true", "redirect" => 'false'));
-						} else {
-							echo json_encode(array("status" => "error", "msg" => "Database error: Could not insert picture", "title" => "Error", "reload" => "false", "redirect" => 'false'));
-						}
-					} else {
-						$upload_err = strip_tags($this->upload->display_errors());
-						if (stripos($upload_err, 'larger than the permitted size') !== false || stripos($upload_err, 'max_size') !== false) {
-							$upload_err = "Image size 100 KB se jyada nahi hona chahiye. Kripya 100 KB se kam size ki image upload karein.";
-						} elseif (stripos($upload_err, 'filetype') !== false) {
-							$upload_err = "Sirf JPG, JPEG aur PNG image allow hai.";
-						}
-						echo json_encode(array("status" => "error", "msg" => $upload_err ? $upload_err : "Image size 100 KB se jyada nahi hona chahiye.", "title" => "Upload Error!", "reload" => "false", "redirect" => 'false'));
-					}
-				}
+			if ($is_featured === 1 && $status === 'true' && $this->Placement_model->count_featured_placements() >= 10) {
+				echo json_encode(array("status" => "error", "msg" => "Maximum 10 active placements can be featured at once. Unfeature an existing one first.", "title" => "Featured Limit Reached", "reload" => "false", "redirect" => 'false'));
+				return;
 			}
 
-			//Edit apprec
-			if ($this->uri->segment(3) == 'Update') {
-
-				$userdata = $this->db->get_where('placement', array('id' => $this->input->post('id')))->row();
-				$old_img = $userdata->photo;
-				$upload_status = 'true';
-				$filename = $old_img;
-				if (!empty($_FILES['photo']['name'])) {
-					$ext = pathinfo($_FILES["photo"]["name"], PATHINFO_EXTENSION);
-					$title_slug = preg_replace('/[^a-zA-Z0-9_-]/', '-', strtolower(trim($this->input->post('title'))));
-					$title_slug = preg_replace('/-+/', '-', $title_slug);
-					$title_slug = trim($title_slug, '-');
-					if (empty($title_slug)) {
-						$title_slug = "placement-" . time();
-					} else {
-						$title_slug = $title_slug . "-" . time();
-					}
-					$filename = $title_slug . "." . $ext;
-					$config['upload_path'] = './public/uploads/placement/';
-					$config['allowed_types'] = 'jpg|png|jpeg|JPG|PNG|JPEG|webp|WEBP';
-					$config['max_size'] = 100; // In KB
-					$filesize = $config['max_size'];
-					$config['file_name'] = $filename;
-					// image upload code initilization
-					$this->load->library('upload', $config);
-					$this->upload->initialize($config);
-
-					if (!$this->upload->do_upload('photo')) {
-						$upload_status = "false";
-					} else {
-						$upload_status = "true";
-					}
-				}
-
-				$data_arr = array(
-					"photo" => $filename,
-					"banner" => $this->input->post('status'),
-					"alt_text" => $this->input->post('alt_text'),
-					"title" => $this->input->post('title')
-				);
-
-
-				// var_dump($img);
-				// die();
-				if ($upload_status == 'true') {
-					$table_name = "placement";
-					$unlink_filename = $old_img;
-					$unlink_folder = "placement";
-
-					if ($this->db->where('id', $userdata->id)->update('placement', $data_arr)) {
-						if (!empty($_FILES['photo']['name'])) {
-							if ($old_img && file_exists('./public/uploads/' . $unlink_folder . '/' . $unlink_filename)) {
-								unlink('./public/uploads/' . $unlink_folder . '/' . $unlink_filename);
-							}
-						}
-						$this->session->set_flashdata("status", "success");
-						$this->session->set_flashdata("msg", "Picture Successfully Updated");
-						redirect(base_url('Admin/placement'));
-					} else {
-						echo "error";
-					}
-
-				}
-
-				// end here 
-
-
+			if ($student_name === '' || $college_name === '' || $recruiter_id <= 0 || $placement_year < 2015 || $placement_year > ((int) date('Y') + 2)) {
+				echo json_encode(array("status" => "error", "msg" => "Please fill Student Name, College Name, Recruiter/Company, and valid Placement Year.", "title" => "Validation Error", "reload" => "false", "redirect" => 'false'));
+				return;
 			}
-		} else {
-			$data['userdata'] = $this->db->order_by('id', 'desc')->get('placement')->result();
-			$this->load->view("Admin/placement", $data);
+			if (!array_key_exists($package_display_mode, $package_modes)) {
+				echo json_encode(array("status" => "error", "msg" => "Invalid Package Display Option selected.", "title" => "Validation Error", "reload" => "false", "redirect" => 'false'));
+				return;
+			}
+			if ($package_display_mode === 'actual_package' && $package_amount === '') {
+				echo json_encode(array("status" => "error", "msg" => "Package Amount is required when Show Package is selected.", "title" => "Validation Error", "reload" => "false", "redirect" => 'false'));
+				return;
+			}
+			if ($package_display_mode !== 'actual_package') {
+				$package_amount = null;
+			}
+			$recruiter = $this->db->get_where('tbl_recruiters', array('id' => $recruiter_id))->row();
+			if (!$recruiter) {
+				echo json_encode(array("status" => "error", "msg" => "Selected Recruiter/Company does not exist.", "title" => "Validation Error", "reload" => "false", "redirect" => 'false'));
+				return;
+			}
+			if (empty($_FILES['image']['name'])) {
+				echo json_encode(array("status" => "error", "msg" => "Student Photo is required.", "title" => "Validation Error", "reload" => "false", "redirect" => 'false'));
+				return;
+			}
+
+			if (!is_dir('./public/uploads/placement/')) {
+				mkdir('./public/uploads/placement/', 0777, true);
+			}
+			$ext = pathinfo($_FILES["image"]["name"], PATHINFO_EXTENSION);
+			$base_slug = url_title($student_name, '-', TRUE);
+			$filename = (!empty($base_slug) ? $base_slug : 'placement') . "-" . time() . "." . $ext;
+			$config['upload_path'] = './public/uploads/placement/';
+			$config['allowed_types'] = 'jpg|png|jpeg|JPG|PNG|JPEG|webp|WEBP';
+			$config['max_size'] = 500; // KB
+			$config['file_name'] = $filename;
+			$this->load->library('upload', $config);
+			$this->upload->initialize($config);
+
+			if (!$this->upload->do_upload('image')) {
+				$upload_err = strip_tags($this->upload->display_errors());
+				echo json_encode(array("status" => "error", "msg" => $upload_err ?: "Image upload failed (max 500 KB, JPG/PNG/WEBP).", "title" => "Upload Error!", "reload" => "false", "redirect" => 'false'));
+				return;
+			}
+
+			$uploadData = $this->upload->data();
+			$filename = $uploadData['file_name'];
+			$alt_text = $student_name . ' placed at ' . $recruiter->name . ' - DigiCoders Technologies';
+			$title = $student_name . ' - ' . $recruiter->name . ' (' . $placement_year . ')';
+
+			$data_arr = array(
+				"student_name"         => $student_name,
+				"photo"                => $filename,
+				"college_name"         => $college_name,
+				"job_role"             => $job_role !== '' ? $job_role : null,
+				"placement_year"       => $placement_year,
+				"package_amount"       => $package_amount,
+				"package_display_mode" => $package_display_mode,
+				"recruiter_id"         => $recruiter_id,
+				"display_order"        => $display_order,
+				"is_featured"          => $is_featured,
+				"featured_order"       => $featured_order,
+				"banner"               => 'placement',
+				"status"               => $status,
+				"alt_text"             => $alt_text,
+				"title"                => $title,
+			);
+
+			if ($this->db->insert('placement', $data_arr)) {
+				$this->_invalidate_placement_cache();
+				echo json_encode(array("status" => "success", "msg" => "Placement Record Added Successfully", "title" => "Successfully Added!", "reload" => "true", "redirect" => 'false'));
+			} else {
+				echo json_encode(array("status" => "error", "msg" => "Database error: Could not save placement record.", "title" => "Error", "reload" => "false", "redirect" => 'false'));
+			}
+			return;
 		}
+
+		if ($this->uri->segment(3) == 'Update') {
+			$id = (int) $this->input->post('id');
+			$userdata = $this->db->get_where('placement', array('id' => $id))->row();
+			$is_ajax = $this->input->is_ajax_request();
+			if (!$userdata) {
+				if ($is_ajax) {
+					echo json_encode(array("status" => "error", "msg" => "Placement record not found.", "title" => "Error"));
+					return;
+				}
+				redirect(base_url('Admin/placement'));
+				return;
+			}
+
+			$student_name = trim((string) $this->input->post('student_name', TRUE));
+			$college_name = trim((string) $this->input->post('college_name', TRUE));
+			$job_role = trim((string) $this->input->post('job_role', TRUE));
+			$recruiter_id = (int) $this->input->post('recruiter_id');
+			$placement_year = (int) $this->input->post('placement_year');
+			$package_display_mode = trim((string) $this->input->post('package_display_mode', TRUE));
+			$package_amount = trim((string) $this->input->post('package_amount', TRUE));
+			$status = ($this->input->post('status') === 'false') ? 'false' : 'true';
+			$display_order = (int) $this->input->post('display_order');
+			$is_featured = ($this->input->post('is_featured') === '1' || $this->input->post('is_featured') === 'on') ? 1 : 0;
+			$featured_order = max(0, (int) $this->input->post('featured_order'));
+
+			if ($is_featured === 1 && $status === 'true' && $this->Placement_model->count_featured_placements($id) >= 10) {
+				$err = "Maximum 10 active placements can be featured at once. Unfeature an existing one first.";
+				if ($is_ajax) {
+					echo json_encode(array("status" => "error", "msg" => $err, "title" => "Featured Limit Reached"));
+					return;
+				}
+				$this->session->set_flashdata("status", "error");
+				$this->session->set_flashdata("msg", $err);
+				redirect(base_url('Admin/placement'));
+				return;
+			}
+
+			if ($student_name === '' || $college_name === '' || $recruiter_id <= 0 || $placement_year < 2015 || $placement_year > ((int) date('Y') + 2)) {
+				$err = "Please fill Student Name, College Name, Recruiter/Company, and valid Placement Year.";
+				if ($is_ajax) {
+					echo json_encode(array("status" => "error", "msg" => $err, "title" => "Validation Error"));
+					return;
+				}
+				$this->session->set_flashdata("status", "error");
+				$this->session->set_flashdata("msg", $err);
+				redirect(base_url('Admin/placement'));
+				return;
+			}
+			if (!array_key_exists($package_display_mode, $package_modes)) {
+				$err = "Invalid Package Display Option selected.";
+				if ($is_ajax) {
+					echo json_encode(array("status" => "error", "msg" => $err, "title" => "Validation Error"));
+					return;
+				}
+				$this->session->set_flashdata("status", "error");
+				$this->session->set_flashdata("msg", $err);
+				redirect(base_url('Admin/placement'));
+				return;
+			}
+			if ($package_display_mode === 'actual_package' && $package_amount === '') {
+				$err = "Package Amount is required when Show Package is selected.";
+				if ($is_ajax) {
+					echo json_encode(array("status" => "error", "msg" => $err, "title" => "Validation Error"));
+					return;
+				}
+				$this->session->set_flashdata("status", "error");
+				$this->session->set_flashdata("msg", $err);
+				redirect(base_url('Admin/placement'));
+				return;
+			}
+			if ($package_display_mode !== 'actual_package') {
+				$package_amount = null;
+			}
+			$recruiter = $this->db->get_where('tbl_recruiters', array('id' => $recruiter_id))->row();
+			if (!$recruiter) {
+				$err = "Selected Recruiter/Company does not exist.";
+				if ($is_ajax) {
+					echo json_encode(array("status" => "error", "msg" => $err, "title" => "Validation Error"));
+					return;
+				}
+				$this->session->set_flashdata("status", "error");
+				$this->session->set_flashdata("msg", $err);
+				redirect(base_url('Admin/placement'));
+				return;
+			}
+
+			$old_img = $userdata->photo;
+			$filename = $old_img;
+			if (!empty($_FILES['photo']['name'])) {
+				$ext = pathinfo($_FILES["photo"]["name"], PATHINFO_EXTENSION);
+				$base_slug = url_title($student_name, '-', TRUE);
+				$filename = (!empty($base_slug) ? $base_slug : 'placement') . "-" . time() . "." . $ext;
+				$config['upload_path'] = './public/uploads/placement/';
+				$config['allowed_types'] = 'jpg|png|jpeg|JPG|PNG|JPEG|webp|WEBP';
+				$config['max_size'] = 500; // KB
+				$config['file_name'] = $filename;
+				$this->load->library('upload', $config);
+				$this->upload->initialize($config);
+
+				if (!$this->upload->do_upload('photo')) {
+					$upload_err = strip_tags($this->upload->display_errors());
+					if ($is_ajax) {
+						echo json_encode(array("status" => "error", "msg" => $upload_err ?: "Image upload failed.", "title" => "Upload Error"));
+						return;
+					}
+					$this->session->set_flashdata("status", "error");
+					$this->session->set_flashdata("msg", $upload_err);
+					redirect(base_url('Admin/placement'));
+					return;
+				}
+				$uploadData = $this->upload->data();
+				$filename = $uploadData['file_name'];
+			}
+
+			$alt_text = $student_name . ' placed at ' . $recruiter->name . ' - DigiCoders Technologies';
+			$title = $student_name . ' - ' . $recruiter->name . ' (' . $placement_year . ')';
+
+			$data_arr = array(
+				"student_name"         => $student_name,
+				"photo"                => $filename,
+				"college_name"         => $college_name,
+				"job_role"             => $job_role !== '' ? $job_role : null,
+				"placement_year"       => $placement_year,
+				"package_amount"       => ($package_display_mode === 'actual_package') ? $package_amount : null,
+				"package_display_mode" => $package_display_mode,
+				"recruiter_id"         => $recruiter_id,
+				"display_order"        => $display_order,
+				"is_featured"          => $is_featured,
+				"featured_order"       => $featured_order,
+				"banner"               => 'placement',
+				"status"               => $status,
+				"alt_text"             => $alt_text,
+				"title"                => $title,
+			);
+
+			if ($this->db->where('id', $userdata->id)->update('placement', $data_arr)) {
+				if (!empty($_FILES['photo']['name']) && $old_img && is_file('./public/uploads/placement/' . $old_img)) {
+					@unlink('./public/uploads/placement/' . $old_img);
+				}
+				$this->_invalidate_placement_cache();
+				if ($is_ajax) {
+					echo json_encode(array("status" => "success", "msg" => "Placement Record Updated Successfully", "title" => "Updated!"));
+					return;
+				}
+				$this->session->set_flashdata("status", "success");
+				$this->session->set_flashdata("msg", "Placement Record Updated Successfully");
+				redirect(base_url('Admin/placement'));
+			} else {
+				if ($is_ajax) {
+					echo json_encode(array("status" => "error", "msg" => "Failed to update placement record.", "title" => "Error"));
+					return;
+				}
+				echo "error";
+			}
+			return;
+		}
+
+		// List placements with optional search/filter
+		$filters = array(
+			'active_only'   => false,
+			'search'        => trim((string) $this->input->get('search', TRUE)),
+			'recruiter_id'  => trim((string) $this->input->get('recruiter_id', TRUE)),
+			'year'          => trim((string) $this->input->get('year', TRUE)),
+			'status'        => trim((string) $this->input->get('status', TRUE)),
+			'featured_only' => ($this->input->get('featured', TRUE) === '1'),
+			'sort'          => 'custom',
+		);
+
+		$data['userdata'] = $this->Placement_model->get_placements($filters);
+		$data['recruiters'] = $this->Placement_model->get_recruiters(array('active_only' => true, 'order_by_name' => true));
+		$data['all_recruiters'] = $this->Placement_model->get_recruiters(array('active_only' => false, 'order_by_name' => true));
+		$data['years'] = $this->Placement_model->get_active_years();
+		$data['package_modes'] = $package_modes;
+		$data['filters'] = $filters;
+		$data['featured_count'] = $this->Placement_model->count_featured_placements();
+		$data['placement_model'] = $this->Placement_model;
+		$this->load->view("Admin/placement", $data);
+	}
+
+	/**
+	 * Quick-toggle Featured Top 10 status & order for a placement record.
+	 */
+	public function ToggleFeaturedPlacement()
+	{
+		$id = (int) $this->input->post('id');
+		$is_featured = ((int) $this->input->post('is_featured') === 1) ? 1 : 0;
+		$featured_order = max(0, (int) $this->input->post('featured_order'));
+
+		$row = $this->db->get_where('placement', array('id' => $id))->row();
+		if (!$row) {
+			echo json_encode(array('status' => 'error', 'msg' => 'Placement record not found.'));
+			return;
+		}
+
+		$this->load->model('Placement_model');
+		if ($is_featured === 1 && $row->status === 'true' && $this->Placement_model->count_featured_placements($id) >= 10) {
+			echo json_encode(array('status' => 'error', 'msg' => 'Maximum 10 active placements can be featured at once. Unfeature another student first.'));
+			return;
+		}
+
+		if ($is_featured === 1 && $featured_order === 0) {
+			$featured_order = $this->Placement_model->count_featured_placements($id) + 1;
+		}
+
+		$this->db->where('id', $id)->update('placement', array(
+			'is_featured'    => $is_featured,
+			'featured_order' => $featured_order,
+		));
+		$this->_invalidate_placement_cache();
+
+		echo json_encode(array(
+			'status'         => 'success',
+			'featured_count' => $this->Placement_model->count_featured_placements(),
+			'featured_order' => $featured_order,
+			'msg'            => $is_featured ? 'Marked as Top 10 Featured Placement.' : 'Removed from Top 10 Featured Placements.',
+		));
+	}
+
+	/**
+	 * Admin CRUD for Upcoming Technical Training Batches (/technical-training & landing pages).
+	 */
+	public function UpcomingBatches()
+	{
+		$this->load->model('Upcoming_batch_model');
+		$action = $this->uri->segment(3);
+
+		if ($action === 'Add') {
+			$batch_date = trim((string) $this->input->post('batch_date', TRUE));
+			$title = trim((string) $this->input->post('title', TRUE));
+			$programs = trim((string) $this->input->post('programs', TRUE));
+			$duration = trim((string) $this->input->post('duration', TRUE));
+			$branch_mode = trim((string) $this->input->post('branch_mode', TRUE));
+			$batch_timing = trim((string) $this->input->post('batch_timing', TRUE));
+			$display_order = (int) $this->input->post('display_order');
+			$status = ($this->input->post('status') === '0') ? 0 : 1;
+
+			if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $batch_date)) {
+				echo json_encode(array('status' => 'error', 'title' => 'Validation Error', 'msg' => 'Please enter a valid Batch Start Date.'));
+				return;
+			}
+			if ($title === '') {
+				$title = 'Batch — ' . date('d M Y', strtotime($batch_date));
+			}
+			if ($programs === '') {
+				$programs = 'All Technical Training & Internship Programs';
+			}
+			if ($branch_mode === '') {
+				$branch_mode = 'Lucknow, Kanpur, Gorakhpur & Online';
+			}
+
+			$inserted = $this->Upcoming_batch_model->create_batch(array(
+				'batch_date'    => $batch_date,
+				'title'         => $title,
+				'programs'      => $programs,
+				'duration'      => $duration !== '' ? $duration : null,
+				'branch_mode'   => $branch_mode,
+				'batch_timing'  => $batch_timing !== '' ? $batch_timing : null,
+				'display_order' => $display_order,
+				'status'        => $status,
+			));
+
+			if ($inserted) {
+				$this->_invalidate_placement_cache();
+				echo json_encode(array('status' => 'success', 'title' => 'Added', 'msg' => 'Upcoming batch added successfully.'));
+			} else {
+				echo json_encode(array('status' => 'error', 'title' => 'Error', 'msg' => 'Failed to add upcoming batch.'));
+			}
+			return;
+		}
+
+		if ($action === 'Update') {
+			$id = (int) $this->input->post('id');
+			$existing = $this->Upcoming_batch_model->get_by_id($id);
+			if (!$existing) {
+				echo json_encode(array('status' => 'error', 'title' => 'Error', 'msg' => 'Batch record not found.'));
+				return;
+			}
+
+			$batch_date = trim((string) $this->input->post('batch_date', TRUE));
+			$title = trim((string) $this->input->post('title', TRUE));
+			$programs = trim((string) $this->input->post('programs', TRUE));
+			$duration = trim((string) $this->input->post('duration', TRUE));
+			$branch_mode = trim((string) $this->input->post('branch_mode', TRUE));
+			$batch_timing = trim((string) $this->input->post('batch_timing', TRUE));
+			$display_order = (int) $this->input->post('display_order');
+			$status = ($this->input->post('status') === '0') ? 0 : 1;
+
+			if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $batch_date)) {
+				echo json_encode(array('status' => 'error', 'title' => 'Validation Error', 'msg' => 'Please enter a valid Batch Start Date.'));
+				return;
+			}
+			if ($title === '') {
+				$title = 'Batch — ' . date('d M Y', strtotime($batch_date));
+			}
+
+			$updated = $this->Upcoming_batch_model->update_batch($id, array(
+				'batch_date'    => $batch_date,
+				'title'         => $title,
+				'programs'      => $programs !== '' ? $programs : 'All Technical Training & Internship Programs',
+				'duration'      => $duration !== '' ? $duration : null,
+				'branch_mode'   => $branch_mode !== '' ? $branch_mode : 'Lucknow, Kanpur, Gorakhpur & Online',
+				'batch_timing'  => $batch_timing !== '' ? $batch_timing : null,
+				'display_order' => $display_order,
+				'status'        => $status,
+			));
+
+			if ($updated) {
+				$this->_invalidate_placement_cache();
+				echo json_encode(array('status' => 'success', 'title' => 'Updated', 'msg' => 'Upcoming batch updated successfully.'));
+			} else {
+				echo json_encode(array('status' => 'error', 'title' => 'Error', 'msg' => 'Failed to update upcoming batch.'));
+			}
+			return;
+		}
+
+		if ($action === 'ToggleStatus') {
+			$id = (int) $this->input->post('id');
+			$row = $this->Upcoming_batch_model->get_by_id($id);
+			if (!$row) {
+				echo json_encode(array('status' => 'error', 'msg' => 'Batch not found.'));
+				return;
+			}
+			$new_status = ((int) $row->status === 1) ? 0 : 1;
+			$this->Upcoming_batch_model->update_batch($id, array('status' => $new_status));
+			$this->_invalidate_placement_cache();
+			echo json_encode(array('status' => 'success', 'new_status' => $new_status));
+			return;
+		}
+
+		if ($action === 'Delete') {
+			$id = (int) $this->input->post('id');
+			if ($id > 0 && $this->Upcoming_batch_model->delete_batch($id)) {
+				$this->_invalidate_placement_cache();
+				echo json_encode(array('status' => 'success', 'msg' => 'Batch deleted successfully.'));
+			} else {
+				echo json_encode(array('status' => 'error', 'msg' => 'Failed to delete batch.'));
+			}
+			return;
+		}
+
+		$data['batches'] = $this->Upcoming_batch_model->get_all_batches();
+		$this->load->view('Admin/UpcomingBatches', $data);
 	}
 
 
@@ -4216,6 +4517,9 @@ class Admin extends MY_Controller
 		$data['category'] = $data['paper_category'];
 		$data['banners'] = $data['banner'];
 
+		$this->load->model('Hiring_model');
+		$data['hiring_stats'] = $this->Hiring_model->get_statistics();
+
 		$this->load->view('Admin/Dashboard', $data);
 	}
 
@@ -4283,10 +4587,14 @@ class Admin extends MY_Controller
 			$status = $data['status'];
 			$table_name = $data['tablename'];
 
-			if ($status == 'true') {
-				$status = 'false';
+			if (in_array($table_name, array('tbl_recruiters', 'success_stories', 'review_videos'), true)) {
+				$status = ((int) $status === 1 || $status === '1' || $status === 'true') ? 0 : 1;
 			} else {
-				$status = 'true';
+				if ($status == 'true') {
+					$status = 'false';
+				} else {
+					$status = 'true';
+				}
 			}
 
 			$data_arr = array(
@@ -4299,6 +4607,9 @@ class Admin extends MY_Controller
 
 			$this->db->where('id', $id);
 			if ($this->db->update($table_name, $data_arr)) {
+				if (in_array($table_name, array('tbl_recruiters', 'placement', 'success_stories', 'review_videos'), true)) {
+					$this->_invalidate_placement_cache();
+				}
 				echo json_encode(array("status" => "success", "msg" => "Status Successfully Changed.", "title" => "Changed", "reload" => "true", "redirect" => 'false'));
 			} else {
 				echo json_encode(array("status" => "error", "msg" => "Something Went Wrong .", "title" => "", "reload" => "true", "redirect" => 'false'));
@@ -4312,6 +4623,9 @@ class Admin extends MY_Controller
 			$id = $this->input->post('id');
 			$table = $this->input->post('tablename');
 			if ($this->db->where('id', $id)->delete($table)) {
+				if (in_array($table, array('tbl_recruiters', 'placement', 'success_stories', 'review_videos'), true)) {
+					$this->_invalidate_placement_cache();
+				}
 				echo json_encode(['status' => 'success', 'msg' => 'Data Deleted Successfully', 'title' => 'Success']);
 			} else {
 				echo json_encode(['status' => 'error', 'msg' => 'Failed to delete data', 'title' => 'Error!']);
@@ -4345,6 +4659,15 @@ class Admin extends MY_Controller
 				$unlink_folder = $data['tablename'];
 			}
 
+			if ($table_name == 'tbl_recruiters') {
+				$this->load->model('Placement_model');
+				$assigned_cnt = $this->Placement_model->count_recruiter_placements($id);
+				if ($assigned_cnt > 0) {
+					echo json_encode(array("status" => "error", "msg" => "Cannot delete: $assigned_cnt placement(s) are assigned to this recruiter. Reassign them first.", "title" => "Recruiter In Use!", "reload" => "false", "redirect" => 'false'));
+					return;
+				}
+			}
+
 			// Delete from Database first
 			$result = $this->db->where('id', $data['id'])->delete($data['tablename']);
 
@@ -4355,6 +4678,9 @@ class Admin extends MY_Controller
 					if (file_exists($file_path)) {
 						unlink($file_path);
 					}
+				}
+				if ($table_name == 'tbl_recruiters' || $table_name == 'placement') {
+					$this->_invalidate_placement_cache();
 				}
 				echo json_encode(array("status" => "success", "msg" => "Item Successfully Deleted", "title" => "Successfully Deleted!", "reload" => "true", "redirect" => 'false'));
 			} else {
@@ -4396,6 +4722,11 @@ class Admin extends MY_Controller
 				$data['userdata'] = $userdata->row();
 				$data['cities'] = $cities;
 				$data['states'] = $states;
+				if ($table === 'placement') {
+					$this->load->model('Placement_model');
+					$data['recruiters'] = $this->Placement_model->get_recruiters(array('active_only' => false, 'order_by_name' => true));
+					$data['package_modes'] = $this->Placement_model->get_package_modes();
+				}
 				$this->load->view('Admin/Modal', $data);
 			} else {
 				$arr['res'] = "error";
@@ -7767,16 +8098,27 @@ class Admin extends MY_Controller
 
 	public function ManageRecruiters()
 	{
+		$this->load->model('Placement_model');
+
 		// Handle Add
 		if ($this->uri->segment(3) == 'Add') {
+			$company_name = trim((string) $this->input->post('name', TRUE));
+			if ($company_name === '') {
+				echo json_encode(['status' => 'error', 'msg' => 'Company / Recruiter Name is required.', 'title' => 'Validation Error']);
+				return;
+			}
+			if (empty($_FILES['image']['name'])) {
+				echo json_encode(['status' => 'error', 'msg' => 'Company Logo image is required.', 'title' => 'Validation Error']);
+				return;
+			}
 
 			$config['upload_path'] = './public/uploads/recruiters/';
-			$config['allowed_types'] = 'gif|jpg|png|jpeg|webp';
-			$config['max_size'] = 100; // 5MB
+			$config['allowed_types'] = 'gif|jpg|png|jpeg|webp|JPG|PNG|JPEG|WEBP|GIF';
+			$config['max_size'] = 500; // KB
 
-			// SEO Friendly Filename
 			$file_ext = pathinfo($_FILES['image']['name'], PATHINFO_EXTENSION);
-			$new_name = url_title($this->input->post('name'), 'dash', TRUE) . '-' . time() . '.' . $file_ext;
+			$slug_name = url_title($company_name, 'dash', TRUE);
+			$new_name = (!empty($slug_name) ? $slug_name : 'recruiter') . '-' . time() . '.' . $file_ext;
 			$config['file_name'] = $new_name;
 
 			$this->load->library('upload');
@@ -7791,37 +8133,46 @@ class Admin extends MY_Controller
 				$image = $uploadData['file_name'];
 
 				$data_arr = array(
-					'logo' => $image,
-					'name' => $this->input->post('name'),
-					'status' => 1,
+					'logo'       => $image,
+					'name'       => $company_name,
+					'status'     => ($this->input->post('status') === '0') ? 0 : 1,
 					'created_at' => $this->data['date'] . ' ' . $this->data['time']
 				);
 
 				if ($this->db->insert('tbl_recruiters', $data_arr)) {
+					$this->_invalidate_placement_cache();
 					echo json_encode(['status' => 'success', 'msg' => 'Recruiter Added Successfully', 'title' => 'Success']);
 				} else {
 					echo json_encode(['status' => 'error', 'msg' => 'Database Error', 'title' => 'Error']);
 				}
 			} else {
-				echo json_encode(['status' => 'error', 'msg' => $this->upload->display_errors('', ''), 'title' => 'Upload Error']);
+				echo json_encode(['status' => 'error', 'msg' => strip_tags($this->upload->display_errors('', '')), 'title' => 'Upload Error']);
 			}
 		}
 		// Handle Update
 		else if ($this->uri->segment(3) == 'Update') {
-			$id = $this->input->post('id');
-			$data_arr = array(
-				'name' => $this->input->post('name')
-			);
+			$id = (int) $this->input->post('id');
+			$company_name = trim((string) $this->input->post('name', TRUE));
+			if ($id <= 0 || $company_name === '') {
+				echo json_encode(['status' => 'error', 'msg' => 'Company / Recruiter Name is required.', 'title' => 'Validation Error']);
+				return;
+			}
 
-			// Check if new image uploaded
+			$data_arr = array(
+				'name' => $company_name,
+			);
+			if ($this->input->post('status') !== NULL) {
+				$data_arr['status'] = ($this->input->post('status') === '0') ? 0 : 1;
+			}
+
 			if (!empty($_FILES['image']['name'])) {
 				$config['upload_path'] = './public/uploads/recruiters/';
-				$config['allowed_types'] = 'gif|jpg|png|jpeg|webp';
-				$config['max_size'] = 100;
+				$config['allowed_types'] = 'gif|jpg|png|jpeg|webp|JPG|PNG|JPEG|WEBP|GIF';
+				$config['max_size'] = 500; // KB
 
-				// SEO Friendly Filename
 				$file_ext = pathinfo($_FILES['image']['name'], PATHINFO_EXTENSION);
-				$new_name = url_title($this->input->post('name'), 'dash', TRUE) . '-' . time() . '.' . $file_ext;
+				$slug_name = url_title($company_name, 'dash', TRUE);
+				$new_name = (!empty($slug_name) ? $slug_name : 'recruiter') . '-' . time() . '.' . $file_ext;
 				$config['file_name'] = $new_name;
 
 				$this->load->library('upload');
@@ -7829,29 +8180,59 @@ class Admin extends MY_Controller
 
 				if ($this->upload->do_upload('image')) {
 					$uploadData = $this->upload->data();
-
-					// Unlink old logo
 					$old_recruiter = $this->db->get_where('tbl_recruiters', array('id' => $id))->row();
 					if ($old_recruiter && $old_recruiter->logo && file_exists('./public/uploads/recruiters/' . $old_recruiter->logo)) {
-						unlink('./public/uploads/recruiters/' . $old_recruiter->logo);
+						@unlink('./public/uploads/recruiters/' . $old_recruiter->logo);
 					}
-
 					$data_arr['logo'] = $uploadData['file_name'];
 				} else {
-					echo json_encode(['status' => 'error', 'msg' => $this->upload->display_errors('', ''), 'title' => 'Upload Error']);
+					echo json_encode(['status' => 'error', 'msg' => strip_tags($this->upload->display_errors('', '')), 'title' => 'Upload Error']);
 					return;
 				}
 			}
 
 			if ($this->db->where('id', $id)->update('tbl_recruiters', $data_arr)) {
+				$this->_invalidate_placement_cache();
 				echo json_encode(['status' => 'success', 'msg' => 'Recruiter Updated Successfully', 'title' => 'Success']);
 			} else {
 				echo json_encode(['status' => 'error', 'msg' => 'Something Went Wrong', 'title' => 'Error']);
 			}
 		} else {
-			$data['userdata'] = $this->db->order_by('id', 'desc')->get('tbl_recruiters')->result();
+			$search = trim((string) $this->input->get('search', TRUE));
+			$status_filter = trim((string) $this->input->get('status', TRUE));
+			$filters = array('active_only' => ($status_filter === '1'), 'search' => $search);
+			$recruiters = $this->Placement_model->get_recruiters($filters);
+			if ($status_filter === '0') {
+				$recruiters = array_values(array_filter($recruiters, function ($r) {
+					return (int) $r->status === 0;
+				}));
+			}
+			$data['userdata'] = $recruiters;
+			$data['all_recruiters'] = $this->Placement_model->get_recruiters(array('active_only' => false, 'order_by_name' => true));
+			$data['search'] = $search;
+			$data['status_filter'] = $status_filter;
 			$this->load->view('Admin/ManageRecruiters', $data);
 		}
+	}
+
+	/**
+	 * Safely delete a recruiter (blocking or reassigning linked placements first).
+	 */
+	public function DeleteRecruiter()
+	{
+		if (!$this->input->post('id')) {
+			echo json_encode(['status' => 'error', 'msg' => 'Invalid recruiter ID.']);
+			return;
+		}
+		$this->load->model('Placement_model');
+		$id = (int) $this->input->post('id');
+		$reassign_to = $this->input->post('reassign_to_id') ? (int) $this->input->post('reassign_to_id') : null;
+
+		$res = $this->Placement_model->safe_delete_recruiter($id, $reassign_to);
+		if ($res['status'] === 'success') {
+			$this->_invalidate_placement_cache();
+		}
+		echo json_encode($res);
 	}
 
 	// Export Security Methods
@@ -8313,5 +8694,723 @@ class Admin extends MY_Controller
 		$result = imagewebp($image, $destination_path, $quality);
 		imagedestroy($image);
 		return $result;
+	}
+
+	/**
+	 * Session-backed CSRF helper for Admin Hiring endpoints.
+	 *
+	 * @param bool $regenerate
+	 * @return string
+	 */
+	private function _hiring_admin_csrf($regenerate = FALSE)
+	{
+		$token = $this->session->userdata('admin_hiring_csrf');
+		if ($regenerate || empty($token)) {
+			$token = bin2hex(random_bytes(32));
+			$this->session->set_userdata('admin_hiring_csrf', $token);
+		}
+		return $token;
+	}
+
+	/**
+	 * Validate Admin Hiring CSRF token from POST or header.
+	 *
+	 * @return bool
+	 */
+	private function _verify_hiring_admin_csrf()
+	{
+		$session_token = (string) $this->session->userdata('admin_hiring_csrf');
+		$posted_token = (string) $this->input->post('admin_hiring_csrf');
+		if ($posted_token === '') {
+			$posted_token = (string) $this->input->get_request_header('X-CSRF-Token', TRUE);
+		}
+		return ($session_token !== '' && $posted_token !== '' && hash_equals($session_token, $posted_token));
+	}
+
+	/**
+	 * Admin -> Hiring Management (Settings Page)
+	 */
+	public function HiringManagement()
+	{
+		$this->load->model('Hiring_model');
+		$data['settings'] = $this->Hiring_model->get_settings(TRUE);
+		$data['stats'] = $this->Hiring_model->get_statistics();
+		$data['csrf_token'] = $this->_hiring_admin_csrf(FALSE);
+		$this->load->view('Admin/HiringManagement', $data);
+	}
+
+	/**
+	 * Admin -> Save Hiring Settings (POST)
+	 */
+	public function SaveHiringSettings()
+	{
+		if (strtoupper($this->input->method()) !== 'POST') {
+			show_404();
+			return;
+		}
+
+		$this->load->model('Hiring_model');
+
+		if (!$this->_verify_hiring_admin_csrf()) {
+			$new_token = $this->_hiring_admin_csrf(TRUE);
+			if ($this->input->is_ajax_request()) {
+				echo json_encode(array('status' => 'error', 'msg' => 'Security token expired. Please refresh and try again.', 'csrf_token' => $new_token));
+				return;
+			}
+			$this->session->set_flashdata('status', 'error');
+			$this->session->set_flashdata('msg', 'Security token expired. Please try again.');
+			redirect(base_url('Admin/HiringManagement'));
+			return;
+		}
+
+		$hiring_status = ((string) $this->input->post('hiring_status') === '1') ? 1 : 0;
+		$announcement_visible = ((string) $this->input->post('announcement_visible') === '1') ? 1 : 0;
+		$active_message = trim((string) $this->input->post('active_message', FALSE));
+		$closed_message = trim((string) $this->input->post('closed_message', FALSE));
+		$apply_button_text = trim((string) $this->input->post('apply_button_text', FALSE));
+		$linkedin_url = trim((string) $this->input->post('linkedin_url', FALSE));
+
+		$errors = array();
+		if ($active_message === '' || mb_strlen($active_message) > 500) {
+			$errors[] = 'Hiring Active Message is required (max 500 characters).';
+		}
+		if ($closed_message === '' || mb_strlen($closed_message) > 500) {
+			$errors[] = 'Hiring Closed Message is required (max 500 characters).';
+		}
+		if ($apply_button_text === '' || mb_strlen($apply_button_text) > 100) {
+			$errors[] = 'Apply Now Button Text is required (max 100 characters).';
+		}
+		$parsed_url = parse_url($linkedin_url);
+		$scheme = isset($parsed_url['scheme']) ? strtolower($parsed_url['scheme']) : '';
+		if ($linkedin_url === '' || mb_strlen($linkedin_url) > 500 || !filter_var($linkedin_url, FILTER_VALIDATE_URL) || !in_array($scheme, array('http', 'https'), TRUE)) {
+			$errors[] = 'Please enter a valid LinkedIn URL starting with https:// or http://.';
+		}
+
+		if (!empty($errors)) {
+			if ($this->input->is_ajax_request()) {
+				echo json_encode(array('status' => 'error', 'msg' => implode(' ', $errors), 'csrf_token' => $this->_hiring_admin_csrf(FALSE)));
+				return;
+			}
+			$this->session->set_flashdata('status', 'error');
+			$this->session->set_flashdata('msg', implode(' ', $errors));
+			redirect(base_url('Admin/HiringManagement'));
+			return;
+		}
+
+		$admin_id = $this->session->userdata('AdminID');
+		$saved = $this->Hiring_model->save_settings(array(
+			'hiring_status' => $hiring_status,
+			'announcement_visible' => $announcement_visible,
+			'active_message' => $active_message,
+			'closed_message' => $closed_message,
+			'apply_button_text' => $apply_button_text,
+			'linkedin_url' => $linkedin_url,
+		), $admin_id);
+
+		$new_token = $this->_hiring_admin_csrf(TRUE);
+
+		if ($saved) {
+			if ($this->input->is_ajax_request()) {
+				echo json_encode(array(
+					'status' => 'success',
+					'msg' => 'Hiring settings updated and live website cache refreshed.',
+					'hiring_status' => $hiring_status,
+					'csrf_token' => $new_token,
+				));
+				return;
+			}
+			$this->session->set_flashdata('status', 'success');
+			$this->session->set_flashdata('msg', 'Hiring settings updated successfully.');
+		} else {
+			if ($this->input->is_ajax_request()) {
+				echo json_encode(array('status' => 'error', 'msg' => 'Failed to save hiring settings.', 'csrf_token' => $new_token));
+				return;
+			}
+			$this->session->set_flashdata('status', 'error');
+			$this->session->set_flashdata('msg', 'Failed to save hiring settings.');
+		}
+
+		redirect(base_url('Admin/HiringManagement'));
+	}
+
+	/**
+	 * Admin -> Hiring Applications Listing (Search, Filters, Pagination)
+	 */
+	public function HiringApplications()
+	{
+		$this->load->model('Hiring_model');
+
+		$filters = array(
+			'search' => trim((string) $this->input->get('search', TRUE)),
+			'position' => trim((string) $this->input->get('position', TRUE)),
+			'status' => trim((string) $this->input->get('status', TRUE)),
+			'applied_date' => trim((string) $this->input->get('applied_date', TRUE)),
+		);
+
+		if ($filters['applied_date'] !== '' && !preg_match('/^\d{4}-\d{2}-\d{2}$/', $filters['applied_date'])) {
+			$filters['applied_date'] = '';
+		}
+
+		$per_page = 15;
+		$page = max(1, (int) $this->input->get('page'));
+		$total_rows = $this->Hiring_model->count_applications($filters);
+		$total_pages = max(1, (int) ceil($total_rows / $per_page));
+		if ($page > $total_pages) {
+			$page = $total_pages;
+		}
+		$offset = ($page - 1) * $per_page;
+
+		$data = array(
+			'applications' => $this->Hiring_model->get_applications($filters, $per_page, $offset),
+			'filters' => $filters,
+			'positions' => $this->Hiring_model->get_allowed_positions(),
+			'statuses' => $this->Hiring_model->get_allowed_statuses(),
+			'stats' => $this->Hiring_model->get_statistics(),
+			'total_rows' => $total_rows,
+			'per_page' => $per_page,
+			'current_page' => $page,
+			'total_pages' => $total_pages,
+			'csrf_token' => $this->_hiring_admin_csrf(FALSE),
+		);
+
+		$this->load->view('Admin/HiringApplications', $data);
+	}
+
+	/**
+	 * Admin -> Application Detail View
+	 */
+	public function HiringApplicationView($id = 0)
+	{
+		$this->load->model('Hiring_model');
+		$app = $this->Hiring_model->get_application((int) $id);
+		if (!$app) {
+			$this->session->set_flashdata('status', 'error');
+			$this->session->set_flashdata('msg', 'Application not found.');
+			redirect(base_url('Admin/HiringApplications'));
+			return;
+		}
+
+		$data = array(
+			'app' => $app,
+			'statuses' => $this->Hiring_model->get_allowed_statuses(),
+			'csrf_token' => $this->_hiring_admin_csrf(FALSE),
+		);
+		$this->load->view('Admin/HiringApplicationDetail', $data);
+	}
+
+	/**
+	 * Admin -> Update Application Status (POST)
+	 */
+	public function UpdateHiringStatus()
+	{
+		if (strtoupper($this->input->method()) !== 'POST') {
+			show_404();
+			return;
+		}
+		$this->load->model('Hiring_model');
+
+		if (!$this->_verify_hiring_admin_csrf()) {
+			echo json_encode(array('status' => 'error', 'msg' => 'Invalid security token. Please refresh the page.'));
+			return;
+		}
+
+		$id = (int) $this->input->post('id');
+		$status = trim((string) $this->input->post('status', TRUE));
+
+		if ($id <= 0 || !$this->Hiring_model->get_application($id)) {
+			echo json_encode(array('status' => 'error', 'msg' => 'Application not found.'));
+			return;
+		}
+
+		if ($this->Hiring_model->update_status($id, $status)) {
+			echo json_encode(array(
+				'status' => 'success',
+				'msg' => 'Application status updated to ' . $status . '.',
+				'new_status' => $status,
+			));
+		} else {
+			echo json_encode(array('status' => 'error', 'msg' => 'Invalid status or update failed.'));
+		}
+	}
+
+	/**
+	 * Admin -> Delete Application (POST)
+	 */
+	public function DeleteHiringApplication()
+	{
+		if (strtoupper($this->input->method()) !== 'POST') {
+			show_404();
+			return;
+		}
+		$this->load->model('Hiring_model');
+
+		if (!$this->_verify_hiring_admin_csrf()) {
+			echo json_encode(array('status' => 'error', 'msg' => 'Invalid security token. Please refresh the page.'));
+			return;
+		}
+
+		$id = (int) $this->input->post('id');
+		if ($id <= 0 || !$this->Hiring_model->get_application($id)) {
+			echo json_encode(array('status' => 'error', 'msg' => 'Application not found.'));
+			return;
+		}
+
+		if ($this->Hiring_model->delete_application($id)) {
+			echo json_encode(array('status' => 'success', 'msg' => 'Application deleted successfully.'));
+		} else {
+			echo json_encode(array('status' => 'error', 'msg' => 'Failed to delete application.'));
+		}
+	}
+
+	/**
+	 * Admin -> Authorized Resume View / Download
+	 */
+	public function DownloadHiringResume($id = 0)
+	{
+		$this->load->model('Hiring_model');
+		$app = $this->Hiring_model->get_application((int) $id);
+		if (!$app) {
+			show_404();
+			return;
+		}
+
+		$file_path = $this->Hiring_model->resolve_safe_resume_path($app->resume_path);
+		if ($file_path === FALSE || !is_file($file_path)) {
+			show_error('Resume file not found on server.', 404);
+			return;
+		}
+
+		$inline = ($this->input->get('mode') === 'inline');
+		$safe_name_part = preg_replace('/[^a-zA-Z0-9_-]+/', '_', (string) $app->full_name);
+		$safe_name_part = trim($safe_name_part, '_');
+		if ($safe_name_part === '') {
+			$safe_name_part = 'Candidate';
+		}
+		$download_name = 'Resume_' . $app->application_code . '_' . $safe_name_part . '.pdf';
+
+		if (ob_get_level() > 0) {
+			@ob_end_clean();
+		}
+
+		header('Content-Type: application/pdf');
+		header('X-Content-Type-Options: nosniff');
+		header('Cache-Control: private, no-store, max-age=0, must-revalidate');
+		header('Pragma: public');
+		header('Content-Length: ' . filesize($file_path));
+		header('Content-Disposition: ' . ($inline ? 'inline' : 'attachment') . '; filename="' . $download_name . '"');
+
+		readfile($file_path);
+		exit;
+	}
+
+	/**
+	 * Manage Success Story Videos (CRUD + YouTube URL Extraction & Validation)
+	 */
+	public function ManageSuccessStories()
+	{
+		$this->load->model('SuccessStory_model');
+		$action = $this->uri->segment(3);
+
+		if ($action == 'Add') {
+			$youtube_url = trim((string) $this->input->post('youtube_url', TRUE));
+			$yt = $this->SuccessStory_model->extract_youtube_info($youtube_url);
+			if (!$yt['valid']) {
+				echo json_encode(array('status' => 'error', 'msg' => $yt['error'], 'title' => 'Invalid YouTube URL'));
+				return;
+			}
+
+			$title = trim((string) $this->input->post('title', TRUE));
+			$description = trim((string) $this->input->post('description', TRUE));
+			$status = ($this->input->post('status') === '0') ? 0 : 1;
+			$sort_order = ($this->input->post('sort_order') !== '' && $this->input->post('sort_order') !== null)
+				? (int) $this->input->post('sort_order')
+				: $this->SuccessStory_model->get_next_sort_order();
+
+			$data_arr = array(
+				'title'            => $title,
+				'description'      => ($description !== '') ? $description : null,
+				'youtube_url'      => $yt['clean_url'],
+				'youtube_video_id' => $yt['video_id'],
+				'embed_url'        => $yt['embed_url'],
+				'status'           => $status,
+				'sort_order'       => $sort_order,
+			);
+
+			if ($this->db->insert('success_stories', $data_arr)) {
+				$this->_invalidate_placement_cache();
+				echo json_encode(array('status' => 'success', 'msg' => 'Success Story Video Added Successfully', 'title' => 'Added!'));
+			} else {
+				echo json_encode(array('status' => 'error', 'msg' => 'Database error while saving video.', 'title' => 'Error'));
+			}
+			return;
+		}
+
+		if ($action == 'Update') {
+			$id = (int) $this->input->post('id');
+			$existing = $this->db->get_where('success_stories', array('id' => $id))->row();
+			if (!$existing) {
+				echo json_encode(array('status' => 'error', 'msg' => 'Success Story record not found.', 'title' => 'Error'));
+				return;
+			}
+
+			$youtube_url = trim((string) $this->input->post('youtube_url', TRUE));
+			$yt = $this->SuccessStory_model->extract_youtube_info($youtube_url);
+			if (!$yt['valid']) {
+				echo json_encode(array('status' => 'error', 'msg' => $yt['error'], 'title' => 'Invalid YouTube URL'));
+				return;
+			}
+
+			$title = trim((string) $this->input->post('title', TRUE));
+			$description = trim((string) $this->input->post('description', TRUE));
+			$status = ($this->input->post('status') === '0') ? 0 : 1;
+			$sort_order = (int) $this->input->post('sort_order');
+
+			$data_arr = array(
+				'title'            => $title,
+				'description'      => ($description !== '') ? $description : null,
+				'youtube_url'      => $yt['clean_url'],
+				'youtube_video_id' => $yt['video_id'],
+				'embed_url'        => $yt['embed_url'],
+				'status'           => $status,
+				'sort_order'       => $sort_order,
+			);
+
+			if ($this->db->where('id', $id)->update('success_stories', $data_arr)) {
+				$this->_invalidate_placement_cache();
+				echo json_encode(array('status' => 'success', 'msg' => 'Success Story Updated Successfully', 'title' => 'Updated!'));
+			} else {
+				echo json_encode(array('status' => 'error', 'msg' => 'Database error while updating video.', 'title' => 'Error'));
+			}
+			return;
+		}
+
+		if ($action == 'UpdateOrder') {
+			$id = (int) $this->input->post('id');
+			$sort_order = (int) $this->input->post('sort_order');
+			if ($id <= 0) {
+				echo json_encode(array('status' => 'error', 'msg' => 'Invalid record ID.'));
+				return;
+			}
+			if ($this->db->where('id', $id)->update('success_stories', array('sort_order' => $sort_order))) {
+				$this->_invalidate_placement_cache();
+				echo json_encode(array('status' => 'success', 'msg' => 'Sort order updated.'));
+			} else {
+				echo json_encode(array('status' => 'error', 'msg' => 'Could not update sort order.'));
+			}
+			return;
+		}
+
+		$data['userdata'] = $this->SuccessStory_model->get_stories(false);
+		$data['next_sort'] = $this->SuccessStory_model->get_next_sort_order();
+		$this->load->view('Admin/ManageSuccessStories', $data);
+	}
+
+	/**
+	 * Manage Review YouTube Videos (CRUD, Duplicate Prevention, Live Iframe Preview)
+	 */
+	public function ManageReviewVideos()
+	{
+		$this->load->model('ReviewVideo_model');
+		$action = $this->uri->segment(3);
+
+		if ($action == 'Add') {
+			$youtube_url = trim((string) $this->input->post('youtube_url', TRUE));
+			$yt = $this->ReviewVideo_model->extract_youtube_info($youtube_url);
+			if (!$yt['valid']) {
+				echo json_encode(array('status' => 'error', 'msg' => $yt['error'], 'title' => 'Invalid YouTube URL'));
+				return;
+			}
+
+			if ($this->ReviewVideo_model->exists_by_video_id($yt['video_id'])) {
+				echo json_encode(array('status' => 'error', 'msg' => 'This YouTube video (ID: ' . $yt['video_id'] . ') already exists in Review Videos.', 'title' => 'Duplicate Video'));
+				return;
+			}
+
+			$title = trim((string) $this->input->post('title', TRUE));
+			$description = trim((string) $this->input->post('description', TRUE));
+			$status = ($this->input->post('status') === '0') ? 0 : 1;
+			$sort_order = ($this->input->post('sort_order') !== '' && $this->input->post('sort_order') !== null)
+				? (int) $this->input->post('sort_order')
+				: $this->ReviewVideo_model->get_next_sort_order();
+
+			$data_arr = array(
+				'title'            => ($title !== '') ? $title : null,
+				'description'      => ($description !== '') ? $description : null,
+				'youtube_url'      => $yt['clean_url'],
+				'youtube_video_id' => $yt['video_id'],
+				'embed_url'        => $yt['embed_url'],
+				'status'           => $status,
+				'sort_order'       => $sort_order,
+			);
+
+			if ($this->db->insert('review_videos', $data_arr)) {
+				$this->_invalidate_placement_cache();
+				echo json_encode(array('status' => 'success', 'msg' => 'Review Video Added Successfully', 'title' => 'Added!'));
+			} else {
+				echo json_encode(array('status' => 'error', 'msg' => 'Database error while saving video.', 'title' => 'Error'));
+			}
+			return;
+		}
+
+		if ($action == 'Update') {
+			$id = (int) $this->input->post('id');
+			$existing = $this->db->get_where('review_videos', array('id' => $id))->row();
+			if (!$existing) {
+				echo json_encode(array('status' => 'error', 'msg' => 'Review video record not found.', 'title' => 'Error'));
+				return;
+			}
+
+			$youtube_url = trim((string) $this->input->post('youtube_url', TRUE));
+			$yt = $this->ReviewVideo_model->extract_youtube_info($youtube_url);
+			if (!$yt['valid']) {
+				echo json_encode(array('status' => 'error', 'msg' => $yt['error'], 'title' => 'Invalid YouTube URL'));
+				return;
+			}
+
+			if ($this->ReviewVideo_model->exists_by_video_id($yt['video_id'], $id)) {
+				echo json_encode(array('status' => 'error', 'msg' => 'Another Review Video already uses this YouTube ID (' . $yt['video_id'] . '). Duplicate videos are not allowed.', 'title' => 'Duplicate Video'));
+				return;
+			}
+
+			$title = trim((string) $this->input->post('title', TRUE));
+			$description = trim((string) $this->input->post('description', TRUE));
+			$status = ($this->input->post('status') === '0') ? 0 : 1;
+			$sort_order = (int) $this->input->post('sort_order');
+
+			$data_arr = array(
+				'title'            => ($title !== '') ? $title : null,
+				'description'      => ($description !== '') ? $description : null,
+				'youtube_url'      => $yt['clean_url'],
+				'youtube_video_id' => $yt['video_id'],
+				'embed_url'        => $yt['embed_url'],
+				'status'           => $status,
+				'sort_order'       => $sort_order,
+			);
+
+			if ($this->db->where('id', $id)->update('review_videos', $data_arr)) {
+				$this->_invalidate_placement_cache();
+				echo json_encode(array('status' => 'success', 'msg' => 'Review Video Updated Successfully', 'title' => 'Updated!'));
+			} else {
+				echo json_encode(array('status' => 'error', 'msg' => 'Database error while updating video.', 'title' => 'Error'));
+			}
+			return;
+		}
+
+		if ($action == 'UpdateOrder') {
+			$id = (int) $this->input->post('id');
+			$sort_order = (int) $this->input->post('sort_order');
+			if ($id <= 0) {
+				echo json_encode(array('status' => 'error', 'msg' => 'Invalid record ID.'));
+				return;
+			}
+			if ($this->db->where('id', $id)->update('review_videos', array('sort_order' => $sort_order))) {
+				$this->_invalidate_placement_cache();
+				echo json_encode(array('status' => 'success', 'msg' => 'Sort order updated.'));
+			} else {
+				echo json_encode(array('status' => 'error', 'msg' => 'Could not update sort order.'));
+			}
+			return;
+		}
+
+		$data['userdata'] = $this->ReviewVideo_model->get_videos(false);
+		$data['next_sort'] = $this->ReviewVideo_model->get_next_sort_order();
+		$this->load->view('Admin/ManageReviewVideos', $data);
+	}
+
+	/**
+	 * Manage Branch Activity Gallery (Lucknow, Kanpur, Gorakhpur)
+	 */
+	public function ManageBranchActivities()
+	{
+		$this->load->model('BranchActivity_model');
+		$action = $this->uri->segment(3);
+		$allowed_branches = array_keys($this->BranchActivity_model->get_branches());
+
+		if ($action == 'Add') {
+			$branch = strtolower(trim((string) $this->input->post('branch', TRUE)));
+			$activity_name = trim((string) $this->input->post('activity_name', TRUE));
+			$status = ($this->input->post('status') === '0') ? 0 : 1;
+			$sort_order = ($this->input->post('sort_order') !== '' && $this->input->post('sort_order') !== null)
+				? (int) $this->input->post('sort_order')
+				: $this->BranchActivity_model->get_next_sort_order($branch);
+
+			if (!in_array($branch, $allowed_branches, true)) {
+				echo json_encode(array('status' => 'error', 'msg' => 'Please select a valid branch.', 'title' => 'Invalid Branch'));
+				return;
+			}
+			if ($activity_name === '') {
+				echo json_encode(array('status' => 'error', 'msg' => 'Activity Name is required.', 'title' => 'Validation Error'));
+				return;
+			}
+			if (empty($_FILES['image']['name'])) {
+				echo json_encode(array('status' => 'error', 'msg' => 'Please select an activity image.', 'title' => 'Image Required'));
+				return;
+			}
+
+			$upload_dir = FCPATH . 'public/uploads/branch_activities/';
+			if (!is_dir($upload_dir)) {
+				@mkdir($upload_dir, 0755, true);
+			}
+
+			$config = array(
+				'upload_path'   => $upload_dir,
+				'allowed_types' => 'jpg|jpeg|png|webp',
+				'max_size'      => 5120,
+				'file_name'     => 'activity_' . $branch . '_' . time() . '_' . rand(100, 999),
+			);
+			$this->load->library('upload');
+			$this->upload->initialize($config);
+
+			if (!$this->upload->do_upload('image')) {
+				echo json_encode(array('status' => 'error', 'msg' => strip_tags($this->upload->display_errors()), 'title' => 'Upload Failed'));
+				return;
+			}
+
+			$upload_data = $this->upload->data();
+			$image_path = 'public/uploads/branch_activities/' . $upload_data['file_name'];
+
+			$insert_data = array(
+				'branch'        => $branch,
+				'activity_name' => $activity_name,
+				'image_path'    => $image_path,
+				'sort_order'    => $sort_order,
+				'status'        => $status,
+			);
+
+			if ($this->db->insert('branch_activity_gallery', $insert_data)) {
+				$this->_invalidate_placement_cache();
+				echo json_encode(array('status' => 'success', 'msg' => 'Activity photo added successfully.', 'title' => 'Added!'));
+			} else {
+				echo json_encode(array('status' => 'error', 'msg' => 'Database error while saving activity.', 'title' => 'Error'));
+			}
+			return;
+		}
+
+		if ($action == 'Update') {
+			$id = (int) $this->input->post('id');
+			$existing = $this->BranchActivity_model->get_by_id($id);
+			if (!$existing) {
+				echo json_encode(array('status' => 'error', 'msg' => 'Activity record not found.', 'title' => 'Error'));
+				return;
+			}
+
+			$branch = strtolower(trim((string) $this->input->post('branch', TRUE)));
+			$activity_name = trim((string) $this->input->post('activity_name', TRUE));
+			$status = ($this->input->post('status') === '0') ? 0 : 1;
+			$sort_order = (int) $this->input->post('sort_order');
+
+			if (!in_array($branch, $allowed_branches, true) || $activity_name === '') {
+				echo json_encode(array('status' => 'error', 'msg' => 'Branch and Activity Name are required.', 'title' => 'Validation Error'));
+				return;
+			}
+
+			$image_path = $existing->image_path;
+			if (!empty($_FILES['image']['name'])) {
+				$upload_dir = FCPATH . 'public/uploads/branch_activities/';
+				if (!is_dir($upload_dir)) {
+					@mkdir($upload_dir, 0755, true);
+				}
+
+				$config = array(
+					'upload_path'   => $upload_dir,
+					'allowed_types' => 'jpg|jpeg|png|webp',
+					'max_size'      => 5120,
+					'file_name'     => 'activity_' . $branch . '_' . time() . '_' . rand(100, 999),
+				);
+				$this->load->library('upload');
+				$this->upload->initialize($config);
+
+				if (!$this->upload->do_upload('image')) {
+					echo json_encode(array('status' => 'error', 'msg' => strip_tags($this->upload->display_errors()), 'title' => 'Upload Failed'));
+					return;
+				}
+				$upload_data = $this->upload->data();
+				$image_path = 'public/uploads/branch_activities/' . $upload_data['file_name'];
+
+				if (strpos((string) $existing->image_path, 'public/uploads/branch_activities/') === 0 && is_file(FCPATH . $existing->image_path)) {
+					@unlink(FCPATH . $existing->image_path);
+				}
+			}
+
+			$update_data = array(
+				'branch'        => $branch,
+				'activity_name' => $activity_name,
+				'image_path'    => $image_path,
+				'sort_order'    => $sort_order,
+				'status'        => $status,
+			);
+
+			if ($this->db->where('id', $id)->update('branch_activity_gallery', $update_data)) {
+				$this->_invalidate_placement_cache();
+				echo json_encode(array('status' => 'success', 'msg' => 'Activity updated successfully.', 'title' => 'Updated!'));
+			} else {
+				echo json_encode(array('status' => 'error', 'msg' => 'Could not update activity.', 'title' => 'Error'));
+			}
+			return;
+		}
+
+		if ($action == 'ToggleStatus') {
+			$id = (int) $this->input->post('id');
+			$existing = $this->BranchActivity_model->get_by_id($id);
+			if (!$existing) {
+				echo json_encode(array('status' => 'error', 'msg' => 'Record not found.'));
+				return;
+			}
+			$new_status = ((int) $existing->status === 1) ? 0 : 1;
+			if ($this->db->where('id', $id)->update('branch_activity_gallery', array('status' => $new_status))) {
+				$this->_invalidate_placement_cache();
+				echo json_encode(array('status' => 'success', 'new_status' => $new_status));
+			} else {
+				echo json_encode(array('status' => 'error', 'msg' => 'Failed to update status.'));
+			}
+			return;
+		}
+
+		if ($action == 'Delete') {
+			$id = (int) $this->input->post('id');
+			$existing = $this->BranchActivity_model->get_by_id($id);
+			if (!$existing) {
+				echo json_encode(array('status' => 'error', 'msg' => 'Record not found.'));
+				return;
+			}
+			if ($this->db->where('id', $id)->delete('branch_activity_gallery')) {
+				if (strpos((string) $existing->image_path, 'public/uploads/branch_activities/') === 0 && is_file(FCPATH . $existing->image_path)) {
+					@unlink(FCPATH . $existing->image_path);
+				}
+				$this->_invalidate_placement_cache();
+				echo json_encode(array('status' => 'success', 'msg' => 'Activity deleted successfully.'));
+			} else {
+				echo json_encode(array('status' => 'error', 'msg' => 'Could not delete activity.'));
+			}
+			return;
+		}
+
+		$filter_branch = strtolower(trim((string) $this->input->get('branch')));
+		if (!in_array($filter_branch, $allowed_branches, true)) {
+			$filter_branch = '';
+		}
+		$data['branches'] = $this->BranchActivity_model->get_branches();
+		$data['filter_branch'] = $filter_branch;
+		$data['activities'] = $this->BranchActivity_model->get_activities($filter_branch, false);
+		$this->load->view('Admin/ManageBranchActivities', $data);
+	}
+
+	/**
+	 * Clear global footer cache and pre-CodeIgniter HTML page cache when recruiters or placements change.
+	 */
+	private function _invalidate_placement_cache()
+	{
+		$this->load->driver('cache', array('adapter' => 'file'));
+		$this->cache->delete('home_global_footer_vars');
+
+		$html_cache_dir = APPPATH . 'cache/html_pages/';
+		if (is_dir($html_cache_dir)) {
+			$files = @glob($html_cache_dir . '*.html');
+			if (is_array($files)) {
+				foreach ($files as $file) {
+					@unlink($file);
+				}
+			}
+		}
 	}
 }

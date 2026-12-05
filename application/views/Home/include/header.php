@@ -1,9 +1,11 @@
 <?php /* Premium Glassmorphism Header — all inner pages */ ?>
-<link rel="stylesheet" href="<?= base_url('public') ?>/assets/premium-header.css" media="all">
+<link rel="stylesheet" href="<?= base_url('public') ?>/assets/premium-header.css?v=20261128d" media="all">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" media="print"
     onload="this.media='all'">
 <!-- Sleek YouTube-Style Top Progress Bar & Global Preloader -->
-<div id="dg-top-progress-bar" style="position: fixed; top: 0; left: 0; height: 3px; width: 0%; background: linear-gradient(90deg, #E76028, #006DAB, #00b4d8); z-index: 99999999; transition: width 0.2s ease, opacity 0.3s ease; pointer-events: none; opacity: 0; box-shadow: 0 0 10px rgba(0, 109, 171, 0.7);"></div>
+<div id="dg-top-progress-bar"
+    style="position: fixed; top: 0; left: 0; height: 3px; width: 0%; background: linear-gradient(90deg, #E76028, #006DAB, #00b4d8); z-index: 99999999; transition: width 0.2s ease, opacity 0.3s ease; pointer-events: none; opacity: 0; box-shadow: 0 0 10px rgba(0, 109, 171, 0.7);">
+</div>
 
 <!-- Premium Global Loader Overlay -->
 <div id="premium-loader-overlay" class="premium-loader-overlay active">
@@ -18,23 +20,32 @@
 </div>
 
 <style>
-/* Sleek Shimmer Placeholder & Lazy Loading */
-img[loading="lazy"] {
-    background-color: #f1f5f9;
-    transition: opacity 0.3s ease-in-out;
-}
-.dg-lazy-shimmer {
-    background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
-    background-size: 200% 100%;
-    animation: dgShimmerPulse 1.5s infinite;
-}
-@keyframes dgShimmerPulse {
-    0% { background-position: 200% 0; }
-    100% { background-position: -200% 0; }
-}
+    /* Sleek Shimmer Placeholder & Lazy Loading */
+    img[loading="lazy"] {
+        background-color: #f1f5f9;
+        transition: opacity 0.3s ease-in-out;
+    }
+
+    .dg-lazy-shimmer {
+        background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
+        background-size: 200% 100%;
+        animation: dgShimmerPulse 1.5s infinite;
+    }
+
+    @keyframes dgShimmerPulse {
+        0% {
+            background-position: 200% 0;
+        }
+
+        100% {
+            background-position: -200% 0;
+        }
+    }
 </style>
 
 <header class="prem-header" id="prem-site-header">
+
+    <?php include(__DIR__ . '/hiring_marquee.php'); ?>
 
     <!-- ░░░ TOP BAR ░░░ -->
     <div class="prem-topbar">
@@ -110,7 +121,7 @@ img[loading="lazy"] {
                 </li>
 
                 <li
-                    class="<?= (strpos($req, 'About') !== false || strpos($req, 'Expert') !== false || strpos($req, 'MOU') !== false || strpos($req, 'Achievement') !== false) ? 'active' : '' ?>">
+                    class="<?= (strpos($req, 'About') !== false || strpos($req, 'Expert') !== false || strpos($req, 'MOU') !== false || strpos($req, 'Achievement') !== false || stripos($req, 'career') !== false || stripos($req, 'hiring-partner') !== false || stripos($req, 'recruiter') !== false) ? 'active' : '' ?>">
                     <a href="javascript:void(0)">ABOUT</a>
                     <ul class="prem-dropdown">
                         <li><a href="<?= base_url() ?>about">About Us</a></li>
@@ -118,6 +129,8 @@ img[loading="lazy"] {
                         <li><a href="<?= base_url() ?>appreciation">Appreciation Letter</a></li>
                         <li><a href="<?= base_url() ?>mou">MOU With Colleges</a></li>
                         <li><a href="<?= base_url() ?>achievements">Certifications & Achievements</a></li>
+                        <li><a href="<?= base_url() ?>our-hiring-partners">Our Hiring Partners</a></li>
+                        <li><a href="<?= base_url() ?>career/apply">Careers / Apply</a></li>
                     </ul>
                 </li>
 
@@ -127,10 +140,11 @@ img[loading="lazy"] {
                         <li><a href="<?= base_url() ?>lucknow-head-office">Lucknow Head Office</a></li>
                         <li><a href="<?= base_url() ?>kanpur-branch">Kanpur Branch</a></li>
                         <li><a href="<?= base_url() ?>gorakhpur-branch">Gorakhpur Branch</a></li>
+                        <li><a href="<?= base_url() ?>qatar-branch">Qatar Branch</a></li>
                     </ul>
                 </li>
 
-                <li class="<?= (strpos($req, 'Training') !== false) ? 'active' : '' ?>">
+                <li class="<?= (strpos($req, 'Training') !== false || stripos($req, 'success-stor') !== false) ? 'active' : '' ?>">
                     <a href="javascript:void(0)">TRAININGS</a>
                     <ul class="prem-dropdown">
                         <li><a href="<?= base_url() ?>summer-training">Summer Training</a></li>
@@ -144,6 +158,7 @@ img[loading="lazy"] {
                         <li><a href="<?= base_url() ?>faculty-training">Faculty Training</a></li>
                         <li><a href="<?= base_url() ?>quick-links">Quick Links</a></li>
                         <li><a href="<?= base_url() ?>reviews">Student Reviews</a></li>
+                        <li><a href="<?= base_url() ?>success-story">Success Story</a></li>
                     </ul>
                 </li>
 
@@ -208,7 +223,7 @@ img[loading="lazy"] {
                     <a href="<?= base_url() ?>">Home</a>
                 </li>
                 <li
-                    class="prem-mob-parent <?= (strpos($req, 'About') !== false || strpos($req, 'Expert') !== false || strpos($req, 'MOU') !== false || strpos($req, 'Achievement') !== false) ? 'active' : '' ?>">
+                    class="prem-mob-parent <?= (strpos($req, 'About') !== false || strpos($req, 'Expert') !== false || strpos($req, 'MOU') !== false || strpos($req, 'Achievement') !== false || stripos($req, 'career') !== false) ? 'active' : '' ?>">
                     <a href="javascript:void(0)" onclick="premToggleSub(this)">About</a>
                     <ul class="prem-mob-sub">
                         <li><a href="<?= base_url() ?>about">About Us</a></li>
@@ -216,6 +231,8 @@ img[loading="lazy"] {
                         <li><a href="<?= base_url() ?>appreciation">Appreciation Letter</a></li>
                         <li><a href="<?= base_url() ?>mou">MOU With Colleges</a></li>
                         <li><a href="<?= base_url() ?>achievements">Certifications & Achievements</a></li>
+                        <li><a href="<?= base_url() ?>our-hiring-partners">Our Hiring Partners</a></li>
+                        <li><a href="<?= base_url() ?>career/apply">Careers / Apply</a></li>
                     </ul>
                 </li>
                 <li class="prem-mob-parent <?= (strpos($req, 'branch') !== false) ? 'active' : '' ?>">
@@ -224,6 +241,7 @@ img[loading="lazy"] {
                         <li><a href="<?= base_url() ?>lucknow-head-office">Lucknow Head Office</a></li>
                         <li><a href="<?= base_url() ?>kanpur-branch">Kanpur Branch</a></li>
                         <li><a href="<?= base_url() ?>gorakhpur-branch">Gorakhpur Branch</a></li>
+                        <li><a href="<?= base_url() ?>qatar-branch">Qatar Branch</a></li>
                     </ul>
                 </li>
                 <li class="prem-mob-parent <?= (strpos($req, 'Training') !== false) ? 'active' : '' ?>">
@@ -241,6 +259,7 @@ img[loading="lazy"] {
                         <li><a href="<?= base_url() ?>faculty-training">Faculty Training</a></li>
                         <li><a href="<?= base_url() ?>quick-links">Quick Links</a></li>
                         <li><a href="<?= base_url() ?>reviews">Student Reviews</a></li>
+                        <li><a href="<?= base_url() ?>success-story">Success Story</a></li>
                     </ul>
                 </li>
                 <li class="<?= (strpos($req, 'VerifyCertificate') !== false) ? 'active' : '' ?>">
@@ -351,8 +370,11 @@ img[loading="lazy"] {
     window.addEventListener('scroll', function () {
         var nb = document.getElementById('prem-navbar');
         var header = document.getElementById('prem-site-header');
+        var hb = document.getElementById('dg-hiring-bar');
+        var tb = document.querySelector('.prem-topbar');
+        var threshold = (hb ? hb.offsetHeight : 0) + (tb ? tb.offsetHeight : 42);
         if (nb) {
-            if (window.scrollY > 42) {
+            if (window.scrollY > threshold) {
                 nb.classList.add('scrolled');
                 if (header) header.style.paddingBottom = nb.offsetHeight + 'px';
             } else {

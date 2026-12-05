@@ -12,9 +12,11 @@ class Home extends MY_Controller
 		$this->load->library('RazorpayPayment');
 		$this->load->library('Common');
 		$this->load->model('Seo_model');
+		$this->load->model('Hiring_model');
 
 		// ⚡ High-Performance File Cache Driver
 		$this->load->driver('cache', array('adapter' => 'file'));
+		$hiring_settings = $this->Hiring_model->get_settings();
 		$cached_global = $this->cache->get('home_global_footer_vars');
 
 		if ($cached_global === FALSE || empty($cached_global)) {
@@ -66,6 +68,7 @@ class Home extends MY_Controller
 
 		// ✅ FOOTER KE LIYE GLOBAL VARIABLES
 		$this->load->vars($cached_global);
+		$this->load->vars(array('hiring_settings' => $hiring_settings));
 
 		// ✅ Public read-only GET pages ke liye session lock release kar do (NEVER close on POST/AJAX/Auth/Login!)
 		$_home_method = isset($this->router) ? strtolower($this->router->fetch_method()) : '';
@@ -935,8 +938,9 @@ class Home extends MY_Controller
 	{
 		$data['userdata'] = $this->db->order_by('id', 'desc')->get_where('review', array('status' => 'true'), 10)->result();
 		$data['banner'] = $this->db->order_by('id', 'desc')->get_where('banner', array('status' => 'true'))->result();
+		$this->load->model('Placement_model');
 		$data['placment'] = $this->db->order_by('id', 'desc')->limit(10)->get_where('placement', array('status' => 'true'), 10)->result();
-		$data['banner_place'] = $this->db->query("select * from placement where banner='banner' and status='true' order by id desc limit 10")->result();
+		$data['banner_place'] = $this->Placement_model->get_placements(array('sort' => 'latest'), 12, 0);
 		$data['modal'] = $this->db->query("select * from modal where status='true'")->result();
 		$data['modal_content'] = $this->db->get_where('tbl_modal_content', array('id' => 1))->row();
 		$data['usedata'] = $this->db->order_by('id', 'desc')->get_where('teamexpert', array("status" => "true"))->result();
@@ -1115,6 +1119,28 @@ class Home extends MY_Controller
 	{
 		$this->load->view('Home/ShippingPolicy');
 	}
+	public function Disclaimer()
+	{
+		$this->load->view('Home/Disclaimer');
+	}
+	public function CookiePolicy()
+	{
+		$this->load->view('Home/CookiePolicy');
+	}
+	public function HiringPartners()
+	{
+		$data['recruiters'] = $this->db->where('status', 1)
+			->order_by('id', 'DESC')
+			->get('tbl_recruiters')
+			->result();
+		$this->load->view('Home/HiringPartners', $data);
+	}
+	public function SuccessStory()
+	{
+		$this->load->model('SuccessStory_model');
+		$data['stories'] = $this->SuccessStory_model->get_stories(true);
+		$this->load->view('Home/SuccessStory', $data);
+	}
 
 
 	public function c_programing_training_in_lucknow_in_digicoders()
@@ -1191,9 +1217,40 @@ class Home extends MY_Controller
 	}
 	public function placement()
 	{
-		$data['banner'] = $this->db->query("select * from placement where banner='banner' and status='true' order by id desc")->result();
-		$data['placeement'] = $this->db->query("select * from placement where banner='placement' and status='true'")->result();
-		// $data['userdata'] = $this->db->order_by('id', 'desc')->get_where('placement')->result();
+		$this->load->model('Placement_model');
+
+		$year_param = trim((string) $this->input->get('year', TRUE));
+		$sort_param = trim((string) $this->input->get('sort', TRUE));
+		$page = max(1, (int) $this->input->get('page'));
+		$per_page = 12;
+
+		$selected_year = (is_numeric($year_param) && (int) $year_param > 0) ? (int) $year_param : null;
+		$selected_sort = in_array($sort_param, array('latest', 'oldest', 'custom'), true) ? $sort_param : 'latest';
+
+		$filters = array(
+			'active_only' => true,
+			'year'        => $selected_year,
+			'sort'        => $selected_sort,
+		);
+
+		$total_records = $this->Placement_model->count_placements($filters);
+		$total_pages = max(1, (int) ceil($total_records / $per_page));
+		if ($page > $total_pages) {
+			$page = $total_pages;
+		}
+		$offset = ($page - 1) * $per_page;
+
+		$data['placements'] = $this->Placement_model->get_placements($filters, $per_page, $offset);
+		$data['years'] = $this->Placement_model->get_active_years();
+		$data['stats'] = $this->Placement_model->get_stats();
+		$data['selected_year'] = $selected_year ? (string) $selected_year : 'all';
+		$data['selected_sort'] = $selected_sort;
+		$data['current_page'] = $page;
+		$data['total_pages'] = $total_pages;
+		$data['total_records'] = $total_records;
+		$data['per_page'] = $per_page;
+		$data['placement_model'] = $this->Placement_model;
+
 		$this->load->view('Home/placement', $data);
 	}
 	public function JavaScript_training_in_lucknow_in_digicoders()
@@ -1395,7 +1452,8 @@ class Home extends MY_Controller
 			$this->db->or_where('location IS NULL', NULL, FALSE);
 			$this->db->group_end();
 			$data['recent_blogs'] = $this->db->get('blog', 4)->result();
-			$data['banner_place'] = $this->db->query("select * from placement where banner='banner' and status='true' order by id desc limit 10")->result();
+			$this->load->model('Placement_model');
+			$data['banner_place'] = $this->Placement_model->get_placements(array('sort' => 'latest'), 12, 0);
 		}
 		$this->load->view('Home/Blogdetails', $data);
 	}
@@ -1518,7 +1576,9 @@ class Home extends MY_Controller
 	}
 	public function Reviews()
 	{
+		$this->load->model('ReviewVideo_model');
 		$data['userdata'] = $this->db->order_by('id', 'desc')->get_where('review', array('status' => 'true'))->result();
+		$data['review_videos'] = $this->ReviewVideo_model->get_videos(true);
 		$this->load->view('Home/Reviews', $data);
 	}
 
@@ -1905,6 +1965,152 @@ class Home extends MY_Controller
 		}
 	}
 
+	/**
+	 * Shared cURL helper for DigiCoders ERP JSON APIs
+	 */
+	private function _erp_api_request($method, $endpoint, $payload = null, $timeout = 12)
+	{
+		$url = 'https://erpapi.thedigicoders.com/api/' . ltrim($endpoint, '/');
+		$ch = curl_init($url);
+		curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+		curl_setopt($ch, CURLOPT_TIMEOUT, $timeout);
+		curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 5);
+		curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+
+		if (strtoupper($method) === 'POST') {
+			curl_setopt($ch, CURLOPT_POST, true);
+			curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($payload ?? []));
+			curl_setopt($ch, CURLOPT_HTTPHEADER, [
+				'Content-Type: application/json',
+				'Accept: application/json'
+			]);
+		} else {
+			curl_setopt($ch, CURLOPT_HTTPHEADER, ['Accept: application/json']);
+		}
+
+		$res = curl_exec($ch);
+		$http_code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+		$curl_err = curl_error($ch);
+		curl_close($ch);
+
+		if ($curl_err) {
+			return [
+				'http_code' => 502,
+				'data' => ['success' => false, 'message' => 'Unable to connect to DigiCoders ERP server. Please try again.']
+			];
+		}
+
+		$data = json_decode($res, true);
+		if (!is_array($data)) {
+			return [
+				'http_code' => 502,
+				'data' => ['success' => false, 'message' => 'Invalid response received from ERP server. Please try again.']
+			];
+		}
+
+		return [
+			'http_code' => ($http_code >= 200 && $http_code < 300) ? 200 : ($http_code > 0 ? $http_code : 400),
+			'data' => $data
+		];
+	}
+
+	private function _send_json($status_code, $data)
+	{
+		$this->output
+			->set_status_header($status_code)
+			->set_content_type('application/json')
+			->set_output(json_encode($data));
+	}
+
+	/**
+	 * Student Fee Due Inquiry API proxy
+	 * Connects to DigiCoders ERP API: GET /api/fee/student-due/:identifier
+	 */
+	public function check_student_due()
+	{
+		$identifier = trim((string)$this->input->post('identifier'));
+		if (empty($identifier)) {
+			return $this->_send_json(400, ['success' => false, 'message' => 'Please enter your mobile number or DCT ID.']);
+		}
+
+		$is_mobile = preg_match('/^[6-9]\d{9}$/', $identifier);
+		$is_dct = preg_match('/^DCT[-_]?[A-Za-z0-9\-_]+$/i', $identifier);
+		if (!$is_mobile && !$is_dct && strlen($identifier) < 4) {
+			return $this->_send_json(400, ['success' => false, 'message' => 'Please enter a valid 10-digit mobile number or DCT ID (e.g. DCT-2026-0123).']);
+		}
+
+		$res = $this->_erp_api_request('GET', 'fee/student-due/' . urlencode($identifier), null, 10);
+		return $this->_send_json($res['http_code'], $res['data']);
+	}
+
+	/**
+	 * Create Razorpay Order via DigiCoders ERP API
+	 * Connects to: POST /api/fee/create-razorpay-order
+	 */
+	public function create_student_fee_order()
+	{
+		$identifier = trim((string)$this->input->post('identifier'));
+		$amount = floatval($this->input->post('amount'));
+
+		if (empty($identifier)) {
+			return $this->_send_json(400, ['success' => false, 'message' => 'Student identifier (Mobile or DCT ID) is required.']);
+		}
+
+		if ($amount <= 0) {
+			return $this->_send_json(400, ['success' => false, 'message' => 'Payment amount must be greater than 0.']);
+		}
+
+		// Re-verify student due directly from ERP before creating Razorpay order
+		$due_res = $this->_erp_api_request('GET', 'fee/student-due/' . urlencode($identifier), null, 10);
+		if (empty($due_res['data']['success'])) {
+			$msg = !empty($due_res['data']['message']) ? $due_res['data']['message'] : 'Could not verify student fee due. Please try again.';
+			return $this->_send_json($due_res['http_code'] >= 400 ? $due_res['http_code'] : 400, ['success' => false, 'message' => $msg]);
+		}
+
+		$current_due = floatval($due_res['data']['dueAmount'] ?? 0);
+		if ($current_due <= 0) {
+			return $this->_send_json(400, ['success' => false, 'message' => 'Your fees are already fully paid. No pending amount.']);
+		}
+
+		if ($amount > $current_due) {
+			return $this->_send_json(400, ['success' => false, 'message' => 'Payment amount (₹' . number_format($amount, 2) . ') exceeds total pending due of ₹' . number_format($current_due, 2) . '.']);
+		}
+
+		$order_res = $this->_erp_api_request('POST', 'fee/create-razorpay-order', [
+			'identifier' => $identifier,
+			'amount'     => $amount
+		], 15);
+
+		return $this->_send_json($order_res['http_code'], $order_res['data']);
+	}
+
+	/**
+	 * Verify Razorpay Payment & Record in DigiCoders ERP
+	 * Connects to: POST /api/fee/verify-razorpay-payment
+	 */
+	public function verify_student_fee_payment()
+	{
+		$identifier          = trim((string)$this->input->post('identifier'));
+		$amount              = floatval($this->input->post('amount'));
+		$razorpay_order_id   = trim((string)$this->input->post('razorpay_order_id'));
+		$razorpay_payment_id = trim((string)$this->input->post('razorpay_payment_id'));
+		$razorpay_signature  = trim((string)$this->input->post('razorpay_signature'));
+
+		if (empty($identifier) || $amount <= 0 || empty($razorpay_order_id) || empty($razorpay_payment_id) || empty($razorpay_signature)) {
+			return $this->_send_json(400, ['success' => false, 'message' => 'Missing required Razorpay verification details.']);
+		}
+
+		$verify_res = $this->_erp_api_request('POST', 'fee/verify-razorpay-payment', [
+			'identifier'          => $identifier,
+			'amount'              => $amount,
+			'razorpay_order_id'   => $razorpay_order_id,
+			'razorpay_payment_id' => $razorpay_payment_id,
+			'razorpay_signature'  => $razorpay_signature
+		], 15);
+
+		return $this->_send_json($verify_res['http_code'], $verify_res['data']);
+	}
+
 	public function PaymentResponse2()
 	{
 		// Get Casfree new response using library
@@ -2219,6 +2425,8 @@ class Home extends MY_Controller
 			'registration',
 			'reviews',
 			'placement',
+			'our-hiring-partners',
+			'success-story',
 			'faqs',
 			'verify-certificate',
 			'final-year-project',
@@ -2361,6 +2569,11 @@ class Home extends MY_Controller
 		$this->load->view('Home/BranchGorakhpur');
 	}
 
+	public function QatarBranch()
+	{
+		$this->load->view('Home/BranchQatar');
+	}
+
 	private function _sendProjectEmail($data)
 	{
 		$this->load->library('email');
@@ -2487,6 +2700,151 @@ class Home extends MY_Controller
 			);
 			$this->db->insert('tbl_web_push_tokens', $insert_data);
 			echo json_encode(array('status' => 'success', 'msg' => 'Web Push Subscription saved successfully'));
+		}
+	}
+
+	/**
+	 * Dedicated Technical Training & Industrial Training Ad Landing Page (/technical-training)
+	 */
+	public function technical_training()
+	{
+		$this->load->model('Placement_model');
+		$this->load->model('Upcoming_batch_model');
+
+		$data['top_placements'] = $this->Placement_model->get_featured_top_placements(10);
+		$data['placement_model'] = $this->Placement_model;
+		$data['placement_stats'] = $this->Placement_model->get_stats();
+		$data['upcoming_batches'] = $this->Upcoming_batch_model->get_upcoming_batches(6);
+
+		// Approved live statistics from tbl_impact_stats
+		$data['impact_stats'] = $this->db
+			->order_by('id', 'asc')
+			->get_where('tbl_impact_stats', array('status' => 'true'))
+			->result();
+
+		// Home offer modal & modal content (triggered 3s after page load)
+		$data['modal'] = $this->db->query("SELECT * FROM modal WHERE status='true'")->result();
+		$data['modal_content'] = $this->db->get_where('tbl_modal_content', array('id' => 1))->row();
+
+		// Verified campus & training gallery photos (Lucknow, Kanpur, Gorakhpur + Seminars/Workshops)
+		$data['branch_activities'] = $this->db
+			->where('status', 1)
+			->order_by('branch', 'ASC')
+			->order_by('sort_order', 'ASC')
+			->get('branch_activity_gallery')
+			->result();
+
+		$data['campus_gallery'] = $this->db
+			->select('gi.title, gi.alt_text, gi.media_url, gc.category_name')
+			->from('tbl_gallery_items gi')
+			->join('tbl_gallery_categories gc', 'gc.id = gi.category_id', 'inner')
+			->where('gi.status', 1)
+			->where('gi.media_type', 'image')
+			->where_in('gi.category_id', array(9, 7, 6, 1))
+			->order_by('gi.category_id', 'DESC')
+			->order_by('gi.id', 'ASC')
+			->limit(16)
+			->get()
+			->result();
+
+		// Real company contact numbers
+		$data['contact_numbers'] = $this->db
+			->where('status', 'true')
+			->get('tbl_contact_numbers')
+			->result();
+
+		$this->load->view('Home/TechnicalTraining', $data);
+	}
+
+	/**
+	 * Save Technical Training Landing Page Enquiry (ONLY Name + 10-digit [6-9] Mobile Number)
+	 * Saves into `contact` table and sends admin email notification.
+	 */
+	public function submitLandingEnquiry()
+	{
+		header('Content-Type: application/json; charset=utf-8');
+
+		if (strtoupper((string) $this->input->method()) !== 'POST') {
+			echo json_encode(array('status' => 'error', 'title' => 'Invalid Request', 'msg' => 'Only POST requests are allowed.'));
+			return;
+		}
+
+		$raw_name = trim((string) $this->input->post('name', TRUE));
+		$name = preg_replace('/\s+/', ' ', $raw_name);
+		$raw_phone = trim((string) $this->input->post('phone', TRUE));
+		$phone = preg_replace('/[\s\-\(\)]+/', '', $raw_phone);
+		$context = trim((string) $this->input->post('enquiry_context', TRUE));
+
+		if ($name === '' || mb_strlen($name) < 2) {
+			echo json_encode(array('status' => 'error', 'title' => 'Name Required', 'msg' => 'Please enter your full name (at least 2 characters).'));
+			return;
+		}
+		if (mb_strlen($name) > 50) {
+			$name = mb_substr($name, 0, 50);
+		}
+
+		if (!preg_match('/^[6-9][0-9]{9}$/', $phone)) {
+			echo json_encode(array('status' => 'error', 'title' => 'Invalid Mobile Number', 'msg' => 'Please enter a valid 10-digit mobile number starting with 6, 7, 8, or 9.'));
+			return;
+		}
+
+		// Prevent accidental duplicate submission within 3 minutes for the same mobile number
+		$today = !empty($this->data['date']) ? $this->data['date'] : date('Y-m-d');
+		$now_time = !empty($this->data['time']) ? $this->data['time'] : date('h:i:s A');
+
+		$recent = $this->db
+			->select('id, date, time')
+			->where('phone', $phone)
+			->where('date', $today)
+			->order_by('id', 'DESC')
+			->limit(1)
+			->get('contact')
+			->row();
+
+		if ($recent && !empty($recent->time)) {
+			$last_ts = @strtotime($recent->date . ' ' . $recent->time);
+			if ($last_ts && (time() - $last_ts) >= 0 && (time() - $last_ts) < 180) {
+				echo json_encode(array(
+					'status' => 'duplicate',
+					'title'  => 'Enquiry Already Submitted',
+					'msg'    => 'We have already received your enquiry for ' . $phone . '. Our admission counselor will call you shortly.'
+				));
+				return;
+			}
+		}
+
+		$message_note = 'Source: Technical Training Landing Page (/technical-training)';
+		if ($context !== '') {
+			$message_note .= ' | Interest: ' . mb_substr($context, 0, 180);
+		}
+
+		$data_arr = array(
+			'name'    => $name,
+			'email'   => 'Not Provided',
+			'phone'   => $phone,
+			'message' => $message_note,
+			'status'  => 'true',
+			'date'    => $today,
+			'time'    => $now_time,
+		);
+
+		if ($this->db->insert('contact', $data_arr)) {
+			$admin_email = get_admin_notification_email();
+			$subject = 'New Technical Training Landing Enquiry from ' . $name . ' (' . $phone . ')';
+			$email_msg = build_enquiry_email($data_arr);
+			$this->SendEmail($admin_email, $subject, $email_msg);
+
+			echo json_encode(array(
+				'status' => 'success',
+				'title'  => 'Enquiry Submitted!',
+				'msg'    => 'Thank you, ' . htmlspecialchars($name, ENT_QUOTES, 'UTF-8') . '! Our technical training counselor will contact you shortly on ' . $phone . '.'
+			));
+		} else {
+			echo json_encode(array(
+				'status' => 'error',
+				'title'  => 'Submission Failed',
+				'msg'    => 'Could not save your enquiry. Please call us at +91 9198483820.'
+			));
 		}
 	}
 }

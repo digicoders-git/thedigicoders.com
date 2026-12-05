@@ -366,6 +366,37 @@
 			background: #00964C;
 		}
 
+		@media (max-width: 767px) {
+			.portal-grid {
+				grid-template-columns: 1fr;
+			}
+
+			.portal-link-card.portal-link-wide {
+				grid-column: auto;
+			}
+
+			.expert-card {
+				flex-direction: column;
+				text-align: center;
+				padding: 25px 20px;
+			}
+
+			.expert-card img {
+				margin-right: 0;
+				margin-bottom: 18px;
+			}
+
+			.expert-info {
+				text-align: center;
+			}
+		}
+
+		@media (min-width: 768px) {
+			.portal-link-card.portal-link-wide {
+				grid-column: 1 / -1;
+			}
+		}
+
 		@media (max-width: 576px) {
 			.social-connect-grid {
 				grid-template-columns: repeat(3, 1fr);
@@ -442,6 +473,37 @@
 							<p>Check your credentials</p>
 						</div>
 					</a>
+
+					<a href="https://student.thedigicoders.com/" class="portal-link-card" target="_blank"
+						rel="noopener noreferrer">
+						<div class="portal-icon-box">
+							<i class="fa fa-sign-in"></i>
+						</div>
+						<div class="portal-link-text">
+							<h5>Student Login</h5>
+							<p>Access student portal &amp; dashboard</p>
+						</div>
+					</a>
+
+					<a href="<?= base_url('pay-fee') ?>" class="portal-link-card">
+						<div class="portal-icon-box">
+							<i class="fa fa-credit-card"></i>
+						</div>
+						<div class="portal-link-text">
+							<h5>Student Fee Payment</h5>
+							<p>Pay your training or course fees online</p>
+						</div>
+					</a>
+
+					<a href="<?= base_url('our-hiring-partners') ?>" class="portal-link-card portal-link-wide">
+						<div class="portal-icon-box">
+							<i class="fa fa-building-o"></i>
+						</div>
+						<div class="portal-link-text">
+							<h5>Our Hiring Partners</h5>
+							<p>Explore companies hiring DigiCoders students</p>
+						</div>
+					</a>
 				</div>
 
 
@@ -492,7 +554,7 @@
 							<div class="expert-role">Co-Founder | Development Head</div>
 							<h3 class="expert-name">Er. Himanshu Kashyap</h3>
 							<p class="expert-desc">
-								Leading the development wing with 10+ years of experience. Having developed 700+
+								Leading the development wing with 11+ years of experience. Having developed 700+
 								projects
 								and mentored 21,000+ students, his expertise drives our innovation engine.
 							</p>
@@ -508,7 +570,7 @@
 							<div class="expert-role">Co-Founder | Training Head</div>
 							<h3 class="expert-name">Er. Gopal Singh</h3>
 							<p class="expert-desc">
-								Leading the training wing with 10+ years of experience. With 500+ projects and 21,000+
+								Leading the training wing with 11+ years of experience. With 500+ projects and 21,000+
 								trainees, his pedagogical approach sets the benchmark for IT education in UP.
 							</p>
 						</div>

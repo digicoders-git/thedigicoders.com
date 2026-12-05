@@ -335,7 +335,7 @@
     <!-- HQ Hero -->
     <section class="branch-hero">
         <div class="container">
-            <div class="hero-badge">Corporate Headquarters</div>
+            <div class="hero-badge">Corporate Headquarters &bull; Since 14 Feb 2019</div>
             <h1 class="hero-title">Lucknow Head Office</h1>
             <p class="hero-desc">The flagship center of DigiCoders Technologies, empowering thousands of students in the
                 heart of Uttar Pradesh with industry-standard technical skills.</p>
@@ -389,13 +389,17 @@
       
                             <p>Certified with ISO 9001:2015, DigiCoders Lucknow maintains global standards in education quality, practical learning, and career support—making it a trusted destination for students searching for the top computer institute in Lucknow.</p>
                             <div class="row mt-4">
-                            <div class="col-6">
+                            <div class="col-sm-4 col-6 mb-2">
                                 <h4 class="fw-bold mb-1" style="color: var(--primary-blue);">10,000+ Sq Ft</h4>
                                 <p class="small text-muted">Premium Campus Space</p>
                             </div>
-                            <div class="col-6">
+                            <div class="col-sm-4 col-6 mb-2">
                                 <h4 class="fw-bold mb-1" style="color: var(--primary-blue);">50+ Experts</h4>
                                 <p class="small text-muted">Dedicated Mentors</p>
+                            </div>
+                            <div class="col-sm-4 col-12">
+                                <h4 class="fw-bold mb-1" style="color: var(--primary-blue);">14 Feb 2019</h4>
+                                <p class="small text-muted">Branch Starting Date</p>
                             </div>
                         </div>
                     </div>
@@ -404,41 +408,8 @@
         </div>
     </section>
 
-    <!-- Infrastructure -->
-    <section class="infra-section">
-        <div class="container">
-            <div class="section-header text-center">
-                <span>Infrastructure</span>
-                <h2>World-Class Facilities</h2>
-            </div>
-            <div class="infra-grid">
-                <div class="infra-item">
-                    <img loading="lazy" src="<?= base_url('public/assets/images/campus/it-training-company-software-development-lab-digicoders-lucknow.jpeg') ?>"
-                        alt="Software Development Lab at DigiCoders - Best IT Training Company in Lucknow">
-                </div>
-                <div class="infra-item">
-                    <img loading="lazy" src="<?= base_url('public/assets/images/campus/industrial-training-center-smart-classroom-digicoders-lucknow.jpeg') ?>"
-                        alt="Modern Smart Classrooms for Industrial Training at DigiCoders Lucknow">
-                </div>
-                <div class="infra-item">
-                    <img loading="lazy" src="<?= base_url('public/assets/images/campus/best-it-training-company-seminar-hall-digicoders-lucknow.jpg') ?>"
-                        alt="Interactive Seminar Hall for Workshops and Technical Sessions at DigiCoders">
-                </div>
-                <div class="infra-item">
-                    <img loading="lazy" src="<?= base_url('public/assets/images/campus/it-training-institute-project-development-lab-digicoders-lucknow.jpg') ?>"
-                        alt="R&D Project Center for Final Year Engineering and Diploma Projects">
-                </div>
-                <div class="infra-item">
-                    <img loading="lazy" src="<?= base_url('public/assets/images/campus/corporate-training-center-collaboration-zone-digicoders-lucknow.jpeg') ?>"
-                        alt="Student Collaboration Zone for Group Projects and Technical Discussions">
-                </div>
-                <div class="infra-item">
-                    <img loading="lazy" src="<?= base_url('public/assets/images/campus/placement-oriented-it-training-counseling-desk-digicoders-lucknow.jpeg') ?>"
-                        alt="Counseling and Placement Cell at DigiCoders IT Training Company">
-                </div>
-            </div>
-        </div>
-    </section>
+    <!-- Activity Gallery (Dynamic) -->
+    <?php $branch_key = 'lucknow'; include(APPPATH . 'views/Home/include/branch_activity_gallery.php'); ?>
 
     <!-- Contact & Map -->
     <section class="contact-map-section" id="location">
@@ -462,14 +433,20 @@
                             <i class="fa-solid fa-phone"></i>
                             <div>
                                 <h4>Phone Numbers</h4>
-                                <p>+91 63942 96293 +91 91984 83820</p>
+                                <p>
+                                    <a href="tel:+916394296293" style="color: inherit; text-decoration: none;">+91 63942 96293</a>,
+                                    <a href="tel:+919198483820" style="color: inherit; text-decoration: none;">+91 91984 83820</a>
+                                </p>
                             </div>
                         </div>
                         <div class="contact-item">
                             <i class="fa-solid fa-envelope"></i>
                             <div>
                                 <h4>Email Enquiries</h4>
-                                <p>thedigicoders@gmail.com digicoderstech@gmail.com</p>
+                                <p>
+                                    <a href="mailto:thedigicoders@gmail.com" style="color: inherit; text-decoration: none;">thedigicoders@gmail.com</a><br>
+                                    <a href="mailto:digicoderstech@gmail.com" style="color: inherit; text-decoration: none;">digicoderstech@gmail.com</a>
+                                </p>
                             </div>
                         </div>
                         <div class="contact-item">
@@ -477,6 +454,13 @@
                             <div>
                                 <h4>Office Hours</h4>
                                 <p>Mon - Sat: 10:00 AM - 07:00 PM</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fa-solid fa-calendar-check"></i>
+                            <div>
+                                <h4>Starting Date</h4>
+                                <p>14 Feb 2019</p>
                             </div>
                         </div>
                     </div>

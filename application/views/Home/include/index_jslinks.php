@@ -98,12 +98,18 @@
 </script>
 <script>
     document.onkeydown = function (e) {
+        if (e && e.target && /^(INPUT|TEXTAREA|SELECT)$/i.test(e.target.tagName)) {
+            return true;
+        }
         return false;
     }
 </script>
 <script type="text/javascript">
     function disable() {
         document.onkeydown = function (e) {
+            if (e && e.target && /^(INPUT|TEXTAREA|SELECT)$/i.test(e.target.tagName)) {
+                return true;
+            }
             return false;
         }
     }
@@ -206,11 +212,11 @@
 
         // Placement Swiper (Left to Right)
         var placementSwiper = new Swiper(".placement-swiper", {
-            slidesPerView: 3,
-            spaceBetween: 25,
+            slidesPerView: 4,
+            spaceBetween: 18,
             loop: true,
-            allowTouchMove: false,
-            speed: 3000,
+            allowTouchMove: true,
+            speed: 3500,
             autoplay: {
                 delay: 0,
                 disableOnInteraction: false,
@@ -218,9 +224,10 @@
                 pauseOnMouseEnter: true
             },
             breakpoints: {
-                320: { slidesPerView: 1.2, spaceBetween: 15 },
-                480: { slidesPerView: 2, spaceBetween: 20 },
-                1024: { slidesPerView: 3, spaceBetween: 25 }
+                320: { slidesPerView: 1.15, spaceBetween: 14 },
+                576: { slidesPerView: 2, spaceBetween: 16 },
+                992: { slidesPerView: 3, spaceBetween: 18 },
+                1200: { slidesPerView: 4, spaceBetween: 18 }
             }
         });
 

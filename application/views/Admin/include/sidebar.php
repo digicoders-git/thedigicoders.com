@@ -53,9 +53,9 @@
 			</li>
 			<li>
 				<a class="" href="<?= base_url() ?>Admin/placement">
-					<div class="parent-icon"><i class="bi bi-file-earmark-image"></i>
+					<div class="parent-icon"><i class="bi bi-award"></i>
 					</div>
-					<div class="menu-title">Placement Photos</div>
+					<div class="menu-title">Student Placements</div>
 				</a>
 			</li>
 			<li>
@@ -63,6 +63,20 @@
 					<div class="parent-icon"><i class="bi bi-building"></i>
 					</div>
 					<div class="menu-title">Manage Recruiters</div>
+				</a>
+			</li>
+			<li>
+				<a class="" href="<?= base_url() ?>Admin/UpcomingBatches">
+					<div class="parent-icon"><i class="bi bi-calendar-event"></i>
+					</div>
+					<div class="menu-title">Upcoming Batches</div>
+				</a>
+			</li>
+			<li>
+				<a class="" href="<?= base_url() ?>Admin/ManageSuccessStories">
+					<div class="parent-icon"><i class="bi bi-play-btn"></i>
+					</div>
+					<div class="menu-title">Success Stories</div>
 				</a>
 			</li>
 			<li>
@@ -86,6 +100,21 @@
 					</div>
 					<div class="menu-title">Manage News Ticker</div>
 				</a>
+			</li>
+			<li>
+				<a href="javascript:;" class="has-arrow">
+					<div class="parent-icon"><i class="bi bi-briefcase-fill"></i>
+					</div>
+					<div class="menu-title">Hiring &amp; Careers</div>&ensp;<span class="badge bg-danger"><?= isset($this->data['newhiringcount']) ? (int) $this->data['newhiringcount'] : 0 ?></span>
+				</a>
+				<ul>
+					<li>
+						<a href="<?= base_url() ?>Admin/HiringManagement"><i class="bi bi-circle"></i>Hiring Management</a>
+					</li>
+					<li>
+						<a href="<?= base_url() ?>Admin/HiringApplications"><i class="bi bi-circle"></i>Hiring Applications &ensp;<span class="badge bg-danger"><?= isset($this->data['newhiringcount']) ? (int) $this->data['newhiringcount'] : 0 ?></span></a>
+					</li>
+				</ul>
 			</li>
 			<li>
 				<a class="" href="<?= base_url() ?>Admin/ManageImpactStats">
@@ -221,6 +250,20 @@
 					<div class="parent-icon"><i class="bi bi-hand-thumbs-up-fill"></i>
 					</div>
 					<div class="menu-title">Manage Reviews</div>
+				</a>
+			</li>
+			<li>
+				<a href="<?= base_url() ?>Admin/ManageReviewVideos">
+					<div class="parent-icon"><i class="bi bi-camera-video"></i>
+					</div>
+					<div class="menu-title">Review Videos</div>
+				</a>
+			</li>
+			<li>
+				<a href="<?= base_url() ?>Admin/ManageBranchActivities">
+					<div class="parent-icon"><i class="bi bi-images"></i>
+					</div>
+					<div class="menu-title">Activity Gallery</div>
 				</a>
 			</li>
 

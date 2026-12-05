@@ -1499,7 +1499,7 @@
                         <i class="fas fa-chalkboard-teacher"></i>
                     </div>
                     <h3>Industry Expert Trainers</h3>
-                    <p>Learn from professionals with 10+ years industry experience</p>
+                    <p>Learn from professionals with 11+ years industry experience</p>
                 </div>
 
                 <div class="feature-card fade-in">

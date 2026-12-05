@@ -335,7 +335,7 @@
     <!-- Authentic Hero -->
     <section class="branch-hero">
         <div class="container">
-            <div class="hero-badge">Regional Training Hub</div>
+            <div class="hero-badge">Regional Training Hub &bull; Since 16 Feb 2025</div>
             <h1 class="hero-title">Our Kanpur Branch</h1>
             <p class="hero-desc">Strategically located in the industrial heart of Uttar Pradesh, bringing world-class
                 technical education to the students of Kanpur and nearby districts.</p>
@@ -392,13 +392,17 @@
                             mentorship as our headquarters, ensuring that students in this region don't have to travel
                             far for premium IT training.</p>
                         <div class="row mt-4">
-                            <div class="col-6">
+                            <div class="col-sm-4 col-6 mb-2">
                                 <h4 class="fw-bold mb-1" style="color: var(--primary-blue);">5,000+ Sq Ft</h4>
                                 <p class="small text-muted">Modern Training Facility</p>
                             </div>
-                            <div class="col-6">
+                            <div class="col-sm-4 col-6 mb-2">
                                 <h4 class="fw-bold mb-1" style="color: var(--primary-blue);">20+ Experts</h4>
                                 <p class="small text-muted">Field Trainers</p>
+                            </div>
+                            <div class="col-sm-4 col-12">
+                                <h4 class="fw-bold mb-1" style="color: var(--primary-blue);">16 Feb 2025</h4>
+                                <p class="small text-muted">Branch Starting Date</p>
                             </div>
                         </div>
                     </div>
@@ -407,41 +411,8 @@
         </div>
     </section>
 
-    <!-- Infrastructure -->
-    <section class="infra-section">
-        <div class="container">
-            <div class="section-header text-center">
-                <span>Infrastructure</span>
-                <h2>Dedicated Skill Labs</h2>
-            </div>
-            <div class="infra-grid">
-                <div class="infra-item">
-                    <img loading="lazy" src="<?= base_url('public/assets/images/campus/cs-it-industrial-training-kanpur.jpg') ?>" 
-                         alt="CS & IT Industrial Training Lab at DigiCoders Kanpur">
-                </div>
-                <div class="infra-item">
-                    <img loading="lazy" src="<?= base_url('public/assets/images/campus/best-it-training-institute-kanpur-classroom.jpg') ?>" 
-                         alt="Smart Classrooms for Industrial Training in Kanpur">
-                </div>
-                <div class="infra-item">
-                    <img loading="lazy" src="<?= base_url('public/assets/images/campus/digicoders-campus-kanpur.jpg') ?>" 
-                         alt="DigiCoders Technologies Kanpur Training Campus">
-                </div>
-                <div class="infra-item">
-                    <img loading="lazy" src="<?= base_url('public/assets/images/campus/digicoders-students-learning-kanpur.jpg') ?>" 
-                         alt="Active Student Learning Zone at DigiCoders Kanpur">
-                </div>
-                <div class="infra-item">
-                    <img loading="lazy" src="<?= base_url('public/assets/images/campus/digicoders-hr-department-kanpur.jpg') ?>" 
-                         alt="Corporate HR Department at DigiCoders Kanpur Branch">
-                </div>
-                <div class="infra-item">
-                    <img loading="lazy" src="<?= base_url('public/assets/images/campus/digicoders-technologies-hr-department-kanpur.jpg') ?>" 
-                         alt="HR & Recruitment Cell at DigiCoders Kanpur">
-                </div>
-            </div>
-        </div>
-    </section>
+    <!-- Activity Gallery (Dynamic) -->
+    <?php $branch_key = 'kanpur'; include(APPPATH . 'views/Home/include/branch_activity_gallery.php'); ?>
 
     <!-- Contact & Map -->
     <section class="contact-map-section" id="location">
@@ -465,14 +436,20 @@
                             <i class="fa-solid fa-phone"></i>
                             <div>
                                 <h4>Phone Numbers</h4>
-                                <p>+91 63942 96293 +91 91984 83820</p>
+                                <p>
+                                    <a href="tel:+916394296293" style="color: inherit; text-decoration: none;">+91 63942 96293</a>,
+                                    <a href="tel:+919198483820" style="color: inherit; text-decoration: none;">+91 91984 83820</a>
+                                </p>
                             </div>
                         </div>
                         <div class="contact-item">
                             <i class="fa-solid fa-envelope"></i>
                             <div>
                                 <h4>Email Enquiries</h4>
-                                <p>thedigicoders@gmail.com digicoderstech@gmail.com</p>
+                                <p>
+                                    <a href="mailto:thedigicoders@gmail.com" style="color: inherit; text-decoration: none;">thedigicoders@gmail.com</a><br>
+                                    <a href="mailto:digicoderstech@gmail.com" style="color: inherit; text-decoration: none;">digicoderstech@gmail.com</a>
+                                </p>
                             </div>
                         </div>
                         <div class="contact-item">
@@ -480,6 +457,13 @@
                             <div>
                                 <h4>Office Hours</h4>
                                 <p>Mon - Sat: 10:00 AM - 07:00 PM</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fa-solid fa-calendar-check"></i>
+                            <div>
+                                <h4>Starting Date</h4>
+                                <p>16 Feb 2025</p>
                             </div>
                         </div>
                     </div>
