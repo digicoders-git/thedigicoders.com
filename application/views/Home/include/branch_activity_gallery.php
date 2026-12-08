@@ -36,10 +36,13 @@ $activities = $CI_ba->BranchActivity_model->get_activities($branch_key, true);
 
             <!-- YouTube Shorts Video Card (Last Item) -->
             <div class="activity-gallery-card" style="cursor:pointer;" data-toggle="modal" data-target="#branchActivityVideoModal">
-                <div class="activity-img-wrap">
+                <div class="activity-img-wrap" style="position:relative;">
                     <img loading="lazy"
                         src="https://img.youtube.com/vi/Juq3J0xLpnA/hqdefault.jpg"
                         alt="DigiCoders Campus Activity Video">
+                    <span style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:50px; height:50px; border-radius:50%; background:rgba(231,96,40,0.92); color:#fff; display:flex; align-items:center; justify-content:center; font-size:18px; padding-left:3px; box-shadow:0 4px 14px rgba(0,0,0,0.3);">
+                        <i class="fa fa-play"></i>
+                    </span>
                 </div>
                 <div class="activity-caption">
                     Campus Activity Video
