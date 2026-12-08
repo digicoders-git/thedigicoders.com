@@ -3498,5 +3498,228 @@ JS;
 		# PLACEMENT API - End Here
 		# =============================================
 
+		# =============================================
+		# SUCCESS STORIES & BRANCH ACTIVITY APIS - Helpers
+
+		private function _prepare_json_api_response()
+		{
+			header("Access-Control-Allow-Origin: *");
+			header("Access-Control-Allow-Methods: GET, OPTIONS");
+			header("Access-Control-Allow-Headers: Content-Type, Authorization");
+			header("Content-Type: application/json; charset=utf-8");
+
+			if (isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
+				exit(0);
+			}
+		}
+
+		private function _apply_success_story_filters($search)
+		{
+			$this->db->from('success_stories');
+			$this->db->where('status', 1);
+			if ($search !== '') {
+				$this->db->group_start();
+				$this->db->like('title', $search);
+				$this->db->or_like('description', $search);
+				$this->db->group_end();
+			}
+		}
+
+		private function _apply_branch_activity_filters($selected_branches, $search)
+		{
+			$this->db->from('branch_activity_gallery');
+			$this->db->where('status', 1);
+			if (!empty($selected_branches)) {
+				$this->db->where_in('branch', $selected_branches);
+			}
+			if ($search !== '') {
+				$this->db->like('activity_name', $search);
+			}
+		}
+
+		# =============================================
+		# SUCCESS STORIES API - Start Here
+
+		/**
+		 * GET Active Student Success Stories (YouTube Videos)
+		 * URL:
+		 *   GET https://thedigicoders.com/api/success-stories
+		 * Optional Query Params:
+		 *   ?limit=10&offset=0&search=keyword&format=raw
+		 */
+		public function GetSuccessStories()
+		{
+			$this->_prepare_json_api_response();
+
+			$search = trim((string) $this->input->get('search', TRUE));
+			$limit_raw = $this->input->get('limit');
+			$offset_raw = $this->input->get('offset');
+			$format = strtolower(trim((string) $this->input->get('format', TRUE)));
+
+			$limit = (!empty($limit_raw) && is_numeric($limit_raw) && (int) $limit_raw > 0) ? (int) $limit_raw : 0;
+			$offset = (is_numeric($offset_raw) && (int) $offset_raw >= 0) ? (int) $offset_raw : 0;
+
+			$this->_apply_success_story_filters($search);
+			$total = (int) $this->db->count_all_results();
+
+			$this->_apply_success_story_filters($search);
+			$this->db->order_by('sort_order', 'ASC');
+			$this->db->order_by('id', 'ASC');
+			if ($limit > 0) {
+				$this->db->limit($limit, $offset);
+			}
+			$rows = $this->db->get()->result();
+
+			$items = array();
+			foreach ($rows as $r) {
+				$vid = trim((string) ($r->youtube_video_id ?? ''));
+				$items[] = array(
+					'id'                   => (int) $r->id,
+					'title'                => (string) ($r->title ?? ''),
+					'description'          => $r->description !== null ? (string) $r->description : null,
+					'youtube_url'          => (string) ($r->youtube_url ?? ''),
+					'youtube_video_id'     => $vid,
+					'embed_url'            => (string) ($r->embed_url ?? ''),
+					'watch_url'            => $vid !== '' ? ('https://www.youtube.com/watch?v=' . $vid) : (string) ($r->youtube_url ?? ''),
+					'thumbnail_url'        => $vid !== '' ? ('https://img.youtube.com/vi/' . $vid . '/hqdefault.jpg') : '',
+					'thumbnail_maxres_url' => $vid !== '' ? ('https://img.youtube.com/vi/' . $vid . '/maxresdefault.jpg') : '',
+					'sort_order'           => (int) ($r->sort_order ?? 0),
+					'created_at'           => (string) ($r->created_at ?? ''),
+					'updated_at'           => (string) ($r->updated_at ?? ''),
+				);
+			}
+
+			if ($format === 'raw') {
+				echo json_encode($items, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+				return;
+			}
+
+			echo json_encode(array(
+				'status' => true,
+				'total'  => $total,
+				'count'  => count($items),
+				'data'   => $items,
+			), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+		}
+
+		# SUCCESS STORIES API - End Here
+		# =============================================
+
+		# =============================================
+		# BRANCH ACTIVITY GALLERY API - Start Here
+
+		/**
+		 * GET Branch-Wise Activity Gallery Photos (with optional branch filter)
+		 * URL:
+		 *   GET https://thedigicoders.com/api/branch-activities
+		 *   GET https://thedigicoders.com/api/branch-activities?branch=lucknow
+		 * Optional Query Params:
+		 *   ?branch=lucknow|kanpur|gorakhpur (or comma-separated like lucknow,kanpur)
+		 *   ?search=lab
+		 *   ?limit=12&offset=0
+		 *   ?group_by_branch=1
+		 *   ?format=raw
+		 */
+		public function GetBranchActivities()
+		{
+			$this->_prepare_json_api_response();
+
+			$this->load->model('BranchActivity_model');
+			$branches_map = $this->BranchActivity_model->get_branches();
+
+			$branch_param = strtolower(trim((string) $this->input->get('branch', TRUE)));
+			$search = trim((string) $this->input->get('search', TRUE));
+			$limit_raw = $this->input->get('limit');
+			$offset_raw = $this->input->get('offset');
+			$group_param = strtolower(trim((string) $this->input->get('group_by_branch', TRUE)));
+			$format = strtolower(trim((string) $this->input->get('format', TRUE)));
+
+			$limit = (!empty($limit_raw) && is_numeric($limit_raw) && (int) $limit_raw > 0) ? (int) $limit_raw : 0;
+			$offset = (is_numeric($offset_raw) && (int) $offset_raw >= 0) ? (int) $offset_raw : 0;
+			$group_by_branch = in_array($group_param, array('1', 'true', 'yes'), true);
+
+			$selected_branches = array();
+			if ($branch_param !== '' && $branch_param !== 'all') {
+				$parts = explode(',', $branch_param);
+				foreach ($parts as $p) {
+					$p = trim($p);
+					if ($p !== '') {
+						$selected_branches[] = $p;
+					}
+				}
+			}
+
+			$this->_apply_branch_activity_filters($selected_branches, $search);
+			$total = (int) $this->db->count_all_results();
+
+			$this->_apply_branch_activity_filters($selected_branches, $search);
+			$this->db->order_by('branch', 'ASC');
+			$this->db->order_by('sort_order', 'ASC');
+			$this->db->order_by('id', 'DESC');
+			if ($limit > 0) {
+				$this->db->limit($limit, $offset);
+			}
+			$rows = $this->db->get()->result();
+
+			$items = array();
+			$grouped = array();
+			foreach ($rows as $r) {
+				$b_slug = strtolower(trim((string) ($r->branch ?? '')));
+				$rel_path = ltrim((string) ($r->image_path ?? ''), '/');
+				$item = array(
+					'id'            => (int) $r->id,
+					'branch'        => $b_slug,
+					'branch_name'   => isset($branches_map[$b_slug]) ? $branches_map[$b_slug] : ucfirst($b_slug),
+					'activity_name' => (string) ($r->activity_name ?? ''),
+					'image_path'    => $rel_path,
+					'image_url'     => $rel_path !== '' ? base_url($rel_path) : '',
+					'sort_order'    => (int) ($r->sort_order ?? 0),
+					'created_at'    => (string) ($r->created_at ?? ''),
+					'updated_at'    => (string) ($r->updated_at ?? ''),
+				);
+				$items[] = $item;
+				if ($group_by_branch) {
+					if (!isset($grouped[$b_slug])) {
+						$grouped[$b_slug] = array(
+							'branch'      => $b_slug,
+							'branch_name' => $item['branch_name'],
+							'items'       => array(),
+						);
+					}
+					$grouped[$b_slug]['items'][] = $item;
+				}
+			}
+
+			if ($format === 'raw') {
+				echo json_encode($items, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+				return;
+			}
+
+			$branches_meta = array();
+			foreach ($branches_map as $slug => $label) {
+				$branches_meta[] = array(
+					'slug'  => $slug,
+					'label' => $label,
+				);
+			}
+
+			$resp = array(
+				'status'             => true,
+				'branch_filter'      => $branch_param !== '' ? $branch_param : 'all',
+				'available_branches' => $branches_meta,
+				'total'              => $total,
+				'count'              => count($items),
+				'data'               => $items,
+			);
+			if ($group_by_branch) {
+				$resp['grouped'] = $grouped;
+			}
+
+			echo json_encode($resp, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+		}
+
+		# BRANCH ACTIVITY GALLERY API - End Here
+		# =============================================
+
 	# end code here    
 }

@@ -129,6 +129,13 @@ $route['api/placements'] = 'Apis/V1/GetAllPlacements';
 $route['api/placements/html'] = 'Apis/V1/GetPlacementCardsHtml';
 $route['api/placements/embed'] = 'Apis/V1/PlacementEmbedJs';
 
+// Clean Success Stories & Branch Activity Gallery API Endpoints
+$route['api/success-stories'] = 'Apis/V1/GetSuccessStories';
+$route['api/success_stories'] = 'Apis/V1/GetSuccessStories';
+$route['api/branch-activities'] = 'Apis/V1/GetBranchActivities';
+$route['api/branch_activities'] = 'Apis/V1/GetBranchActivities';
+$route['api/branch-gallery'] = 'Apis/V1/GetBranchActivities';
+
 // Career / Hiring Routes
 $route['career'] = 'Career/apply';
 $route['career/apply'] = 'Career/apply';
