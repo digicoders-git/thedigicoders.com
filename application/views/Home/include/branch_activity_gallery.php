@@ -49,7 +49,7 @@ $activities = $CI_ba->BranchActivity_model->get_activities($branch_key, true);
                     </div>
                 </div>
                 <div class="activity-caption">
-                    <i class="fa fa-youtube-play" style="color:#dc2626; margin-right:5px;"></i> Watch Campus Activity Video
+                    Watch Campus Activity Video
                 </div>
             </div>
         </div>
