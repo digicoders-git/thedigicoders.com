@@ -9228,6 +9228,7 @@ class Admin extends MY_Controller
 
 		if ($action == 'Add') {
 			$branch = strtolower(trim((string) $this->input->post('branch', TRUE)));
+			$category_id = (int) $this->input->post('category_id');
 			$activity_name = trim((string) $this->input->post('activity_name', TRUE));
 			$status = ($this->input->post('status') === '0') ? 0 : 1;
 			$sort_order = ($this->input->post('sort_order') !== '' && $this->input->post('sort_order') !== null)
@@ -9237,6 +9238,12 @@ class Admin extends MY_Controller
 			if (!in_array($branch, $allowed_branches, true)) {
 				echo json_encode(array('status' => 'error', 'msg' => 'Please select a valid branch.', 'title' => 'Invalid Branch'));
 				return;
+			}
+			if ($category_id > 0) {
+				$cat_row = $this->BranchActivity_model->get_category_by_id($category_id);
+				if (!$cat_row || strtolower((string) $cat_row->branch) !== $branch) {
+					$category_id = 0;
+				}
 			}
 			if ($activity_name === '') {
 				echo json_encode(array('status' => 'error', 'msg' => 'Activity Name is required.', 'title' => 'Validation Error'));
@@ -9271,6 +9278,7 @@ class Admin extends MY_Controller
 
 			$insert_data = array(
 				'branch'        => $branch,
+				'category_id'   => $category_id > 0 ? $category_id : null,
 				'activity_name' => $activity_name,
 				'image_path'    => $image_path,
 				'sort_order'    => $sort_order,
@@ -9295,6 +9303,7 @@ class Admin extends MY_Controller
 			}
 
 			$branch = strtolower(trim((string) $this->input->post('branch', TRUE)));
+			$category_id = (int) $this->input->post('category_id');
 			$activity_name = trim((string) $this->input->post('activity_name', TRUE));
 			$status = ($this->input->post('status') === '0') ? 0 : 1;
 			$sort_order = (int) $this->input->post('sort_order');
@@ -9302,6 +9311,12 @@ class Admin extends MY_Controller
 			if (!in_array($branch, $allowed_branches, true) || $activity_name === '') {
 				echo json_encode(array('status' => 'error', 'msg' => 'Branch and Activity Name are required.', 'title' => 'Validation Error'));
 				return;
+			}
+			if ($category_id > 0) {
+				$cat_row = $this->BranchActivity_model->get_category_by_id($category_id);
+				if (!$cat_row || strtolower((string) $cat_row->branch) !== $branch) {
+					$category_id = 0;
+				}
 			}
 
 			$image_path = $existing->image_path;
@@ -9334,6 +9349,7 @@ class Admin extends MY_Controller
 
 			$update_data = array(
 				'branch'        => $branch,
+				'category_id'   => $category_id > 0 ? $category_id : null,
 				'activity_name' => $activity_name,
 				'image_path'    => $image_path,
 				'sort_order'    => $sort_order,
@@ -9385,12 +9401,107 @@ class Admin extends MY_Controller
 			return;
 		}
 
+		if ($action == 'CategoryAdd') {
+			$branch = strtolower(trim((string) $this->input->post('branch', TRUE)));
+			$category_name = trim((string) $this->input->post('category_name', TRUE));
+			$status = ($this->input->post('status') === '0') ? 0 : 1;
+			$sort_order = ($this->input->post('sort_order') !== '' && $this->input->post('sort_order') !== null)
+				? (int) $this->input->post('sort_order')
+				: $this->BranchActivity_model->get_next_category_sort_order($branch);
+
+			if (!in_array($branch, $allowed_branches, true) || $category_name === '') {
+				echo json_encode(array('status' => 'error', 'msg' => 'Valid Branch and Category Name are required.'));
+				return;
+			}
+			$slug = url_title($category_name, '-', TRUE) ?: ('cat-' . time());
+
+			if ($this->db->insert('branch_activity_categories', array(
+				'branch'        => $branch,
+				'category_name' => $category_name,
+				'slug'          => $slug,
+				'sort_order'    => $sort_order,
+				'status'        => $status,
+			))) {
+				$this->_invalidate_placement_cache();
+				echo json_encode(array('status' => 'success', 'msg' => 'Category added successfully.'));
+			} else {
+				echo json_encode(array('status' => 'error', 'msg' => 'Could not add category.'));
+			}
+			return;
+		}
+
+		if ($action == 'CategoryUpdate') {
+			$id = (int) $this->input->post('id');
+			$existing = $this->BranchActivity_model->get_category_by_id($id);
+			if (!$existing) {
+				echo json_encode(array('status' => 'error', 'msg' => 'Category not found.'));
+				return;
+			}
+			$branch = strtolower(trim((string) $this->input->post('branch', TRUE)));
+			$category_name = trim((string) $this->input->post('category_name', TRUE));
+			$status = ($this->input->post('status') === '0') ? 0 : 1;
+			$sort_order = (int) $this->input->post('sort_order');
+
+			if (!in_array($branch, $allowed_branches, true) || $category_name === '') {
+				echo json_encode(array('status' => 'error', 'msg' => 'Valid Branch and Category Name are required.'));
+				return;
+			}
+			$slug = url_title($category_name, '-', TRUE) ?: ('cat-' . $id);
+
+			if ($this->db->where('id', $id)->update('branch_activity_categories', array(
+				'branch'        => $branch,
+				'category_name' => $category_name,
+				'slug'          => $slug,
+				'sort_order'    => $sort_order,
+				'status'        => $status,
+			))) {
+				$this->_invalidate_placement_cache();
+				echo json_encode(array('status' => 'success', 'msg' => 'Category updated successfully.'));
+			} else {
+				echo json_encode(array('status' => 'error', 'msg' => 'Could not update category.'));
+			}
+			return;
+		}
+
+		if ($action == 'CategoryToggleStatus') {
+			$id = (int) $this->input->post('id');
+			$existing = $this->BranchActivity_model->get_category_by_id($id);
+			if (!$existing) {
+				echo json_encode(array('status' => 'error', 'msg' => 'Category not found.'));
+				return;
+			}
+			$new_status = ((int) $existing->status === 1) ? 0 : 1;
+			$this->db->where('id', $id)->update('branch_activity_categories', array('status' => $new_status));
+			$this->_invalidate_placement_cache();
+			echo json_encode(array('status' => 'success', 'new_status' => $new_status));
+			return;
+		}
+
+		if ($action == 'CategoryDelete') {
+			$id = (int) $this->input->post('id');
+			$existing = $this->BranchActivity_model->get_category_by_id($id);
+			if (!$existing) {
+				echo json_encode(array('status' => 'error', 'msg' => 'Category not found.'));
+				return;
+			}
+			$this->db->where('category_id', $id)->update('branch_activity_gallery', array('category_id' => null));
+			if ($this->db->where('id', $id)->delete('branch_activity_categories')) {
+				$this->_invalidate_placement_cache();
+				echo json_encode(array('status' => 'success', 'msg' => 'Category deleted successfully.'));
+			} else {
+				echo json_encode(array('status' => 'error', 'msg' => 'Could not delete category.'));
+			}
+			return;
+		}
+
 		$filter_branch = strtolower(trim((string) $this->input->get('branch')));
 		if (!in_array($filter_branch, $allowed_branches, true)) {
 			$filter_branch = '';
 		}
 		$data['branches'] = $this->BranchActivity_model->get_branches();
 		$data['filter_branch'] = $filter_branch;
+		$data['categories'] = $this->BranchActivity_model->get_categories($filter_branch, false);
+		$data['all_categories'] = $this->BranchActivity_model->get_categories('', false);
 		$data['activities'] = $this->BranchActivity_model->get_activities($filter_branch, false);
 		$this->load->view('Admin/ManageBranchActivities', $data);
 	}

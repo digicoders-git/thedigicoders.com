@@ -3525,15 +3525,24 @@ JS;
 			}
 		}
 
-		private function _apply_branch_activity_filters($selected_branches, $search)
+		private function _apply_branch_activity_filters($selected_branches, $search, $category_id = 0, $category_slug = '')
 		{
-			$this->db->from('branch_activity_gallery');
-			$this->db->where('status', 1);
+			$this->db->from('branch_activity_gallery bag');
+			$this->db->join('branch_activity_categories bac', 'bac.id = bag.category_id', 'left');
+			$this->db->where('bag.status', 1);
 			if (!empty($selected_branches)) {
-				$this->db->where_in('branch', $selected_branches);
+				$this->db->where_in('bag.branch', $selected_branches);
+			}
+			if ((int) $category_id > 0) {
+				$this->db->where('bag.category_id', (int) $category_id);
+			} elseif ($category_slug !== '' && $category_slug !== 'all') {
+				$this->db->group_start();
+				$this->db->where('bac.slug', $category_slug);
+				$this->db->or_where('LOWER(bac.category_name)', $category_slug);
+				$this->db->group_end();
 			}
 			if ($search !== '') {
-				$this->db->like('activity_name', $search);
+				$this->db->like('bag.activity_name', $search);
 			}
 		}
 
@@ -3628,6 +3637,8 @@ JS;
 			$branches_map = $this->BranchActivity_model->get_branches();
 
 			$branch_param = strtolower(trim((string) $this->input->get('branch', TRUE)));
+			$category_id = (int) $this->input->get('category_id');
+			$category_slug = strtolower(trim((string) $this->input->get('category', TRUE)));
 			$search = trim((string) $this->input->get('search', TRUE));
 			$limit_raw = $this->input->get('limit');
 			$offset_raw = $this->input->get('offset');
@@ -3649,13 +3660,14 @@ JS;
 				}
 			}
 
-			$this->_apply_branch_activity_filters($selected_branches, $search);
+			$this->_apply_branch_activity_filters($selected_branches, $search, $category_id, $category_slug);
 			$total = (int) $this->db->count_all_results();
 
-			$this->_apply_branch_activity_filters($selected_branches, $search);
-			$this->db->order_by('branch', 'ASC');
-			$this->db->order_by('sort_order', 'ASC');
-			$this->db->order_by('id', 'DESC');
+			$this->db->select('bag.*, bac.category_name, bac.slug AS category_slug');
+			$this->_apply_branch_activity_filters($selected_branches, $search, $category_id, $category_slug);
+			$this->db->order_by('bag.branch', 'ASC');
+			$this->db->order_by('bag.sort_order', 'ASC');
+			$this->db->order_by('bag.id', 'DESC');
 			if ($limit > 0) {
 				$this->db->limit($limit, $offset);
 			}
@@ -3670,6 +3682,9 @@ JS;
 					'id'            => (int) $r->id,
 					'branch'        => $b_slug,
 					'branch_name'   => isset($branches_map[$b_slug]) ? $branches_map[$b_slug] : ucfirst($b_slug),
+					'category_id'   => !empty($r->category_id) ? (int) $r->category_id : null,
+					'category_name' => !empty($r->category_name) ? (string) $r->category_name : null,
+					'category_slug' => !empty($r->category_slug) ? (string) $r->category_slug : null,
 					'activity_name' => (string) ($r->activity_name ?? ''),
 					'image_path'    => $rel_path,
 					'image_url'     => $rel_path !== '' ? base_url($rel_path) : '',
@@ -3703,10 +3718,28 @@ JS;
 				);
 			}
 
+			$cat_query = $this->db->from('branch_activity_categories')->where('status', 1);
+			if (!empty($selected_branches)) {
+				$cat_query->where_in('branch', $selected_branches);
+			}
+			$cat_rows = $cat_query->order_by('branch', 'ASC')->order_by('sort_order', 'ASC')->order_by('id', 'ASC')->get()->result();
+			$categories_meta = array();
+			foreach ($cat_rows as $cr) {
+				$categories_meta[] = array(
+					'id'            => (int) $cr->id,
+					'branch'        => (string) $cr->branch,
+					'category_name' => (string) $cr->category_name,
+					'slug'          => (string) $cr->slug,
+					'sort_order'    => (int) $cr->sort_order,
+				);
+			}
+
 			$resp = array(
 				'status'             => true,
 				'branch_filter'      => $branch_param !== '' ? $branch_param : 'all',
+				'category_filter'    => $category_id > 0 ? $category_id : ($category_slug !== '' ? $category_slug : 'all'),
 				'available_branches' => $branches_meta,
+				'categories'         => $categories_meta,
 				'total'              => $total,
 				'count'              => count($items),
 				'data'               => $items,

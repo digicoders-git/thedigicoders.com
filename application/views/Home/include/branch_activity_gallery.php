@@ -4,6 +4,7 @@ if (empty($branch_key)) {
 }
 $CI_ba = &get_instance();
 $CI_ba->load->model('BranchActivity_model');
+$categories = $CI_ba->BranchActivity_model->get_categories($branch_key, true);
 $activities = $CI_ba->BranchActivity_model->get_activities($branch_key, true);
 ?>
 <!-- Activity Gallery -->
@@ -13,15 +14,25 @@ $activities = $CI_ba->BranchActivity_model->get_activities($branch_key, true);
             <span>Campus Life &amp; Events</span>
             <h2>Activity Gallery</h2>
         </div>
+        <?php if (!empty($categories)): ?>
+            <div class="ba-cat-tabs" id="baCatTabs">
+                <button type="button" class="ba-cat-btn active" data-cat-id="all">All Photos</button>
+                <?php foreach ($categories as $cat): ?>
+                    <button type="button" class="ba-cat-btn" data-cat-id="<?= (int) $cat->id ?>">
+                        <?= htmlspecialchars($cat->category_name, ENT_QUOTES, 'UTF-8') ?>
+                    </button>
+                <?php endforeach; ?>
+            </div>
+        <?php endif; ?>
         <?php
         $branch_video_id = 'Juq3J0xLpnA';
         $branch_video_embed = 'https://www.youtube.com/embed/' . $branch_video_id;
         $branch_video_thumb = 'https://img.youtube.com/vi/' . $branch_video_id . '/hqdefault.jpg';
         ?>
-        <div class="infra-grid">
+        <div class="infra-grid" id="baGalleryGrid">
             <?php if (!empty($activities)): ?>
                 <?php foreach ($activities as $act): ?>
-                    <div class="activity-gallery-card">
+                    <div class="activity-gallery-card" data-cat-id="<?= (int) ($act->category_id ?? 0) ?>">
                         <div class="activity-img-wrap">
                             <img loading="lazy"
                                 src="<?= base_url(ltrim((string) $act->image_path, '/')) ?>"
@@ -35,7 +46,7 @@ $activities = $CI_ba->BranchActivity_model->get_activities($branch_key, true);
             <?php endif; ?>
 
             <!-- YouTube Shorts Video Card (Last Item) -->
-            <div class="activity-gallery-card" style="cursor:pointer;" data-toggle="modal" data-target="#branchActivityVideoModal">
+            <div class="activity-gallery-card" data-cat-id="video" style="cursor:pointer;" data-toggle="modal" data-target="#branchActivityVideoModal">
                 <div class="activity-img-wrap" style="position:relative;">
                     <img loading="lazy"
                         src="https://img.youtube.com/vi/Juq3J0xLpnA/hqdefault.jpg"
@@ -71,7 +82,56 @@ $activities = $CI_ba->BranchActivity_model->get_activities($branch_key, true);
         </div>
     </div>
 </div>
+<script>
+    (function () {
+        var tabsWrap = document.getElementById('baCatTabs');
+        var grid = document.getElementById('baGalleryGrid');
+        if (!tabsWrap || !grid) return;
+
+        var btns = tabsWrap.querySelectorAll('.ba-cat-btn');
+        var cards = grid.querySelectorAll('.activity-gallery-card');
+
+        btns.forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                btns.forEach(function (b) { b.classList.remove('active'); });
+                btn.classList.add('active');
+                var targetCat = btn.getAttribute('data-cat-id');
+                cards.forEach(function (card) {
+                    if (targetCat === 'all' || card.getAttribute('data-cat-id') === targetCat) {
+                        card.style.display = 'flex';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+    })();
+</script>
 <style>
+    .ba-cat-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+        margin-bottom: 24px;
+    }
+    .ba-cat-btn {
+        background: #ffffff;
+        color: #006DAB;
+        border: 1.5px solid #006DAB;
+        border-radius: 6px;
+        padding: 8px 18px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+    .ba-cat-btn:hover,
+    .ba-cat-btn.active {
+        background: #006DAB;
+        color: #ffffff;
+        box-shadow: 0 6px 16px rgba(0, 109, 171, 0.22);
+    }
     .activity-gallery-card {
         background: #ffffff;
         border: 1px solid #e2e8f0;
