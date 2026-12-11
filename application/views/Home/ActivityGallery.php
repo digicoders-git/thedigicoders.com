@@ -8,39 +8,30 @@
     <meta property="og:description" content="Explore branch-wise Activity Gallery across DigiCoders Lucknow, Kanpur, and Gorakhpur centers." />
     <?php include('include/headerlinks.php') ?>
     <style>
-        .page-banner {
-            height: 240px !important;
-            display: flex !important;
-            align-items: center !important;
-            justify-content: center !important;
-            text-align: center !important;
-            padding: 20px 16px !important;
+        .ag-hero-banner {
+            height: 220px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 24px 16px;
             position: relative;
             background: linear-gradient(135deg, rgba(0, 109, 171, 0.9) 0%, rgba(231, 96, 40, 0.8) 100%),
                 url('<?= base_url("public/assets/images/banner/dct_banner.jpg") ?>');
             background-size: cover;
             background-position: center;
         }
-        .page-banner .container,
-        .page-banner .page-banner-entry {
-            width: 100% !important;
-            margin: 0 !important;
-            padding: 0 !important;
-            position: static !important;
-            transform: none !important;
-            display: block !important;
-        }
-        .page-banner h1 {
+        .ag-hero-banner h1 {
             font-size: 2.5rem;
             font-weight: 700;
             color: #fff;
             margin: 0;
             text-transform: uppercase;
         }
-        .page-banner p {
+        .ag-hero-banner p {
             color: rgba(255, 255, 255, 0.95);
             font-size: 1.1rem;
-            margin-top: 10px;
+            margin: 8px 0 0 0;
         }
         .ag-sidebar {
             background: #f8fafc;
@@ -78,17 +69,16 @@
             }
         }
         @media (max-width: 767.98px) {
-            .page-banner {
+            .ag-hero-banner {
                 height: auto;
-                min-height: 200px;
-                padding: 36px 16px;
+                min-height: 180px;
+                padding: 32px 16px;
             }
-            .page-banner h1 {
+            .ag-hero-banner h1 {
                 font-size: 1.75rem;
             }
-            .page-banner p {
+            .ag-hero-banner p {
                 font-size: 0.95rem;
-                margin-bottom: 0;
             }
         }
         .ag-sidebar-title {
@@ -219,7 +209,7 @@
     <?php include('include/header.php') ?>
 
     <div class="page-content bg-white">
-        <div class="page-banner">
+        <div class="ag-hero-banner">
             <div class="container">
                 <h1>Activity Gallery</h1>
                 <p>Campus Life, Labs, Workshops &amp; Placements across Lucknow, Kanpur &amp; Gorakhpur</p>
