@@ -362,9 +362,10 @@
                 $.post(url, $(this).serialize(), function (res) {
                     $('#catSaveBtn').prop('disabled', false);
                     if (res.status === 'success') {
-                        location.reload();
+                        iziToast.success({ title: 'Success', message: res.msg || 'Category saved successfully.', position: 'topRight' });
+                        setTimeout(function () { location.reload(); }, 600);
                     } else {
-                        alert(res.msg || 'Error saving category');
+                        iziToast.error({ title: 'Error', message: res.msg || 'Error saving category', position: 'topRight' });
                     }
                 }, 'json');
             });
@@ -388,16 +389,24 @@
 
             $('.toggle-cat-status-btn').on('click', function () {
                 $.post('<?= base_url("Admin/ManageBranchActivities/CategoryToggleStatus") ?>', { id: $(this).data('id') }, function (res) {
-                    if (res.status === 'success') location.reload();
-                    else alert(res.msg || 'Failed');
+                    if (res.status === 'success') {
+                        iziToast.success({ title: 'Updated', message: 'Category status updated.', position: 'topRight' });
+                        setTimeout(function () { location.reload(); }, 600);
+                    } else {
+                        iziToast.error({ title: 'Error', message: res.msg || 'Failed to update category status', position: 'topRight' });
+                    }
                 }, 'json');
             });
 
             $('.delete-cat-btn').on('click', function () {
                 if (!confirm('Delete this category? Photos in this category will become Uncategorized.')) return;
                 $.post('<?= base_url("Admin/ManageBranchActivities/CategoryDelete") ?>', { id: $(this).data('id') }, function (res) {
-                    if (res.status === 'success') location.reload();
-                    else alert(res.msg || 'Failed');
+                    if (res.status === 'success') {
+                        iziToast.success({ title: 'Deleted', message: res.msg || 'Category deleted.', position: 'topRight' });
+                        setTimeout(function () { location.reload(); }, 600);
+                    } else {
+                        iziToast.error({ title: 'Error', message: res.msg || 'Failed to delete category', position: 'topRight' });
+                    }
                 }, 'json');
             });
             $('#addActivityForm').on('submit', function (e) {
@@ -414,14 +423,15 @@
                     success: function (res) {
                         $('#btnAddSave').prop('disabled', false).text('Save Activity');
                         if (res.status === 'success') {
-                            location.reload();
+                            iziToast.success({ title: 'Success', message: res.msg || 'Activity added successfully.', position: 'topRight' });
+                            setTimeout(function () { location.reload(); }, 600);
                         } else {
-                            alert(res.msg || 'Error adding activity');
+                            iziToast.error({ title: 'Error', message: res.msg || 'Error adding activity', position: 'topRight' });
                         }
                     },
                     error: function () {
                         $('#btnAddSave').prop('disabled', false).text('Save Activity');
-                        alert('Server error while saving.');
+                        iziToast.error({ title: 'Error', message: 'Server error while saving.', position: 'topRight' });
                     }
                 });
             });
@@ -454,14 +464,15 @@
                     success: function (res) {
                         $('#btnEditSave').prop('disabled', false).text('Update Activity');
                         if (res.status === 'success') {
-                            location.reload();
+                            iziToast.success({ title: 'Updated', message: res.msg || 'Activity updated successfully.', position: 'topRight' });
+                            setTimeout(function () { location.reload(); }, 600);
                         } else {
-                            alert(res.msg || 'Error updating activity');
+                            iziToast.error({ title: 'Error', message: res.msg || 'Error updating activity', position: 'topRight' });
                         }
                     },
                     error: function () {
                         $('#btnEditSave').prop('disabled', false).text('Update Activity');
-                        alert('Server error while updating.');
+                        iziToast.error({ title: 'Error', message: 'Server error while updating.', position: 'topRight' });
                     }
                 });
             });
@@ -471,9 +482,10 @@
                 var id = btn.data('id');
                 $.post('<?= base_url("Admin/ManageBranchActivities/ToggleStatus") ?>', { id: id }, function (res) {
                     if (res.status === 'success') {
-                        location.reload();
+                        iziToast.success({ title: 'Updated', message: res.msg || 'Activity status updated.', position: 'topRight' });
+                        setTimeout(function () { location.reload(); }, 600);
                     } else {
-                        alert(res.msg || 'Failed to update status');
+                        iziToast.error({ title: 'Error', message: res.msg || 'Failed to update status', position: 'topRight' });
                     }
                 }, 'json');
             });
@@ -483,9 +495,10 @@
                 var id = $(this).data('id');
                 $.post('<?= base_url("Admin/ManageBranchActivities/Delete") ?>', { id: id }, function (res) {
                     if (res.status === 'success') {
-                        location.reload();
+                        iziToast.success({ title: 'Deleted', message: res.msg || 'Activity deleted successfully.', position: 'topRight' });
+                        setTimeout(function () { location.reload(); }, 600);
                     } else {
-                        alert(res.msg || 'Failed to delete');
+                        iziToast.error({ title: 'Error', message: res.msg || 'Failed to delete', position: 'topRight' });
                     }
                 }, 'json');
             });

@@ -2516,7 +2516,17 @@ class Home extends MY_Controller
 	{
 		if ($slug == NULL) {
 			$data['categories'] = $this->db->where('status', 1)->get('tbl_gallery_categories')->result();
+			$data['activity_count'] = (int) $this->db->where('status', 1)->count_all_results('branch_activity_gallery');
 			$this->load->view('Home/GalleryCategories', $data);
+			return;
+		}
+
+		if ($slug === 'activity-gallery') {
+			$this->load->model('BranchActivity_model');
+			$data['branches'] = $this->BranchActivity_model->get_branches();
+			$data['activity_categories'] = $this->BranchActivity_model->get_categories('', true);
+			$data['activities'] = $this->BranchActivity_model->get_activities('', true);
+			$this->load->view('Home/ActivityGallery', $data);
 			return;
 		}
 

@@ -9502,7 +9502,7 @@ class Admin extends MY_Controller
 		$data['filter_branch'] = $filter_branch;
 		$data['categories'] = $this->BranchActivity_model->get_categories($filter_branch, false);
 		$data['all_categories'] = $this->BranchActivity_model->get_categories('', false);
-		$data['activities'] = $this->BranchActivity_model->get_activities($filter_branch, false);
+		$data['activities'] = $this->BranchActivity_model->get_activities($filter_branch, false, 0, true);
 		$this->load->view('Admin/ManageBranchActivities', $data);
 	}
 

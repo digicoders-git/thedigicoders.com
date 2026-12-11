@@ -234,6 +234,30 @@
         <div class="content-block py-5">
             <div class="container py-4">
                 <div class="row gallery-grid-row">
+                    <!-- Activity Gallery Card (All Branches) -->
+                    <div class="col-lg-3 col-md-6 col-sm-12">
+                        <div class="gallery-card-container">
+                            <a href="<?= base_url('gallery/activity-gallery') ?>" class="gallery-stack">
+                                <div class="gallery-card">
+                                    <div class="gallery-img-top">
+                                        <div class="photo-count-badge">
+                                            <i class="fa fa-camera mr-1"></i> <?= isset($activity_count) ? (int) $activity_count : 0 ?> PHOTOS
+                                        </div>
+                                        <img loading="lazy" class="lazy" src="<?= base_url('public') ?>/assets/images/Loader1.jpg"
+                                            data-src="<?= base_url('public/assets/images/campus/it-training-company-software-development-lab-digicoders-lucknow.jpeg') ?>"
+                                            alt="Activity Gallery" />
+                                    </div>
+                                    <div class="gallery-content">
+                                        <h3 class="gallery-name-text">Activity Gallery</h3>
+                                        <div class="btn-view-gallery">
+                                            View All Photos <i class="fa fa-arrow-right ml-2"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+
                     <?php if(!empty($categories)): foreach($categories as $cat): ?>
                         <?php 
                             // Get Photo Count
@@ -264,7 +288,9 @@
                                 </a>
                             </div>
                         </div>
-                    <?php endforeach; else: ?>
+                    <?php endforeach; endif; ?>
+
+                    <?php if(empty($categories) && empty($activity_count)): ?>
                         <div class="col-12 text-center py-5">
                             <h4 class="text-muted">No gallery categories found.</h4>
                         </div>

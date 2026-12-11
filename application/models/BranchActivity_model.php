@@ -45,7 +45,7 @@ class BranchActivity_model extends CI_Model
         return ($row && $row->sort_order !== null) ? ((int) $row->sort_order + 1) : 1;
     }
 
-    public function get_activities($branch = '', $active_only = true, $category_id = 0)
+    public function get_activities($branch = '', $active_only = true, $category_id = 0, $latest_first = false)
     {
         $this->db->select('bag.*, bac.category_name, bac.slug AS category_slug');
         $this->db->from('branch_activity_gallery bag');
@@ -60,8 +60,13 @@ class BranchActivity_model extends CI_Model
         if ($active_only) {
             $this->db->where('bag.status', 1);
         }
-        $this->db->order_by('bag.sort_order', 'ASC');
-        $this->db->order_by('bag.id', 'DESC');
+        if ($latest_first) {
+            $this->db->order_by('bag.id', 'DESC');
+            $this->db->order_by('bag.sort_order', 'ASC');
+        } else {
+            $this->db->order_by('bag.sort_order', 'ASC');
+            $this->db->order_by('bag.id', 'DESC');
+        }
         return $this->db->get()->result();
     }
 
