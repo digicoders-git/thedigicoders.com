@@ -9,7 +9,7 @@
     <?php include('include/headerlinks.php') ?>
     <style>
         .page-banner {
-            height: 280px;
+            height: 240px !important;
             display: flex !important;
             align-items: center !important;
             justify-content: center !important;
@@ -21,8 +21,14 @@
             background-size: cover;
             background-position: center;
         }
-        .page-banner .container {
-            width: 100%;
+        .page-banner .container,
+        .page-banner .page-banner-entry {
+            width: 100% !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            position: static !important;
+            transform: none !important;
+            display: block !important;
         }
         .page-banner h1 {
             font-size: 2.5rem;
