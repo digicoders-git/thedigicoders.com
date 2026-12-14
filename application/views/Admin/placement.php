@@ -374,6 +374,10 @@
 		#edit-modal .modal-dialog {
 			max-width: 800px;
 		}
+		#placementAddModal .modal-body {
+			max-height: 70vh;
+			overflow-y: auto;
+		}
 		.select2-container--default .select2-selection--single {
 			height: 38px;
 			border: 1px solid #ced4da;
