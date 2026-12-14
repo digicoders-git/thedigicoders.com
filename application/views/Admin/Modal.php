@@ -592,6 +592,23 @@ if (!empty($table)) {
 								<?php endif; ?>
 							<?php endforeach; ?>
 						</select>
+						<script>
+							(function() {
+								var $sel = $('select[name="recruiter_id"]').last();
+								var $modal = $sel.closest('.modal');
+								$modal.find('.modal-dialog').addClass('modal-lg').css('max-width', '800px');
+								if ($.fn.select2) {
+									if ($sel.hasClass('select2-hidden-accessible')) {
+										$sel.select2('destroy');
+									}
+									$sel.select2({
+										width: '100%',
+										dropdownParent: $modal,
+										placeholder: '-- Select Company --'
+									});
+								}
+							})();
+						</script>
 					</div>
 					<div class="col-md-5 mb-3">
 						<label class="form-label">Placement Year <span class="text-danger">*</span></label>
