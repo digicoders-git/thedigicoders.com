@@ -267,7 +267,6 @@
 						<div class="row g-2">
 							<div class="col-md-7 mb-3">
 								<label class="form-label">Recruiter / Company <span class="text-danger">*</span></label>
-								<input type="text" class="form-control form-control-sm mb-1 js-recruiter-search" placeholder="Search company..." />
 								<select name="recruiter_id" class="form-select" required>
 									<option value="" selected disabled>-- Select Recruiter / Company --</option>
 									<?php if (!empty($recruiters)): ?>
@@ -370,23 +369,47 @@
 	</div>
 
 	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.css" />
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/css/select2.min.css" />
+	<style>
+		#EditModal .modal-dialog {
+			max-width: 800px;
+		}
+		.select2-container--default .select2-selection--single {
+			height: 38px;
+			border: 1px solid #ced4da;
+			border-radius: 0.375rem;
+			padding: 4px 8px;
+		}
+		.select2-container--default .select2-selection--single .select2-selection__arrow {
+			height: 36px;
+		}
+	</style>
 	<script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.js"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/js/select2.min.js"></script>
 	<script>
 		$('.dropify').dropify();
 
-		// Live search for Recruiter / Company dropdown (Add & Edit modals)
-		$(document).on('input', '.js-recruiter-search', function() {
-			var q = $(this).val().toLowerCase().trim();
-			var $sel = $(this).siblings('select[name="recruiter_id"]');
-			$sel.find('option').each(function() {
-				var val = $(this).val();
-				if (!val) {
-					$(this).show();
-					return;
+		// Select2 searchable dropdown inside Add & Edit modals
+		function initRecruiterSelect2($modal) {
+			var $sel = $modal.find('select[name="recruiter_id"]');
+			if ($sel.length && $.fn.select2) {
+				if ($sel.hasClass('select2-hidden-accessible')) {
+					$sel.select2('destroy');
 				}
-				var txt = $(this).text().toLowerCase();
-				$(this).toggle(txt.indexOf(q) !== -1);
-			});
+				$sel.select2({
+					width: '100%',
+					dropdownParent: $modal,
+					placeholder: '-- Select Recruiter / Company --'
+				});
+			}
+		}
+
+		$('#placementAddModal').on('shown.bs.modal', function() {
+			initRecruiterSelect2($(this));
+		});
+
+		$('#EditModal').on('shown.bs.modal', function() {
+			initRecruiterSelect2($(this));
 		});
 
 		// Drag & Drop + Cropper.js for Student Photo (Add & Edit modals)
