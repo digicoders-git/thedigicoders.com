@@ -581,6 +581,7 @@ if (!empty($table)) {
 				<div class="row g-2">
 					<div class="col-md-7 mb-3">
 						<label class="form-label">Recruiter / Company <span class="text-danger">*</span></label>
+						<input type="text" class="form-control form-control-sm mb-1 js-recruiter-search" placeholder="Search company..." />
 						<select name="recruiter_id" class="form-select" required>
 							<option value="">-- Select Company --</option>
 							<?php foreach ($rec_list as $rec): ?>

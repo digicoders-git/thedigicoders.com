@@ -267,6 +267,7 @@
 						<div class="row g-2">
 							<div class="col-md-7 mb-3">
 								<label class="form-label">Recruiter / Company <span class="text-danger">*</span></label>
+								<input type="text" class="form-control form-control-sm mb-1 js-recruiter-search" placeholder="Search company..." />
 								<select name="recruiter_id" class="form-select" required>
 									<option value="" selected disabled>-- Select Recruiter / Company --</option>
 									<?php if (!empty($recruiters)): ?>
@@ -349,8 +350,135 @@
 		</div>
 	</div>
 
+	<!-- Crop Photo Modal -->
+	<div class="modal fade" id="cropPhotoModal" tabindex="-1" aria-hidden="true" style="z-index: 10650;">
+		<div class="modal-dialog modal-dialog-centered modal-lg">
+			<div class="modal-content">
+				<div class="modal-header bg-dark text-white">
+					<h5 class="modal-title">Crop Student Photo</h5>
+					<button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+				</div>
+				<div class="modal-body text-center" style="max-height: 70vh; overflow: hidden; background: #0f172a;">
+					<img id="cropPhotoImg" src="" alt="Crop Preview" style="max-width: 100%; max-height: 62vh; display: block; margin: 0 auto;" />
+				</div>
+				<div class="modal-footer">
+					<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+					<button type="button" class="btn btn-primary" id="applyCropBtn">Crop &amp; Use Photo</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.css" />
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.js"></script>
 	<script>
 		$('.dropify').dropify();
+
+		// Live search for Recruiter / Company dropdown (Add & Edit modals)
+		$(document).on('input', '.js-recruiter-search', function() {
+			var q = $(this).val().toLowerCase().trim();
+			var $sel = $(this).siblings('select[name="recruiter_id"]');
+			$sel.find('option').each(function() {
+				var val = $(this).val();
+				if (!val) {
+					$(this).show();
+					return;
+				}
+				var txt = $(this).text().toLowerCase();
+				$(this).toggle(txt.indexOf(q) !== -1);
+			});
+		});
+
+		// Drag & Drop + Cropper.js for Student Photo (Add & Edit modals)
+		(function() {
+			var activeFileInput = null;
+			var cropperInstance = null;
+			var skipNextChange = false;
+
+			function openCropperForFile(file, inputEl) {
+				if (!file || !file.type || file.type.indexOf('image/') !== 0) return;
+				activeFileInput = inputEl;
+				var reader = new FileReader();
+				reader.onload = function(ev) {
+					var img = document.getElementById('cropPhotoImg');
+					img.src = ev.target.result;
+					var cropModal = new bootstrap.Modal(document.getElementById('cropPhotoModal'));
+					cropModal.show();
+				};
+				reader.readAsDataURL(file);
+			}
+
+			$('#cropPhotoModal').on('shown.bs.modal', function() {
+				var img = document.getElementById('cropPhotoImg');
+				if (cropperInstance) {
+					cropperInstance.destroy();
+				}
+				cropperInstance = new Cropper(img, {
+					aspectRatio: 1,
+					viewMode: 1,
+					autoCropArea: 0.9,
+					responsive: true
+				});
+			}).on('hidden.bs.modal', function() {
+				if (cropperInstance) {
+					cropperInstance.destroy();
+					cropperInstance = null;
+				}
+			});
+
+			$(document).on('change', 'input[type="file"].dropify[name="image"], input[type="file"].dropify[name="photo"]', function() {
+				if (skipNextChange) {
+					skipNextChange = false;
+					return;
+				}
+				if (this.files && this.files[0]) {
+					openCropperForFile(this.files[0], this);
+				}
+			});
+
+			$(document).on('dragover', '.dropify-wrapper', function(e) {
+				e.preventDefault();
+				e.stopPropagation();
+				$(this).addClass('touch-fallback');
+			});
+
+			$(document).on('drop', '.dropify-wrapper', function(e) {
+				var dt = e.originalEvent && e.originalEvent.dataTransfer;
+				if (dt && dt.files && dt.files.length > 0) {
+					e.preventDefault();
+					e.stopPropagation();
+					var inputEl = $(this).find('input[type="file"].dropify')[0];
+					if (inputEl && (inputEl.name === 'image' || inputEl.name === 'photo')) {
+						openCropperForFile(dt.files[0], inputEl);
+					}
+				}
+			});
+
+			$('#applyCropBtn').on('click', function() {
+				if (!cropperInstance || !activeFileInput) return;
+				var canvas = cropperInstance.getCroppedCanvas({ width: 500, height: 500 });
+				if (!canvas) return;
+				canvas.toBlob(function(blob) {
+					if (!blob) return;
+					var fileName = 'student_' + Date.now() + '.jpg';
+					var croppedFile = new File([blob], fileName, { type: 'image/jpeg' });
+					var dt = new DataTransfer();
+					dt.items.add(croppedFile);
+					activeFileInput.files = dt.files;
+
+					// Update Dropify preview
+					var $wrapper = $(activeFileInput).closest('.dropify-wrapper');
+					var $preview = $wrapper.find('.dropify-preview');
+					var $render = $preview.find('.dropify-render');
+					$render.html('<img src="' + URL.createObjectURL(croppedFile) + '" />');
+					$preview.show();
+					$wrapper.addClass('has-preview');
+
+					var modalInst = bootstrap.Modal.getInstance(document.getElementById('cropPhotoModal'));
+					if (modalInst) modalInst.hide();
+				}, 'image/jpeg', 0.88);
+			});
+		})();
 
 		function toggleAddPackageAmount() {
 			var mode = $('#add_package_display_mode').val();
