@@ -2293,6 +2293,10 @@ class Home extends MY_Controller
 		$data['description'] = !empty($pages) ? $pages[0]->meta_description : "Best IT Training in " . $data['city_name'];
 		$data['keywords'] = !empty($pages) ? $pages[0]->keywords : "IT Training, Software Training, " . $data['city_name'];
 
+		$this->load->model('BranchActivity_model');
+		$data['lucknow_categories'] = $this->BranchActivity_model->get_categories('lucknow', true);
+		$data['lucknow_activities'] = $this->BranchActivity_model->get_activities('lucknow', true);
+
 		$this->load->view('Home/city_pages', $data);
 	}
 
@@ -2383,6 +2387,9 @@ class Home extends MY_Controller
 		$data['description'] = $page->meta_description;
 		$data['keywords'] = $page->keywords;
 
+		$this->load->model('BranchActivity_model');
+		$data['lucknow_categories'] = $this->BranchActivity_model->get_categories('lucknow', true);
+		$data['lucknow_activities'] = $this->BranchActivity_model->get_activities('lucknow', true);
 
 		$this->load->view('Home/course', $data);
 	}
