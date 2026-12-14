@@ -371,7 +371,7 @@
 	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.css" />
 	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/css/select2.min.css" />
 	<style>
-		#EditModal .modal-dialog {
+		#edit-modal .modal-dialog {
 			max-width: 800px;
 		}
 		.select2-container--default .select2-selection--single {
@@ -408,7 +408,7 @@
 			initRecruiterSelect2($(this));
 		});
 
-		$('#EditModal').on('shown.bs.modal', function() {
+		$('#edit-modal').on('shown.bs.modal', function() {
 			initRecruiterSelect2($(this));
 		});
 
