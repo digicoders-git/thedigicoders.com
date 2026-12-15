@@ -4209,7 +4209,8 @@ class Admin extends MY_Controller
 					} else {
 						$msg = "Validation Error";
 					}
-					echo json_encode(array("status" => "error", "errors" => $errors, "title" => "Validation Error!", "reload" => "false", "redirect" => 'false'));
+					$final_msg = !empty($errors['sequence']) ? $errors['sequence'] : (!empty($msg) ? $msg : 'Validation Error');
+					echo json_encode(array("status" => "error", "msg" => $final_msg, "errors" => $errors, "title" => "Validation Error!", "reload" => "false", "redirect" => 'false'));
 				} else {
 					$upload_status = 'true';
 					$ext = pathinfo($_FILES["image"]["name"], PATHINFO_EXTENSION);
@@ -4267,7 +4268,7 @@ class Admin extends MY_Controller
 					->row();
 
 				if ($check) {
-					echo json_encode(array("status" => "error", "errors" => array("sequence" => "Sequence already exists"), "title" => "Error!", "reload" => "false", "redirect" => 'false'));
+					echo json_encode(array("status" => "error", "msg" => "Sequence already exists", "errors" => array("sequence" => "Sequence already exists"), "title" => "Error!", "reload" => "false", "redirect" => 'false'));
 					exit;
 				}
 
