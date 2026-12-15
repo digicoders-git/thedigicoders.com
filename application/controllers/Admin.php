@@ -373,8 +373,11 @@ class Admin extends MY_Controller
 					$filesize = $config['max_size'];
 					$config['file_name'] = $filename;
 
-					$this->upload->initialize($config);
+					if (!is_dir('./public/uploads/expert/')) {
+						@mkdir('./public/uploads/expert/', 0755, true);
+					}
 					$this->load->library('upload', $config);
+					$this->upload->initialize($config);
 
 					if (!$this->upload->do_upload('image')) {
 						$upload_status = "false";
@@ -525,8 +528,11 @@ class Admin extends MY_Controller
 					$filesize = $config['max_size'];
 					$config['file_name'] = $filename;
 					// image upload code initilization
-					$this->upload->initialize($config);
+					if (!is_dir('./public/uploads/expert/')) {
+						@mkdir('./public/uploads/expert/', 0755, true);
+					}
 					$this->load->library('upload', $config);
+					$this->upload->initialize($config);
 
 					if (!$this->upload->do_upload('image')) {
 						$upload_status = "false";
@@ -632,8 +638,11 @@ class Admin extends MY_Controller
 					$filesize = $config['max_size'];
 					$config['file_name'] = $banner;
 					// image upload code initilization
-					$this->upload->initialize($config);
+					if (!is_dir('./public/uploads/expert/')) {
+						@mkdir('./public/uploads/expert/', 0755, true);
+					}
 					$this->load->library('upload', $config);
+					$this->upload->initialize($config);
 					if (!$this->upload->do_upload('image')) {
 						$upload_banner = "false";
 					} else {
@@ -683,8 +692,11 @@ class Admin extends MY_Controller
 					$config['allowed_types'] = 'jpg|png|jpeg';
 					$config['max_size'] = 100; // In KB
 					$config['file_name'] = $filename;
-					$this->upload->initialize($config);
+					if (!is_dir('./public/uploads/expert/')) {
+						@mkdir('./public/uploads/expert/', 0755, true);
+					}
 					$this->load->library('upload', $config);
+					$this->upload->initialize($config);
 					if (!$this->upload->do_upload('image')) {
 						$upload_status = "false";
 					} else {
@@ -1022,8 +1034,11 @@ class Admin extends MY_Controller
 					$filesize = $config['max_size'];
 					$config['file_name'] = $expert;
 					// image upload code initilization
-					$this->upload->initialize($config);
+					if (!is_dir('./public/uploads/expert/')) {
+						@mkdir('./public/uploads/expert/', 0755, true);
+					}
 					$this->load->library('upload', $config);
+					$this->upload->initialize($config);
 					if (!$this->upload->do_upload('image')) {
 						$upload_banner = "false";
 					} else {
@@ -1074,8 +1089,11 @@ class Admin extends MY_Controller
 					$config['allowed_types'] = 'jpg|png|jpeg';
 					$config['max_size'] = 100; // In KB
 					$config['file_name'] = $filename;
-					$this->upload->initialize($config);
+					if (!is_dir('./public/uploads/expert/')) {
+						@mkdir('./public/uploads/expert/', 0755, true);
+					}
 					$this->load->library('upload', $config);
+					$this->upload->initialize($config);
 					if (!$this->upload->do_upload('image')) {
 						$upload_status = "false";
 					} else {
@@ -2381,8 +2399,11 @@ class Admin extends MY_Controller
 					$filesize = $config['max_size'];
 					$config['file_name'] = $filename;
 					// image upload code initilization
-					$this->upload->initialize($config);
+					if (!is_dir('./public/uploads/expert/')) {
+						@mkdir('./public/uploads/expert/', 0755, true);
+					}
 					$this->load->library('upload', $config);
+					$this->upload->initialize($config);
 					if (!$this->upload->do_upload('image')) {
 						$upload_status = "false";
 					}
@@ -2586,8 +2607,11 @@ class Admin extends MY_Controller
 					$config['max_size'] = 100; // In KB
 					$filesize = $config['max_size'];
 					$config['file_name'] = $filename;
-					$this->upload->initialize($config);
+					if (!is_dir('./public/uploads/expert/')) {
+						@mkdir('./public/uploads/expert/', 0755, true);
+					}
 					$this->load->library('upload', $config);
+					$this->upload->initialize($config);
 					if (!$this->upload->do_upload('image')) {
 						$upload_status = "false";
 					}
@@ -3844,8 +3868,11 @@ class Admin extends MY_Controller
 					$filesize = $config['max_size'];
 					$config['file_name'] = $filename;
 					// image upload code initilization
-					$this->upload->initialize($config);
+					if (!is_dir('./public/uploads/expert/')) {
+						@mkdir('./public/uploads/expert/', 0755, true);
+					}
 					$this->load->library('upload', $config);
+					$this->upload->initialize($config);
 
 					if (!$this->upload->do_upload('image')) {
 						$upload_status = "false";
@@ -3894,8 +3921,11 @@ class Admin extends MY_Controller
 					$filesize = $config['max_size'];
 					$config['file_name'] = $filename;
 					// image upload code initilization
-					$this->upload->initialize($config);
+					if (!is_dir('./public/uploads/expert/')) {
+						@mkdir('./public/uploads/expert/', 0755, true);
+					}
 					$this->load->library('upload', $config);
+					$this->upload->initialize($config);
 
 					if (!$this->upload->do_upload('image')) {
 						$upload_status = "false";
@@ -3969,8 +3999,11 @@ class Admin extends MY_Controller
 					$filesize = $config['max_size'];
 					$config['file_name'] = $filename;
 					// image upload code initilization
-					$this->upload->initialize($config);
+					if (!is_dir('./public/uploads/expert/')) {
+						@mkdir('./public/uploads/expert/', 0755, true);
+					}
 					$this->load->library('upload', $config);
+					$this->upload->initialize($config);
 
 					if (!$this->upload->do_upload('image')) {
 						$upload_status = "false";
@@ -4020,8 +4053,11 @@ class Admin extends MY_Controller
 					$filesize = $config['max_size'];
 					$config['file_name'] = $filename;
 					// image upload code initilization
-					$this->upload->initialize($config);
+					if (!is_dir('./public/uploads/expert/')) {
+						@mkdir('./public/uploads/expert/', 0755, true);
+					}
 					$this->load->library('upload', $config);
+					$this->upload->initialize($config);
 
 					if (!$this->upload->do_upload('image')) {
 						$upload_status = "false";
@@ -4090,8 +4126,11 @@ class Admin extends MY_Controller
 					$filesize = $config['max_size'];
 					$config['file_name'] = $filename;
 					// image upload code initilization
-					$this->upload->initialize($config);
+					if (!is_dir('./public/uploads/expert/')) {
+						@mkdir('./public/uploads/expert/', 0755, true);
+					}
 					$this->load->library('upload', $config);
+					$this->upload->initialize($config);
 
 					if (!$this->upload->do_upload('image')) {
 						$upload_status = "false";
@@ -4209,8 +4248,7 @@ class Admin extends MY_Controller
 					} else {
 						$msg = "Validation Error";
 					}
-					$final_msg = !empty($errors['sequence']) ? $errors['sequence'] : (!empty($msg) ? $msg : 'Validation Error');
-					echo json_encode(array("status" => "error", "msg" => $final_msg, "errors" => $errors, "title" => "Validation Error!", "reload" => "false", "redirect" => 'false'));
+					echo json_encode(array("status" => "error", "errors" => $errors, "title" => "Validation Error!", "reload" => "false", "redirect" => 'false'));
 				} else {
 					$upload_status = 'true';
 					$ext = pathinfo($_FILES["image"]["name"], PATHINFO_EXTENSION);
@@ -4224,8 +4262,11 @@ class Admin extends MY_Controller
 					$config['file_name'] = $filename;
 					$config['overwrite'] = FALSE;
 
-					$this->upload->initialize($config);
+					if (!is_dir('./public/uploads/expert/')) {
+						@mkdir('./public/uploads/expert/', 0755, true);
+					}
 					$this->load->library('upload', $config);
+					$this->upload->initialize($config);
 
 					if (!$this->upload->do_upload('image')) {
 						$upload_status = "false";
@@ -4268,11 +4309,15 @@ class Admin extends MY_Controller
 					->row();
 
 				if ($check) {
-					echo json_encode(array("status" => "error", "msg" => "Sequence already exists", "errors" => array("sequence" => "Sequence already exists"), "title" => "Error!", "reload" => "false", "redirect" => 'false'));
+					echo json_encode(array("status" => "error", "errors" => array("sequence" => "Sequence already exists"), "title" => "Error!", "reload" => "false", "redirect" => 'false'));
 					exit;
 				}
 
 				$userdata = $this->db->get_where('expert', array('id' => $id))->row();
+				if (!$userdata) {
+					echo json_encode(array("status" => "error", "msg" => "Expert record not found.", "title" => "Error!", "reload" => "false", "redirect" => 'false'));
+					exit;
+				}
 				$old_img = $userdata->image;
 				$upload_status = 'true';
 				$filename = $old_img;
@@ -4290,8 +4335,11 @@ class Admin extends MY_Controller
 					$config['file_name'] = $filename;
 					$config['overwrite'] = FALSE;
 
-					$this->upload->initialize($config);
+					if (!is_dir('./public/uploads/expert/')) {
+						@mkdir('./public/uploads/expert/', 0755, true);
+					}
 					$this->load->library('upload', $config);
+					$this->upload->initialize($config);
 
 					if (!$this->upload->do_upload('image')) {
 						$upload_status = "false";
@@ -4358,8 +4406,11 @@ class Admin extends MY_Controller
 					$filesize = $config['max_size'];
 					$config['file_name'] = $filename;
 					$config['overwrite'] = FALSE;
-					$this->upload->initialize($config);
+					if (!is_dir('./public/uploads/expert/')) {
+						@mkdir('./public/uploads/expert/', 0755, true);
+					}
 					$this->load->library('upload', $config);
+					$this->upload->initialize($config);
 
 					if (!$this->upload->do_upload('image')) {
 						$upload_status = "false";
@@ -4793,8 +4844,11 @@ class Admin extends MY_Controller
 					$filesize = $config['max_size'];
 					$config['file_name'] = $filename;
 					// image upload code initilization
-					$this->upload->initialize($config);
+					if (!is_dir('./public/uploads/expert/')) {
+						@mkdir('./public/uploads/expert/', 0755, true);
+					}
 					$this->load->library('upload', $config);
+					$this->upload->initialize($config);
 
 					if (!$this->upload->do_upload('image')) {
 						$upload_status = "false";
@@ -4928,8 +4982,11 @@ class Admin extends MY_Controller
 					$filesize = $config['max_size'];
 					$config['file_name'] = $filename;
 					// image upload code initilization
-					$this->upload->initialize($config);
+					if (!is_dir('./public/uploads/expert/')) {
+						@mkdir('./public/uploads/expert/', 0755, true);
+					}
 					$this->load->library('upload', $config);
+					$this->upload->initialize($config);
 
 					if (!$this->upload->do_upload('image')) {
 						$upload_status = "false";
@@ -5306,8 +5363,11 @@ class Admin extends MY_Controller
 					$filesize = $config['max_size'];
 					$config['file_name'] = $filename;
 					// image upload code initilization
-					$this->upload->initialize($config);
+					if (!is_dir('./public/uploads/expert/')) {
+						@mkdir('./public/uploads/expert/', 0755, true);
+					}
 					$this->load->library('upload', $config);
+					$this->upload->initialize($config);
 
 					if (!$this->upload->do_upload('image')) {
 						$upload_status = "false";
@@ -5417,8 +5477,11 @@ class Admin extends MY_Controller
 					$filesize = $config['max_size'];
 					$config['file_name'] = $filename;
 					// image upload code initilization
-					$this->upload->initialize($config);
+					if (!is_dir('./public/uploads/expert/')) {
+						@mkdir('./public/uploads/expert/', 0755, true);
+					}
 					$this->load->library('upload', $config);
+					$this->upload->initialize($config);
 
 					if (!$this->upload->do_upload('image')) {
 						$upload_status = "false";
@@ -5530,8 +5593,11 @@ class Admin extends MY_Controller
 					$filesize = $config['max_size'];
 					$config['file_name'] = $filename;
 					// image upload code initilization
-					$this->upload->initialize($config);
+					if (!is_dir('./public/uploads/expert/')) {
+						@mkdir('./public/uploads/expert/', 0755, true);
+					}
 					$this->load->library('upload', $config);
+					$this->upload->initialize($config);
 
 					if (!$this->upload->do_upload('image')) {
 						$upload_status = "false";
@@ -5699,8 +5765,11 @@ class Admin extends MY_Controller
 					$filesize = $config['max_size'];
 					$config['file_name'] = $filename;
 					// image upload code initilization
-					$this->upload->initialize($config);
+					if (!is_dir('./public/uploads/expert/')) {
+						@mkdir('./public/uploads/expert/', 0755, true);
+					}
 					$this->load->library('upload', $config);
+					$this->upload->initialize($config);
 
 					if (!$this->upload->do_upload('image')) {
 						$upload_status = "false";
@@ -6019,8 +6088,11 @@ class Admin extends MY_Controller
 					$filesize = $config['max_size'];
 					$config['file_name'] = $filename;
 
-					$this->upload->initialize($config);
+					if (!is_dir('./public/uploads/expert/')) {
+						@mkdir('./public/uploads/expert/', 0755, true);
+					}
 					$this->load->library('upload', $config);
+					$this->upload->initialize($config);
 
 					if (!$this->upload->do_upload('image')) {
 						$upload_status = "false";
@@ -6140,8 +6212,11 @@ class Admin extends MY_Controller
 					$filesize = $config['max_size'];
 					$config['file_name'] = $filename;
 					// image upload code initilization
-					$this->upload->initialize($config);
+					if (!is_dir('./public/uploads/expert/')) {
+						@mkdir('./public/uploads/expert/', 0755, true);
+					}
 					$this->load->library('upload', $config);
+					$this->upload->initialize($config);
 
 					if (!$this->upload->do_upload('image')) {
 						$upload_status = "false";
@@ -6335,8 +6410,11 @@ class Admin extends MY_Controller
 					$filesize = $config['max_size'];
 					$config['file_name'] = $filename;
 					// image upload code initilization
-					$this->upload->initialize($config);
+					if (!is_dir('./public/uploads/expert/')) {
+						@mkdir('./public/uploads/expert/', 0755, true);
+					}
 					$this->load->library('upload', $config);
+					$this->upload->initialize($config);
 					if (!$this->upload->do_upload('image')) {
 						$upload_status = "false";
 					}
@@ -6431,8 +6509,11 @@ class Admin extends MY_Controller
 					$filesize = $config['max_size'];
 					$config['file_name'] = $filename;
 					// image upload code initilization
-					$this->upload->initialize($config);
+					if (!is_dir('./public/uploads/expert/')) {
+						@mkdir('./public/uploads/expert/', 0755, true);
+					}
 					$this->load->library('upload', $config);
+					$this->upload->initialize($config);
 
 					if (!$this->upload->do_upload('image')) {
 						$upload_status = "false";
@@ -6537,8 +6618,11 @@ class Admin extends MY_Controller
 					$filesize = $config['max_size'];
 					$config['file_name'] = $filename;
 					// image upload code initilization
-					$this->upload->initialize($config);
+					if (!is_dir('./public/uploads/expert/')) {
+						@mkdir('./public/uploads/expert/', 0755, true);
+					}
 					$this->load->library('upload', $config);
+					$this->upload->initialize($config);
 
 
 					if (!$this->upload->do_upload('image')) {
@@ -6658,8 +6742,11 @@ class Admin extends MY_Controller
 					$filesize = $config['max_size'];
 					$config['file_name'] = $filename;
 					// image upload code initilization
-					$this->upload->initialize($config);
+					if (!is_dir('./public/uploads/expert/')) {
+						@mkdir('./public/uploads/expert/', 0755, true);
+					}
 					$this->load->library('upload', $config);
+					$this->upload->initialize($config);
 
 
 					if (!$this->upload->do_upload('image')) {
@@ -6835,8 +6922,11 @@ class Admin extends MY_Controller
 					$config['file_name'] = $filename;
 					$this->upload->initialize($config);
 					// image upload code initilization
-					$this->upload->initialize($config);
+					if (!is_dir('./public/uploads/expert/')) {
+						@mkdir('./public/uploads/expert/', 0755, true);
+					}
 					$this->load->library('upload', $config);
+					$this->upload->initialize($config);
 
 					if (!$this->upload->do_upload('image')) {
 						$upload_status = "false";
