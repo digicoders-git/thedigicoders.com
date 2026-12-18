@@ -420,18 +420,9 @@
 					<?php endforeach; ?>
 				</div>
 
-				<!-- Footer Summary + Pagination -->
-				<div class="pl-footer-bar">
-					<div class="pl-total-pill">
-						<i class="fa fa-users" aria-hidden="true"></i>
-						<?php if ($selected_year !== 'all'): ?>
-							<span>Placements in <?= htmlspecialchars($selected_year, ENT_QUOTES, 'UTF-8') ?>: <span class="pl-count-accent"><?= (int) $total_records ?></span></span>
-						<?php else: ?>
-							<span>Total Placed Students: <span class="pl-count-accent"><?= (int) $stats['total_placed'] ?>+</span></span>
-						<?php endif; ?>
-					</div>
-
-					<?php if ($total_pages > 1): ?>
+				<!-- Footer Pagination -->
+				<?php if ($total_pages > 1): ?>
+				<div class="pl-footer-bar justify-content-center">
 						<nav class="pl-pagination" aria-label="Placements pagination">
 							<a href="<?= $build_filter_url($selected_year, $selected_sort, max(1, $current_page - 1)) ?>"
 								class="pl-page-btn <?= ($current_page <= 1) ? 'disabled' : '' ?>" aria-label="Previous page">

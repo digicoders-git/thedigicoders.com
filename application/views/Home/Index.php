@@ -1787,7 +1787,7 @@
                         <i class="fa-solid fa-chalkboard-teacher"></i>
                     </div>
                     <h3>Faculty Training</h3>
-                    <p>Upgradation programs for teachers and faculty of engineering colleges on latest tech trends.
+                    <p>Upgradation programs for teachers and faculty of engineering colleges on the latest tech trends.
                     </p>
                     <a href="<?= base_url() ?>home/facultytraining" class="stretched-link">View more <i
                             class="fa fa-arrow-right"></i></a>
@@ -2194,7 +2194,7 @@
                         style="color: var(--blue); font-weight: 700; letter-spacing: 2px; text-transform: uppercase; font-size: 13px; background: rgba(0,109,171,0.08); padding: 8px 15px;display: inline-block;">Knowledge
                         Base</span>
                     <h2 class="mt-2" style="font-size: 28px; font-weight: 700; color: #0f172a; letter-spacing: -1px;">
-                        General FAQ's</h2>
+                        General FAQs</h2>
                     <div
                         style="width: 80px; height: 5px; background: var(--orange); margin: 15px auto; border-radius: 10px;">
                     </div>

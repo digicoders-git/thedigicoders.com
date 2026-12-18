@@ -359,7 +359,7 @@
             <div class="highlight-card">
                 <i class="fa-solid fa-user-tie"></i>
                 <h3>Expert Mentorship</h3>
-                <p>Learn directly from industry veterans who have shaped the careers of over 25,000+ students.</p>
+                <p>Learn directly from industry veterans who have shaped the careers of over 25,000 students.</p>
             </div>
             <div class="highlight-card">
                 <i class="fa-solid fa-award"></i>

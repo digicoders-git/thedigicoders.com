@@ -919,7 +919,7 @@
                     <div class="crs-card">
                         <div class="crs-icon-box"><i class="fas fa-desktop"></i></div>
                         <h4>Modern Computer Labs</h4>
-                        <p>Updated high-performance workstations and guided lab workstations for every student.</p>
+                        <p>Updated high-performance computers and guided lab sessions for every student.</p>
                     </div>
                     <div class="crs-card">
                         <div class="crs-icon-box green"><i class="fas fa-wifi"></i></div>
