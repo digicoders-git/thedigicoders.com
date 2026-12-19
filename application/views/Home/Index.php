@@ -1299,10 +1299,6 @@
             transition: 0.4s;
         }
 
-
-
-
-
         .tech-icon-box {
             width: 70px;
             height: 70px;
@@ -1312,8 +1308,6 @@
             transition: all 0.4s;
             flex-shrink: 0;
         }
-
-
 
         .tech-icon-box img {
             width: 100%;

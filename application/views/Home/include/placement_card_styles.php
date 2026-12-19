@@ -244,26 +244,28 @@ define('DG_PL_CARD_STYLES_LOADED', true);
 
 	.pl-company-logo-box {
 		width: auto;
-		max-width: 86px;
-		height: 38px;
+		min-width: 64px;
+		max-width: 115px;
+		height: 42px;
 		background: #ffffff;
 		border: 1px solid #e2e8f0;
 		border-radius: 6px;
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		padding: 3px 7px;
+		padding: 4px 8px;
 		flex-shrink: 0;
+		overflow: hidden;
 		box-shadow: 0 2px 6px rgba(11, 37, 69, 0.04);
 	}
 
 	.pl-company-logo-box img {
-		max-width: 92px !important;
-		max-height: 36px !important;
+		max-width: 100% !important;
+		max-height: 34px !important;
 		width: auto !important;
 		height: auto !important;
 		object-fit: contain !important;
-		object-position: left center;
+		object-position: center;
 		background: transparent !important;
 		display: block;
 	}
