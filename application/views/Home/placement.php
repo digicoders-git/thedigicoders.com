@@ -116,9 +116,10 @@
 			padding: 2px 4px 2px 11px;
 			box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
 			min-width: 210px;
-			max-width: 340px;
+			max-width: 315px;
 			flex: 1 1 250px;
 			height: 36px;
+			margin-left: auto;
 		}
 
 		.pl-search-form:focus-within {
@@ -401,30 +402,34 @@
 			}
 
 			.pl-toolbar-left {
-				width: 100%;
-			}
-
-			.pl-search-form {
-				width: 100%;
-				max-width: 100%;
-				flex: 1 1 100%;
-			}
-
-			.pl-year-filters {
-				width: auto;
-				overflow-x: visible;
-				flex-wrap: wrap;
+				display: contents;
 			}
 
 			.pl-filter-pill {
-				flex-shrink: 0;
-				padding: 6px 11px;
+				order: 1;
+				flex: 1 1 calc(50% - 5px);
+				justify-content: center;
+				padding: 6px 10px;
 				font-size: 12.5px;
 			}
 
-			.pl-year-wrap,
+			.pl-year-wrap {
+				order: 2;
+				width: calc(50% - 5px);
+			}
+
 			.pl-sort-wrap {
+				order: 3;
+				width: calc(50% - 5px);
+				margin-left: 0;
+			}
+
+			.pl-search-form {
+				order: 4;
 				width: 100%;
+				max-width: 100%;
+				flex: 1 1 100%;
+				margin-left: 0;
 			}
 
 			.pl-year-select,
@@ -432,6 +437,7 @@
 			.pl-sort-select,
 			.bootstrap-select.pl-sort-select {
 				width: 100% !important;
+				min-width: 0 !important;
 			}
 
 			.page-banner {
