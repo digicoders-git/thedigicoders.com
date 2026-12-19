@@ -39,16 +39,17 @@
 
 		/* Standard Site Hero Banner matching Contact/About/HiringPartners */
 		.page-banner {
-			height: 300px;
-			display: flex;
-			align-items: center;
+			height: 280px !important;
+			display: flex !important;
+			align-items: center !important;
+			justify-content: center !important;
 			position: relative;
 			background-size: cover;
 			background-position: center;
 			overflow: hidden;
 			border-radius: 0;
 			margin-bottom: 0;
-			padding-bottom: 0;
+			padding: 20px 16px !important;
 		}
 
 		.page-banner::before {
@@ -69,6 +70,10 @@
 		.page-banner-entry {
 			position: relative;
 			z-index: 2;
+			margin: 0 !important;
+			padding: 0 !important;
+			display: block !important;
+			width: 100% !important;
 		}
 
 		.page-banner h1 {
@@ -610,13 +615,27 @@
 				<div class="pl-empty-box">
 					<i class="fa fa-graduation-cap" aria-hidden="true"></i>
 					<h3 style="font-weight: 700; color: var(--pl-navy);">
-						<?= ($selected_year !== 'all') ? 'No Placements Found for ' . htmlspecialchars($selected_year, ENT_QUOTES, 'UTF-8') : 'Placement Records Coming Soon' ?>
+						<?php if ($search_query !== ''): ?>
+							No Placements Found for "<?= htmlspecialchars($search_query, ENT_QUOTES, 'UTF-8') ?>"
+						<?php elseif ($selected_year === 'top'): ?>
+							No Top Placements Found
+						<?php elseif ($selected_year !== 'all'): ?>
+							No Placements Found for <?= htmlspecialchars($selected_year, ENT_QUOTES, 'UTF-8') ?>
+						<?php else: ?>
+							Placement Records Coming Soon
+						<?php endif; ?>
 					</h3>
 					<p class="text-muted mb-4">
-						<?= ($selected_year !== 'all') ? 'No active student placement records match the selected year filter.' : 'We are updating our latest student placement showcase. Check back soon or explore our hiring partners.' ?>
+						<?php if ($search_query !== ''): ?>
+							No active student placement records matched your search. Try searching by another name, college, role, company, year, or package.
+						<?php elseif ($selected_year !== 'all'): ?>
+							No active student placement records match the selected filter.
+						<?php else: ?>
+							We are updating our latest student placement showcase. Check back soon or explore our hiring partners.
+						<?php endif; ?>
 					</p>
-					<?php if ($selected_year !== 'all'): ?>
-						<a href="<?= $build_filter_url('all', $selected_sort, 1) ?>" class="pl-filter-pill active-all">
+					<?php if ($search_query !== '' || $selected_year !== 'all'): ?>
+						<a href="<?= base_url('placement') ?>" class="pl-filter-pill active-all">
 							<i class="fa fa-refresh" aria-hidden="true"></i> View All Placements
 						</a>
 					<?php endif; ?>
