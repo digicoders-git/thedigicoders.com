@@ -1224,12 +1224,15 @@ class Home extends MY_Controller
 		$page = max(1, (int) $this->input->get('page'));
 		$per_page = 12;
 
-		$selected_year = (is_numeric($year_param) && (int) $year_param > 0) ? (int) $year_param : null;
-		$selected_sort = in_array($sort_param, array('latest', 'oldest', 'custom'), true) ? $sort_param : 'latest';
+		$is_top_filter = ($year_param === 'top');
+		$selected_year = (!$is_top_filter && is_numeric($year_param) && (int) $year_param > 0) ? (int) $year_param : null;
+		$default_sort = $is_top_filter ? 'package_desc' : 'latest';
+		$selected_sort = in_array($sort_param, array('latest', 'oldest', 'custom', 'package_desc'), true) ? $sort_param : $default_sort;
 
 		$filters = array(
 			'active_only' => true,
 			'year'        => $selected_year,
+			'top_only'    => $is_top_filter,
 			'sort'        => $selected_sort,
 		);
 
@@ -1243,7 +1246,7 @@ class Home extends MY_Controller
 		$data['placements'] = $this->Placement_model->get_placements($filters, $per_page, $offset);
 		$data['years'] = $this->Placement_model->get_active_years();
 		$data['stats'] = $this->Placement_model->get_stats();
-		$data['selected_year'] = $selected_year ? (string) $selected_year : 'all';
+		$data['selected_year'] = $is_top_filter ? 'top' : ($selected_year ? (string) $selected_year : 'all');
 		$data['selected_sort'] = $selected_sort;
 		$data['current_page'] = $page;
 		$data['total_pages'] = $total_pages;

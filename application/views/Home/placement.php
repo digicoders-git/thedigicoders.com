@@ -144,6 +144,13 @@
 			box-shadow: 0 4px 12px rgba(0, 109, 171, 0.25);
 		}
 
+		.pl-filter-pill.active-top {
+			background: linear-gradient(135deg, #006DAB, #0B2545);
+			color: #fff !important;
+			border-color: transparent;
+			box-shadow: 0 4px 12px rgba(0, 109, 171, 0.28);
+		}
+
 		.pl-sort-wrap {
 			display: inline-flex;
 			align-items: center;
@@ -386,14 +393,19 @@
 		<div class="container">
 			<!-- Year Filter & Sorting Toolbar -->
 			<div class="pl-toolbar">
+				<?php $non_top_sort = ($selected_year === 'top') ? 'latest' : $selected_sort; ?>
 				<div class="pl-year-filters" role="navigation" aria-label="Filter placements by year">
-					<a href="<?= $build_filter_url('all', $selected_sort, 1) ?>"
+					<a href="<?= $build_filter_url('all', $non_top_sort, 1) ?>"
 						class="pl-filter-pill <?= ($selected_year === 'all') ? 'active-all' : '' ?>">
 						<i class="fa fa-th-large" aria-hidden="true"></i> All Placements
 					</a>
+					<a href="<?= $build_filter_url('top', 'package_desc', 1) ?>"
+						class="pl-filter-pill <?= ($selected_year === 'top') ? 'active-top' : '' ?>">
+						<i class="fa fa-trophy" aria-hidden="true"></i> Top Placements
+					</a>
 					<?php if (!empty($years)): ?>
 						<?php foreach ($years as $y): ?>
-							<a href="<?= $build_filter_url((string) $y, $selected_sort, 1) ?>"
+							<a href="<?= $build_filter_url((string) $y, $non_top_sort, 1) ?>"
 								class="pl-filter-pill <?= ((string) $selected_year === (string) $y) ? 'active-year' : '' ?>">
 								<i class="fa fa-calendar" aria-hidden="true"></i> <?= (int) $y ?>
 							</a>
@@ -406,6 +418,7 @@
 						<input type="hidden" name="year" value="<?= htmlspecialchars($selected_year, ENT_QUOTES, 'UTF-8') ?>" />
 					<?php endif; ?>
 					<select name="sort" class="pl-sort-select" aria-label="Sort placements" onchange="this.form.submit()">
+						<option value="package_desc" <?= ($selected_sort === 'package_desc') ? 'selected' : '' ?>>Highest Package First</option>
 						<option value="latest" <?= ($selected_sort === 'latest') ? 'selected' : '' ?>>Latest Year First</option>
 						<option value="oldest" <?= ($selected_sort === 'oldest') ? 'selected' : '' ?>>Oldest Year First</option>
 					</select>

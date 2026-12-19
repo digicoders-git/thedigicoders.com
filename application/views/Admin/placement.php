@@ -88,12 +88,13 @@
 						<div class="col-md-2 col-sm-4">
 							<select name="featured" class="form-select form-select-sm">
 								<option value="">All Placements</option>
+								<option value="top" <?= !empty($filters['top_only']) ? 'selected' : '' ?>>Top Placements Tab Only</option>
 								<option value="1" <?= !empty($filters['featured_only']) ? 'selected' : '' ?>>Top 10 Featured Only</option>
 							</select>
 						</div>
 						<div class="col-md-2 col-sm-4 d-flex gap-1">
 							<button type="submit" class="btn btn-sm btn-dark flex-fill"><i class="bi bi-funnel"></i> Filter</button>
-							<?php if (!empty($filters['search']) || !empty($filters['recruiter_id']) || !empty($filters['year']) || !empty($filters['status']) || !empty($filters['featured_only'])): ?>
+							<?php if (!empty($filters['search']) || !empty($filters['recruiter_id']) || !empty($filters['year']) || !empty($filters['status']) || !empty($filters['featured_only']) || !empty($filters['top_only'])): ?>
 								<a href="<?= base_url('Admin/placement') ?>" class="btn btn-sm btn-outline-secondary">Reset</a>
 							<?php endif; ?>
 						</div>
@@ -158,6 +159,9 @@
 										</td>
 										<td class="fw-semibold">
 											<?= htmlspecialchars((string) $s_name, ENT_QUOTES, 'UTF-8') ?>
+											<?php if (!empty($data->is_top_placement)): ?>
+												<span class="badge bg-primary ms-1" style="font-size:10px;">Top</span>
+											<?php endif; ?>
 											<?php if (empty($data->student_name) && !empty($data->title)): ?>
 												<small class="d-block text-muted"><?= htmlspecialchars((string) $data->title, ENT_QUOTES, 'UTF-8') ?></small>
 											<?php endif; ?>
@@ -303,19 +307,26 @@
 						</div>
 
 						<div class="row g-2">
-							<div class="col-md-4 mb-3">
+							<div class="col-md-3 mb-3">
 								<label class="form-label">Status</label>
 								<select name="status" class="form-select">
 									<option value="true" selected>Active</option>
 									<option value="false">Inactive</option>
 								</select>
 							</div>
-							<div class="col-md-4 mb-3">
-								<label class="form-label">Display Priority <small class="text-muted">(Higher shows first)</small></label>
+							<div class="col-md-3 mb-3">
+								<label class="form-label">Top Placement</label>
+								<select name="is_top_placement" class="form-select">
+									<option value="0" selected>No</option>
+									<option value="1">Yes (Top Tab)</option>
+								</select>
+							</div>
+							<div class="col-md-3 mb-3">
+								<label class="form-label">Display Priority <small class="text-muted">(Higher first)</small></label>
 								<input type="number" name="display_order" class="form-control" value="0" />
 							</div>
-							<div class="col-md-4 mb-3">
-								<label class="form-label">Top 10 Featured Order <small class="text-muted">(1-10)</small></label>
+							<div class="col-md-3 mb-3">
+								<label class="form-label">Top 10 Featured <small class="text-muted">(1-10)</small></label>
 								<div class="input-group">
 									<div class="input-group-text">
 										<input class="form-check-input mt-0" type="checkbox" name="is_featured" value="1" aria-label="Feature in Top 10" title="Feature in Top 10" />

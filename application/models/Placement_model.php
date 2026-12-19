@@ -94,6 +94,10 @@ class Placement_model extends CI_Model
 			$this->db->where('p.is_featured', 1);
 		}
 
+		if (!empty($filters['top_only'])) {
+			$this->db->where('p.is_top_placement', 1);
+		}
+
 		if (!empty($filters['search'])) {
 			$term = trim((string) $filters['search']);
 			$this->db->group_start();
@@ -116,7 +120,14 @@ class Placement_model extends CI_Model
 		$this->_apply_placement_filters($filters);
 
 		$sort = isset($filters['sort']) ? $filters['sort'] : 'latest';
-		if ($sort === 'oldest') {
+		if ($sort === 'package_desc') {
+			$this->db->order_by("(p.package_display_mode = 'actual_package' AND p.package_amount IS NOT NULL AND TRIM(p.package_amount) != '') DESC", '', FALSE);
+			$this->db->order_by("CAST(REPLACE(REPLACE(UPPER(TRIM(COALESCE(p.package_amount, '0'))), 'LPA', ''), ' ', '') AS DECIMAL(10,2)) DESC", '', FALSE);
+			$this->db->order_by('(p.placement_year IS NULL) ASC', '', FALSE);
+			$this->db->order_by('p.placement_year', 'DESC');
+			$this->db->order_by('p.display_order', 'DESC');
+			$this->db->order_by('p.id', 'DESC');
+		} elseif ($sort === 'oldest') {
 			$this->db->order_by('(p.placement_year IS NULL) ASC', '', FALSE);
 			$this->db->order_by('p.placement_year', 'ASC');
 			$this->db->order_by('p.display_order', 'ASC');

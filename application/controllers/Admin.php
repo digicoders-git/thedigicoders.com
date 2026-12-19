@@ -2809,6 +2809,7 @@ class Admin extends MY_Controller
 			$display_order = (int) $this->input->post('display_order');
 			$is_featured = ($this->input->post('is_featured') === '1' || $this->input->post('is_featured') === 'on') ? 1 : 0;
 			$featured_order = max(0, (int) $this->input->post('featured_order'));
+			$is_top_placement = ($this->input->post('is_top_placement') === '1' || $this->input->post('is_top_placement') === 'on') ? 1 : 0;
 
 			if ($is_featured === 1 && $status === 'true' && $this->Placement_model->count_featured_placements() >= 10) {
 				echo json_encode(array("status" => "error", "msg" => "Maximum 10 active placements can be featured at once. Unfeature an existing one first.", "title" => "Featured Limit Reached", "reload" => "false", "redirect" => 'false'));
@@ -2876,6 +2877,7 @@ class Admin extends MY_Controller
 				"display_order"        => $display_order,
 				"is_featured"          => $is_featured,
 				"featured_order"       => $featured_order,
+				"is_top_placement"     => $is_top_placement,
 				"banner"               => 'placement',
 				"status"               => $status,
 				"alt_text"             => $alt_text,
@@ -2915,6 +2917,7 @@ class Admin extends MY_Controller
 			$display_order = (int) $this->input->post('display_order');
 			$is_featured = ($this->input->post('is_featured') === '1' || $this->input->post('is_featured') === 'on') ? 1 : 0;
 			$featured_order = max(0, (int) $this->input->post('featured_order'));
+			$is_top_placement = ($this->input->post('is_top_placement') === '1' || $this->input->post('is_top_placement') === 'on') ? 1 : 0;
 
 			if ($is_featured === 1 && $status === 'true' && $this->Placement_model->count_featured_placements($id) >= 10) {
 				$err = "Maximum 10 active placements can be featured at once. Unfeature an existing one first.";
@@ -3020,6 +3023,7 @@ class Admin extends MY_Controller
 				"display_order"        => $display_order,
 				"is_featured"          => $is_featured,
 				"featured_order"       => $featured_order,
+				"is_top_placement"     => $is_top_placement,
 				"banner"               => 'placement',
 				"status"               => $status,
 				"alt_text"             => $alt_text,
@@ -3056,6 +3060,7 @@ class Admin extends MY_Controller
 			'year'          => trim((string) $this->input->get('year', TRUE)),
 			'status'        => trim((string) $this->input->get('status', TRUE)),
 			'featured_only' => ($this->input->get('featured', TRUE) === '1'),
+			'top_only'      => ($this->input->get('featured', TRUE) === 'top'),
 			'sort'          => 'custom',
 		);
 

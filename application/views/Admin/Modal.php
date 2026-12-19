@@ -638,20 +638,27 @@ if (!empty($table)) {
 				</div>
 
 				<div class="row g-2">
-					<div class="col-md-4 mb-3">
+					<div class="col-md-3 mb-3">
 						<label class="form-label">Status</label>
 						<select name="status" class="form-select">
 							<option value="true" <?= ($userdata->status === 'true') ? 'selected' : '' ?>>Active</option>
 							<option value="false" <?= ($userdata->status === 'false') ? 'selected' : '' ?>>Inactive</option>
 						</select>
 					</div>
-					<div class="col-md-4 mb-3">
+					<div class="col-md-3 mb-3">
+						<label class="form-label">Top Placement</label>
+						<select name="is_top_placement" class="form-select">
+							<option value="0" <?= empty($userdata->is_top_placement) ? 'selected' : '' ?>>No</option>
+							<option value="1" <?= !empty($userdata->is_top_placement) ? 'selected' : '' ?>>Yes (Top Tab)</option>
+						</select>
+					</div>
+					<div class="col-md-3 mb-3">
 						<label class="form-label">Display Priority <small class="text-muted">(Higher = top)</small></label>
 						<input type="number" name="display_order" class="form-control"
 							value="<?= (int) ($userdata->display_order ?? 0) ?>" />
 					</div>
-					<div class="col-md-4 mb-3">
-						<label class="form-label">Top 10 Featured <small class="text-muted">(Order 1-10)</small></label>
+					<div class="col-md-3 mb-3">
+						<label class="form-label">Top 10 Featured <small class="text-muted">(1-10)</small></label>
 						<div class="input-group">
 							<div class="input-group-text">
 								<input class="form-check-input mt-0" type="checkbox" name="is_featured" value="1"
