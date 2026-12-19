@@ -87,23 +87,22 @@
 			letter-spacing: 0.3px;
 		}
 
-		/* Filter & Sort Toolbar */
+		/* Filter & Sort Toolbar (2-Row Responsive Layout) */
 		.pl-toolbar {
 			display: flex;
-			align-items: center;
-			justify-content: space-between;
+			flex-direction: column;
 			gap: 14px;
-			flex-wrap: wrap;
 			margin-top: 32px;
 			margin-bottom: 24px;
 		}
 
-		.pl-left-controls {
+		.pl-toolbar-row2 {
 			display: flex;
 			align-items: center;
-			flex-wrap: wrap;
+			justify-content: space-between;
 			gap: 12px;
-			flex: 1 1 auto;
+			flex-wrap: wrap;
+			width: 100%;
 		}
 
 		.pl-search-form {
@@ -112,11 +111,11 @@
 			background: rgba(255, 255, 255, 0.92);
 			border: 1px solid rgba(203, 213, 225, 0.85);
 			border-radius: 8px;
-			padding: 2px 4px 2px 10px;
+			padding: 2px 4px 2px 12px;
 			box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
-			min-width: 245px;
-			max-width: 310px;
-			flex: 0 1 290px;
+			min-width: 240px;
+			max-width: 390px;
+			flex: 0 1 390px;
 		}
 
 		.pl-search-form:focus-within {
@@ -468,9 +467,29 @@
 		</div>
 
 		<div class="container">
-			<!-- Search, Year Filter & Sorting Toolbar -->
+			<!-- Year Filter, Search & Sorting Toolbar -->
 			<div class="pl-toolbar">
-				<div class="pl-left-controls">
+				<?php $non_top_sort = ($selected_year === 'top') ? 'latest' : $selected_sort; ?>
+				<div class="pl-year-filters" role="navigation" aria-label="Filter placements by year">
+					<a href="<?= $build_filter_url('all', $non_top_sort, 1) ?>"
+						class="pl-filter-pill <?= ($selected_year === 'all') ? 'active-all' : '' ?>">
+						<i class="fa fa-th-large" aria-hidden="true"></i> All Placements
+					</a>
+					<a href="<?= $build_filter_url('top', 'package_desc', 1) ?>"
+						class="pl-filter-pill <?= ($selected_year === 'top') ? 'active-top' : '' ?>">
+						<i class="fa fa-trophy" aria-hidden="true"></i> Top Placements
+					</a>
+					<?php if (!empty($years)): ?>
+						<?php foreach ($years as $y): ?>
+							<a href="<?= $build_filter_url((string) $y, $non_top_sort, 1) ?>"
+								class="pl-filter-pill <?= ((string) $selected_year === (string) $y) ? 'active-year' : '' ?>">
+								<i class="fa fa-calendar" aria-hidden="true"></i> <?= (int) $y ?>
+							</a>
+						<?php endforeach; ?>
+					<?php endif; ?>
+				</div>
+
+				<div class="pl-toolbar-row2">
 					<form method="GET" action="<?= base_url('placement') ?>" class="pl-search-form" role="search">
 						<?php if ($selected_year !== 'all'): ?>
 							<input type="hidden" name="year" value="<?= htmlspecialchars($selected_year, ENT_QUOTES, 'UTF-8') ?>" />
@@ -489,40 +508,20 @@
 						<button type="submit" class="pl-search-btn" title="Search"><i class="fa fa-search" aria-hidden="true"></i></button>
 					</form>
 
-					<?php $non_top_sort = ($selected_year === 'top') ? 'latest' : $selected_sort; ?>
-					<div class="pl-year-filters" role="navigation" aria-label="Filter placements by year">
-						<a href="<?= $build_filter_url('all', $non_top_sort, 1) ?>"
-							class="pl-filter-pill <?= ($selected_year === 'all') ? 'active-all' : '' ?>">
-							<i class="fa fa-th-large" aria-hidden="true"></i> All Placements
-						</a>
-						<a href="<?= $build_filter_url('top', 'package_desc', 1) ?>"
-							class="pl-filter-pill <?= ($selected_year === 'top') ? 'active-top' : '' ?>">
-							<i class="fa fa-trophy" aria-hidden="true"></i> Top Placements
-						</a>
-						<?php if (!empty($years)): ?>
-							<?php foreach ($years as $y): ?>
-								<a href="<?= $build_filter_url((string) $y, $non_top_sort, 1) ?>"
-									class="pl-filter-pill <?= ((string) $selected_year === (string) $y) ? 'active-year' : '' ?>">
-									<i class="fa fa-calendar" aria-hidden="true"></i> <?= (int) $y ?>
-								</a>
-							<?php endforeach; ?>
+					<form method="GET" action="<?= base_url('placement') ?>" class="pl-sort-wrap">
+						<?php if ($selected_year !== 'all'): ?>
+							<input type="hidden" name="year" value="<?= htmlspecialchars($selected_year, ENT_QUOTES, 'UTF-8') ?>" />
 						<?php endif; ?>
-					</div>
+						<?php if ($search_query !== ''): ?>
+							<input type="hidden" name="search" value="<?= htmlspecialchars($search_query, ENT_QUOTES, 'UTF-8') ?>" />
+						<?php endif; ?>
+						<select name="sort" class="pl-sort-select" aria-label="Sort placements" onchange="this.form.submit()">
+							<option value="package_desc" <?= ($selected_sort === 'package_desc') ? 'selected' : '' ?>>Highest Package First</option>
+							<option value="latest" <?= ($selected_sort === 'latest') ? 'selected' : '' ?>>Latest Year First</option>
+							<option value="oldest" <?= ($selected_sort === 'oldest') ? 'selected' : '' ?>>Oldest Year First</option>
+						</select>
+					</form>
 				</div>
-
-				<form method="GET" action="<?= base_url('placement') ?>" class="pl-sort-wrap">
-					<?php if ($selected_year !== 'all'): ?>
-						<input type="hidden" name="year" value="<?= htmlspecialchars($selected_year, ENT_QUOTES, 'UTF-8') ?>" />
-					<?php endif; ?>
-					<?php if ($search_query !== ''): ?>
-						<input type="hidden" name="search" value="<?= htmlspecialchars($search_query, ENT_QUOTES, 'UTF-8') ?>" />
-					<?php endif; ?>
-					<select name="sort" class="pl-sort-select" aria-label="Sort placements" onchange="this.form.submit()">
-						<option value="package_desc" <?= ($selected_sort === 'package_desc') ? 'selected' : '' ?>>Highest Package First</option>
-						<option value="latest" <?= ($selected_sort === 'latest') ? 'selected' : '' ?>>Latest Year First</option>
-						<option value="oldest" <?= ($selected_sort === 'oldest') ? 'selected' : '' ?>>Oldest Year First</option>
-					</select>
-				</form>
 			</div>
 
 			<!-- Placement Student Cards -->
