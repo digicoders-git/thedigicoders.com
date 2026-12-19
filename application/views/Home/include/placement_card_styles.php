@@ -244,28 +244,30 @@ define('DG_PL_CARD_STYLES_LOADED', true);
 
 	.pl-company-logo-box {
 		width: auto;
-		min-width: 64px;
-		max-width: 115px;
+		min-width: 68px;
+		max-width: 122px;
 		height: 42px;
 		background: #ffffff;
 		border: 1px solid #e2e8f0;
 		border-radius: 6px;
-		display: flex;
+		display: inline-flex;
 		align-items: center;
 		justify-content: center;
 		padding: 4px 8px;
 		flex-shrink: 0;
+		box-sizing: border-box;
 		overflow: hidden;
 		box-shadow: 0 2px 6px rgba(11, 37, 69, 0.04);
 	}
 
 	.pl-company-logo-box img {
-		max-width: 100% !important;
-		max-height: 34px !important;
+		min-width: 0 !important;
+		max-width: 100px !important;
+		max-height: 30px !important;
 		width: auto !important;
 		height: auto !important;
 		object-fit: contain !important;
-		object-position: center;
+		object-position: center !important;
 		background: transparent !important;
 		display: block;
 	}
@@ -429,13 +431,17 @@ define('DG_PL_CARD_STYLES_LOADED', true);
 	}
 
 	.pl-sidebar-swiper-wrap .pl-company-logo-box {
-		max-width: 78px;
-		height: 34px;
+		min-width: 58px;
+		max-width: 96px;
+		height: 36px;
+		padding: 3px 6px;
+		box-sizing: border-box;
+		overflow: hidden;
 	}
 
 	.pl-sidebar-swiper-wrap .pl-company-logo-box img {
-		max-width: 78px !important;
-		max-height: 30px !important;
+		max-width: 80px !important;
+		max-height: 28px !important;
 	}
 
 	.pl-sidebar-swiper-wrap .pl-company-name {
