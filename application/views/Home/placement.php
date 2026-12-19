@@ -523,7 +523,7 @@
 								<option value="" <?= (!is_numeric($selected_year)) ? 'selected' : '' ?>>All Years</option>
 								<?php foreach ($years as $y): ?>
 									<option value="<?= (int) $y ?>" <?= ((string) $selected_year === (string) $y) ? 'selected' : '' ?>>
-										Year <?= (int) $y ?>
+										Batch <?= (int) $y ?>
 									</option>
 								<?php endforeach; ?>
 							</select>
