@@ -72,7 +72,80 @@ if ($dg_hiring_visible):
                     </span>
                 </div>
             </div>
+
+            <div class="dg-topbar-socials">
+                <div class="dg-social-icons">
+                    <a href="https://www.facebook.com/DigiCodersTech/" target="_blank" rel="noopener noreferrer"
+                        class="dg-social-icon fb-hvr" aria-label="Facebook">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </a>
+                    <a href="https://www.linkedin.com/company/digicoders/" target="_blank" rel="noopener noreferrer"
+                        class="dg-social-icon li-hvr" aria-label="LinkedIn">
+                        <i class="fa-brands fa-linkedin-in"></i>
+                    </a>
+                    <a href="https://www.instagram.com/digicoderstech" target="_blank" rel="noopener noreferrer"
+                        class="dg-social-icon in-hvr" aria-label="Instagram">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+                    <a href="https://whatsapp.com/channel/0029VaDTIxW5EjxzOyubYT3l" target="_blank" rel="noopener noreferrer"
+                        class="dg-social-icon wa-hvr" aria-label="WhatsApp">
+                        <i class="fa-brands fa-whatsapp"></i>
+                    </a>
+                    <a href="https://www.youtube.com/@digicoders" target="_blank" rel="noopener noreferrer"
+                        class="dg-social-icon yt-hvr" aria-label="YouTube">
+                        <i class="fa-brands fa-youtube"></i>
+                    </a>
+                </div>
+            </div>
         </div>
     </div>
-    </div>
+    <style>
+        .dg-topbar-socials {
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+        }
+        #dg-hiring-bar .dg-social-icons {
+            display: flex !important;
+            align-items: center !important;
+            justify-content: flex-end !important;
+            gap: 6px !important;
+            margin-top: 0 !important;
+        }
+        #dg-hiring-bar .dg-social-icon {
+            width: 26px !important;
+            height: 26px !important;
+            line-height: 26px !important;
+            font-size: 12px !important;
+            border-radius: 50% !important;
+            background: rgba(255, 255, 255, 0.12) !important;
+            color: #ffffff !important;
+            border: 1px solid rgba(255, 255, 255, 0.22) !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            text-decoration: none !important;
+            transition: all 0.22s ease !important;
+        }
+        #dg-hiring-bar .dg-social-icon:hover {
+            transform: translateY(-1px) scale(1.08) !important;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35) !important;
+        }
+        #dg-hiring-bar .dg-social-icon.fb-hvr:hover { background: #1877f2 !important; border-color: #1877f2 !important; }
+        #dg-hiring-bar .dg-social-icon.li-hvr:hover { background: #0a66c2 !important; border-color: #0a66c2 !important; }
+        #dg-hiring-bar .dg-social-icon.in-hvr:hover { background: #e4405f !important; border-color: #e4405f !important; }
+        #dg-hiring-bar .dg-social-icon.wa-hvr:hover { background: #25d366 !important; border-color: #25d366 !important; }
+        #dg-hiring-bar .dg-social-icon.yt-hvr:hover { background: #ff0000 !important; border-color: #ff0000 !important; }
+        @media (max-width: 575px) {
+            #dg-hiring-bar .dg-social-icons {
+                gap: 4px !important;
+            }
+            #dg-hiring-bar .dg-social-icon {
+                width: 22px !important;
+                height: 22px !important;
+                line-height: 22px !important;
+                font-size: 10.5px !important;
+            }
+        }
+    </style>
 <?php endif; ?>
