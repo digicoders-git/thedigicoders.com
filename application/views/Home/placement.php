@@ -115,9 +115,9 @@
 			border-radius: 6px;
 			padding: 2px 4px 2px 11px;
 			box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
-			min-width: 210px;
-			max-width: 315px;
-			flex: 1 1 250px;
+			min-width: 240px;
+			max-width: 375px;
+			flex: 1 1 355px;
 			height: 36px;
 			margin-left: auto;
 		}
