@@ -100,11 +100,15 @@ class Placement_model extends CI_Model
 
 		if (!empty($filters['search'])) {
 			$term = trim((string) $filters['search']);
+			$esc_term = $this->db->escape_like_str($term);
 			$this->db->group_start();
 			$this->db->like('p.student_name', $term);
 			$this->db->or_like('p.college_name', $term);
+			$this->db->or_like('p.job_role', $term);
 			$this->db->or_like('p.title', $term);
 			$this->db->or_like('r.name', $term);
+			$this->db->or_where("CAST(COALESCE(p.placement_year, '') AS CHAR) LIKE '%" . $esc_term . "%'", NULL, FALSE);
+			$this->db->or_where("(p.package_display_mode = 'actual_package' AND (p.package_amount LIKE '%" . $esc_term . "%' OR CONCAT(TRIM(COALESCE(p.package_amount, '')), ' LPA') LIKE '%" . $esc_term . "%'))", NULL, FALSE);
 			$this->db->group_end();
 		}
 	}

@@ -1221,6 +1221,7 @@ class Home extends MY_Controller
 
 		$year_param = trim((string) $this->input->get('year', TRUE));
 		$sort_param = trim((string) $this->input->get('sort', TRUE));
+		$search_param = trim((string) $this->input->get('search', TRUE));
 		$page = max(1, (int) $this->input->get('page'));
 		$per_page = 12;
 
@@ -1233,6 +1234,7 @@ class Home extends MY_Controller
 			'active_only' => true,
 			'year'        => $selected_year,
 			'top_only'    => $is_top_filter,
+			'search'      => $search_param,
 			'sort'        => $selected_sort,
 		);
 
@@ -1248,6 +1250,7 @@ class Home extends MY_Controller
 		$data['stats'] = $this->Placement_model->get_stats();
 		$data['selected_year'] = $is_top_filter ? 'top' : ($selected_year ? (string) $selected_year : 'all');
 		$data['selected_sort'] = $selected_sort;
+		$data['search_query'] = $search_param;
 		$data['current_page'] = $page;
 		$data['total_pages'] = $total_pages;
 		$data['total_records'] = $total_records;
