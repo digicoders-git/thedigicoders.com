@@ -26,7 +26,7 @@
 
 	// Compute verified dynamic statistics from tbl_impact_stats & Placement_model::get_stats()
 	$stat_students  = '21000';
-	$stat_projects  = '1000';
+	$stat_projects  = '1300';
 	$stat_tech      = '40';
 	if (!empty($impact_stats)) {
 		foreach ($impact_stats as $st) {
@@ -175,14 +175,14 @@
 					<div class="tt-stat-icon" style="background:rgba(0,109,171,0.1); color:var(--tt-blue);">
 						<i class="fa-solid fa-landmark"></i>
 					</div>
-					<div class="tt-stat-num"><span class="tt-counter" data-target="8">0</span><sup>th Year</sup></div>
+					<div class="tt-stat-num"><span class="tt-counter" data-target="8">0</span><sup>+</sup></div>
 					<div class="tt-stat-lbl">Company Experience</div>
 				</div>
 				<div class="tt-stat-card">
 					<div class="tt-stat-icon" style="background:rgba(231,96,40,0.1); color:var(--tt-orange);">
 						<i class="fa-solid fa-users-gear"></i>
 					</div>
-					<div class="tt-stat-num"><span class="tt-counter" data-target="11">0</span><sup>th Year</sup></div>
+					<div class="tt-stat-num"><span class="tt-counter" data-target="11">0</span><sup>+</sup></div>
 					<div class="tt-stat-lbl">Team Experience</div>
 				</div>
 				<div class="tt-stat-card">
@@ -196,7 +196,7 @@
 					<div class="tt-stat-icon" style="background:rgba(231,96,40,0.1); color:var(--tt-orange);">
 						<i class="fa-solid fa-diagram-project"></i>
 					</div>
-					<div class="tt-stat-num"><span class="tt-counter" data-target="<?= (int) $stat_projects ?>">0</span><sup>+</sup></div>
+					<div class="tt-stat-num"><span class="tt-counter" data-target="1300">0</span><sup>+</sup></div>
 					<div class="tt-stat-lbl">Projects Developed</div>
 				</div>
 				<div class="tt-stat-card">

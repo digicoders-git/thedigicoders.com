@@ -804,11 +804,11 @@
                         <?php foreach ($lucknow_activities as $lact): ?>
                             <div class="lko-office-thumb js-lko-lightbox"
                                 data-cat-id="<?= (int) ($lact->category_id ?? 0) ?>"
-                                data-src="<?= base_url('public/uploads/branch_activities/' . rawurlencode($lact->image_path)) ?>"
+                                data-src="<?= base_url(ltrim((string) $lact->image_path, '/')) ?>"
                                 data-title="<?= htmlspecialchars($lact->activity_name, ENT_QUOTES, 'UTF-8') ?>">
                                 <div class="lko-thumb-img-wrap">
                                     <img loading="lazy"
-                                        src="<?= base_url('public/uploads/branch_activities/' . rawurlencode($lact->image_path)) ?>"
+                                        src="<?= base_url(ltrim((string) $lact->image_path, '/')) ?>"
                                         alt="<?= htmlspecialchars($lact->activity_name, ENT_QUOTES, 'UTF-8') ?>">
                                 </div>
                                 <div class="lko-thumb-caption">
