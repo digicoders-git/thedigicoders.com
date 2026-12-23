@@ -11,6 +11,8 @@ $(function () {
 
 	$(document).ready(function () {
 		var table = $('#example2').DataTable({
+			stateSave: true,
+			stateDuration: -1,
 			lengthChange: false,
 			buttons: [
 				{
