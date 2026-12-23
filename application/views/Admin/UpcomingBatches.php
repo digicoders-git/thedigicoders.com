@@ -32,7 +32,7 @@
 							<small class="text-muted">Only active batches with date today or in the future appear automatically on the landing page.</small>
 						</div>
 						<div class="col-md-5 text-md-end d-flex justify-content-md-end gap-2">
-							<a href="<?= base_url('technical-training') ?>" target="_blank" class="btn btn-outline-primary">
+							<a href="<?= base_url('job-oriented-winter-internship-2027') ?>" target="_blank" class="btn btn-outline-primary">
 								<i class="bi bi-box-arrow-up-right"></i> View Landing Page
 							</a>
 							<button class="btn btn-primary" type="button" data-bs-toggle="modal" data-bs-target="#addBatchModal">

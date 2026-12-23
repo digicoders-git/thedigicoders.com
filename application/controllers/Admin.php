@@ -3076,6 +3076,50 @@ class Admin extends MY_Controller
 	}
 
 	/**
+	 * Bulk-delete multiple placement records and clean up their photos.
+	 */
+	public function BulkDeletePlacements()
+	{
+		$raw_ids = $this->input->post('ids');
+		if (!is_array($raw_ids) || empty($raw_ids)) {
+			echo json_encode(array('status' => 'error', 'msg' => 'No placement records selected.'));
+			return;
+		}
+
+		$ids = array_values(array_unique(array_filter(array_map('intval', $raw_ids), function ($v) {
+			return $v > 0;
+		})));
+		if (empty($ids)) {
+			echo json_encode(array('status' => 'error', 'msg' => 'Invalid placement IDs provided.'));
+			return;
+		}
+
+		$rows = $this->db->select('id, photo')->where_in('id', $ids)->get('placement')->result();
+		if (empty($rows)) {
+			echo json_encode(array('status' => 'error', 'msg' => 'Selected placement records not found.'));
+			return;
+		}
+
+		$this->db->where_in('id', $ids);
+		if ($this->db->delete('placement')) {
+			foreach ($rows as $row) {
+				if (!empty($row->photo) && is_file('./public/uploads/placement/' . $row->photo)) {
+					@unlink('./public/uploads/placement/' . $row->photo);
+				}
+			}
+			$this->_invalidate_placement_cache();
+			$deleted = count($rows);
+			echo json_encode(array(
+				'status'        => 'success',
+				'deleted_count' => $deleted,
+				'msg'           => $deleted . ' placement record(s) deleted successfully.',
+			));
+		} else {
+			echo json_encode(array('status' => 'error', 'msg' => 'Database error while deleting selected placements.'));
+		}
+	}
+
+	/**
 	 * Quick-toggle Featured Top 10 status & order for a placement record.
 	 */
 	public function ToggleFeaturedPlacement()

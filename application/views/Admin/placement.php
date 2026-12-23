@@ -32,7 +32,10 @@
 								<span class="badge bg-warning text-dark ms-2" id="featuredCountBadge">Top 10 Featured: <?= isset($featured_count) ? (int) $featured_count : 0 ?> / 10</span>
 							</h6>
 						</div>
-						<div class="col-md-6 text-md-end d-flex justify-content-md-end gap-2">
+						<div class="col-md-6 text-md-end d-flex justify-content-md-end flex-wrap gap-2">
+							<button type="button" id="bulkDeletePlacementsBtn" class="btn btn-danger d-none">
+								<i class="bi bi-trash"></i> Delete Selected (<span id="bulkSelectedCount">0</span>)
+							</button>
 							<a href="<?= base_url('Admin/UpcomingBatches') ?>" class="btn btn-outline-success">
 								<i class="bi bi-calendar-event"></i> Upcoming Batches
 							</a>
@@ -106,6 +109,9 @@
 						<table id="example2" class="table table-striped table-bordered align-middle">
 							<thead>
 								<tr>
+									<th style="width: 36px;" class="text-center">
+										<input type="checkbox" class="form-check-input" id="selectAllPlacements" title="Select All" />
+									</th>
 									<th>#</th>
 									<th>Student Photo</th>
 									<th>Student Name</th>
@@ -147,6 +153,9 @@
 									)), ENT_QUOTES, 'UTF-8');
 									?>
 									<tr>
+										<td class="text-center">
+											<input type="checkbox" class="form-check-input js-placement-check" value="<?= (int) $data->id ?>" />
+										</td>
 										<td><?= $sr++ ?></td>
 										<td>
 											<?php if ($photo_url !== ''): ?>
@@ -625,6 +634,61 @@
 			$('#viewPlacementBody').html(html);
 			new bootstrap.Modal(document.getElementById('viewPlacementModal')).show();
 		}
+
+		// Multi-select & Bulk Delete for Placement Records
+		(function() {
+			function updateBulkDeleteUI() {
+				var count = $('.js-placement-check:checked').length;
+				$('#bulkSelectedCount').text(count);
+				if (count > 0) {
+					$('#bulkDeletePlacementsBtn').removeClass('d-none');
+				} else {
+					$('#bulkDeletePlacementsBtn').addClass('d-none');
+				}
+				var visibleChecks = $('#example2 tbody .js-placement-check');
+				var allChecked = visibleChecks.length > 0 && visibleChecks.filter(':checked').length === visibleChecks.length;
+				$('#selectAllPlacements').prop('checked', allChecked);
+			}
+
+			$(document).on('change', '#selectAllPlacements', function() {
+				var isChecked = $(this).is(':checked');
+				$('#example2 tbody .js-placement-check').prop('checked', isChecked);
+				updateBulkDeleteUI();
+			});
+
+			$(document).on('change', '.js-placement-check', function() {
+				updateBulkDeleteUI();
+			});
+
+			$('#example2').on('draw.dt', function() {
+				updateBulkDeleteUI();
+			});
+
+			$('#bulkDeletePlacementsBtn').on('click', function() {
+				var ids = [];
+				$('.js-placement-check:checked').each(function() {
+					ids.push($(this).val());
+				});
+				if (!ids.length) return;
+				if (!confirm('Delete ' + ids.length + ' selected placement record(s)? This cannot be undone.')) {
+					return;
+				}
+				var $btn = $(this).prop('disabled', true);
+				$.post('<?= base_url('Admin/BulkDeletePlacements') ?>', { ids: ids }, function(res) {
+					var obj = (typeof res === 'string') ? JSON.parse(res) : res;
+					if (obj.status === 'success') {
+						iziToast.success({ title: 'Deleted', message: obj.msg || 'Selected placements deleted.', position: 'topRight' });
+						setTimeout(function() { location.reload(); }, 600);
+					} else {
+						iziToast.error({ title: 'Error', message: obj.msg || 'Failed to delete selected records.', position: 'topRight' });
+						$btn.prop('disabled', false);
+					}
+				}).fail(function() {
+					iziToast.error({ title: 'Error', message: 'Server error while deleting placements.', position: 'topRight' });
+					$btn.prop('disabled', false);
+				});
+			});
+		})();
 	</script>
 </body>
 
