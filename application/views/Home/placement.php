@@ -37,22 +37,21 @@
 			padding-bottom: 65px;
 		}
 
-		/* Standard Site Hero Banner matching Contact/About/HiringPartners */
-		.page-banner {
-			height: 280px !important;
-			display: flex !important;
-			align-items: center !important;
-			justify-content: center !important;
+		/* Dedicated Centered Hero Banner */
+		.pl-hero-banner {
+			height: 260px;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			text-align: center;
 			position: relative;
 			background-size: cover;
 			background-position: center;
 			overflow: hidden;
-			border-radius: 0;
-			margin-bottom: 0;
-			padding: 20px 16px !important;
+			padding: 24px 16px;
 		}
 
-		.page-banner::before {
+		.pl-hero-banner::before {
 			content: '';
 			position: absolute;
 			top: 0;
@@ -63,31 +62,24 @@
 			z-index: 1;
 		}
 
-		.page-banner::after {
-			content: none !important;
-		}
-
-		.page-banner-entry {
+		.pl-hero-entry {
 			position: relative;
 			z-index: 2;
-			margin: 0 !important;
-			padding: 0 !important;
-			display: block !important;
-			width: 100% !important;
 		}
 
-		.page-banner h1 {
+		.pl-hero-banner h1 {
 			font-size: 2.5rem;
 			font-weight: 600;
 			margin: 0;
-			letter-spacing: -1px;
+			letter-spacing: -0.5px;
 			text-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
 		}
 
-		.page-banner p {
+		.pl-hero-banner p {
 			color: rgba(255, 255, 255, 0.95);
-			font-size: 1.25rem;
+			font-size: 1.2rem;
 			font-weight: 400;
+			margin: 10px 0 0 0;
 			margin-top: 12px;
 			letter-spacing: 0.3px;
 		}
@@ -445,17 +437,17 @@
 				min-width: 0 !important;
 			}
 
-			.page-banner {
-				height: 250px;
-				padding-bottom: 0;
+			.pl-hero-banner {
+				height: auto;
+				min-height: 200px;
+				padding: 36px 16px;
 			}
 
-			.page-banner h1 {
+			.pl-hero-banner h1 {
 				font-size: 2rem;
-				letter-spacing: -1px;
 			}
 
-			.page-banner p {
+			.pl-hero-banner p {
 				font-size: 1rem;
 			}
 
@@ -492,12 +484,12 @@
 
 	<div class="page-content placement-showcase-wrap">
 		<!-- Hero Header -->
-		<div class="page-banner"
+		<div class="pl-hero-banner"
 			style="background-image:url(<?= base_url('public') ?>/assets/images/banner/dct_banner.jpg);">
 			<div class="container">
-				<div class="page-banner-entry text-center">
+				<div class="pl-hero-entry text-center">
 					<h1 class="text-white">Our Placements</h1>
-					<p class="text-white mt-3 lead opacity-8">Celebrating our talented students who have successfully started their careers with leading companies.</p>
+					<p class="text-white">Celebrating our talented students who have successfully started their careers with leading companies.</p>
 				</div>
 			</div>
 		</div>
