@@ -665,21 +665,29 @@
 			});
 
 			// Preserve DataTable pagination page across reloads
-			if ($.fn.DataTable && $.fn.DataTable.isDataTable('#example2')) {
-				var plTable = $('#example2').DataTable();
+			$(function() {
 				var pageKey = 'dg_admin_placement_page';
-				var savedPage = parseInt(sessionStorage.getItem(pageKey), 10);
-				if (!isNaN(savedPage) && savedPage > 0 && plTable.page() === 0) {
-					var totalPages = plTable.page.info().pages;
-					var targetPage = Math.min(savedPage, Math.max(0, totalPages - 1));
-					if (targetPage > 0) {
-						plTable.page(targetPage).draw('page');
+				function restoreOrBindPage() {
+					if (!$.fn.DataTable || !$.fn.DataTable.isDataTable('#example2')) return;
+					var plTable = $('#example2').DataTable();
+					var savedPage = parseInt(sessionStorage.getItem(pageKey), 10);
+					if (!isNaN(savedPage) && savedPage > 0 && plTable.page() === 0) {
+						var totalPages = plTable.page.info().pages;
+						var targetPage = Math.min(savedPage, Math.max(0, totalPages - 1));
+						if (targetPage > 0) {
+							plTable.page(targetPage).draw('page');
+						}
 					}
+					$('#example2').off('page.dt.dgKeep').on('page.dt.dgKeep', function() {
+						sessionStorage.setItem(pageKey, plTable.page());
+					});
 				}
-				$('#example2').on('page.dt', function() {
-					sessionStorage.setItem(pageKey, plTable.page());
-				});
-			}
+				if ($.fn.DataTable && $.fn.DataTable.isDataTable('#example2')) {
+					restoreOrBindPage();
+				} else {
+					$('#example2').one('init.dt', restoreOrBindPage);
+				}
+			});
 
 			$('#bulkDeletePlacementsBtn').on('click', function() {
 				var ids = [];
