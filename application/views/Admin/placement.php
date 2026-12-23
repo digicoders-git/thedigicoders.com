@@ -683,9 +683,11 @@
 					});
 				}
 				if ($.fn.DataTable && $.fn.DataTable.isDataTable('#example2')) {
-					restoreOrBindPage();
+					setTimeout(restoreOrBindPage, 50);
 				} else {
-					$('#example2').one('init.dt', restoreOrBindPage);
+					$('#example2').one('init.dt', function() {
+						setTimeout(restoreOrBindPage, 50);
+					});
 				}
 			});
 

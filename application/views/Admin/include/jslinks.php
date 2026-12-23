@@ -49,7 +49,7 @@
 <script src="<?= base_url('public') ?>/app-assets/js/index.js"></script>
 <script src="<?= base_url('public') ?>/app-assets/plugins/datatable/js/jquery.dataTables.min.js"></script>
 <script src="<?= base_url('public') ?>/app-assets/plugins/datatable/js/dataTables.bootstrap5.min.js"></script>
-<script src="<?= base_url('public') ?>/app-assets/js/table-datatable.js"></script>
+<script src="<?= base_url('public') ?>/app-assets/js/table-datatable.js?v=20261223"></script>
 <script src="<?= base_url('public') ?>/app-assets/js/form.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/parsley.js/2.9.2/parsley.min.js"
 	integrity="sha512-eyHL1atYNycXNXZMDndxrDhNAegH2BDWt1TmkXJPoGf1WLlNYt08CSjkqF5lnCRmdm3IrkHid8s2jOUY4NIZVQ=="
